@@ -80,6 +80,10 @@ func send_action(action: Dictionary) -> void:
 		c2s.rpc_id(1, {t = "akce", action = action})
 
 
+func is_joining() -> bool:
+	return _joining
+
+
 func is_online() -> bool:
 	return _joining and multiplayer.multiplayer_peer != null \
 			and multiplayer.multiplayer_peer.get_connection_status() \
@@ -175,6 +179,10 @@ func _on_connected() -> void:
 
 
 func _on_lost() -> void:
-	if _joining:
+	# Opožděný signál od předchozího spojení nesmí shodit to nové.
+	var alive := multiplayer.multiplayer_peer is ENetMultiplayerPeer \
+			and multiplayer.multiplayer_peer.get_connection_status() \
+			!= MultiplayerPeer.CONNECTION_DISCONNECTED
+	if _joining and not alive:
 		_retry_in = RETRY_SECONDS
 		disconnected.emit()

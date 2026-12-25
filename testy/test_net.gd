@@ -120,3 +120,19 @@ func test_discovery_loopback() -> void:
 	phone.stop()
 	host.queue_free()
 	phone.queue_free()
+
+
+func test_repeated_join_settles() -> void:
+	var h := _node("H")
+	var a := _node("A")
+	h.host(PORT)
+	a.disconnected.connect(func(): log.append(["lost"]))
+	for i in 6:
+		a.join("127.0.0.1", "a", PORT)
+		await tree.create_timer(0.1 + i * 0.12).timeout
+	await _wait(["joined", 0])
+	log.clear()
+	await tree.create_timer(2.5).timeout
+	eq(log, [], "po ustálení klid")
+	ok(a.is_online())
+	await _clean([a, h])
