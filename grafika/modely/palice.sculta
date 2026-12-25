@@ -1,0 +1,5 @@
+# Zlatá palice, hlavní cena
+stopka = sweep(circle2d(0.035, segs=18), bezier([(0, 0, 0), (0.02, 0, 0.1), (0, 0, 0.2)], segs=8), scales=[0.8, 1, 1], cap="round") | mat("kov_zlato", color=(1.0, 0.70, 0.18), metallic=1, roughness=0.28)
+kvet = union([icosphere(0.085 * (1.15 - 0.085 * k), subdiv=2, at=(0.085 * (1 - 0.1 * k) * cos(k * 2.4), 0.085 * (1 - 0.1 * k) * sin(k * 2.4), 0.2 + 0.042 * k)) for k in range(10)]) | smooth(60) | mat("kov_zlato", color=(1.0, 0.70, 0.18), metallic=1, roughness=0.28)
+_l = extrude2d(fillet2d([(0, 0), (0.03, 0.09), (0, 0.24), (-0.03, 0.09)], r=0.004, segs=3), -0.005, 0.005) | deform("bend", axis=y, angle=30)
+listky = union([_l | move(0, 0.04, 0) | rot(20 + 25 * (k % 2), 0, 72 * k) | move(0, 0, 0.13 + 0.05 * (k % 2)) for k in range(5)]) | mat("kov_zlato", color=(1.0, 0.70, 0.18), metallic=1, roughness=0.28)

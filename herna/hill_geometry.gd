@@ -36,10 +36,13 @@ static func points(length: int) -> PackedVector3Array:
 ## Výška terénu v úhlu a vzdálenosti od osy. Pod cestou je rovná terasa.
 static func height_at(angle: float, r: float) -> float:
 	var turn := fposmod(angle, TAU) / TAU
-	var outer := _ring(turn - 1.0)
-	if r >= outer.x:
-		return 0.0
-	for k in range(0, int(TURNS) + 1):
+	var lowest := _ring(turn)
+	if r >= lowest.x:
+		# Svah pod první otáčkou končí na louce, čím výš, tím je delší.
+		var edge := lowest.x + PATH_HALF
+		return lerpf(lowest.y, 0.0, smoothstep(edge, edge + 0.5 + lowest.y * 0.235, r))
+	var outer := lowest
+	for k in range(1, int(TURNS) + 1):
 		var inner := _ring(turn + k)
 		if r >= inner.x:
 			var gap := outer.x - inner.x

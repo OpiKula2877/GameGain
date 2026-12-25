@@ -20,6 +20,7 @@ func _init() -> void:
 	cam.position = Vector3(0, 1.0, 5.2)
 	cam.rotation.x = -0.15
 	cam.fov = 45.0
+	cam.environment = Look.studio()
 	_view.add_child(cam)
 	var sun := DirectionalLight3D.new()
 	sun.rotation = Vector3(-0.7, 0.5, 0)

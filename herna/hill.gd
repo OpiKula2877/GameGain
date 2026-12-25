@@ -3,8 +3,8 @@ extends Node3D
 ## 3D kopec s políčky, stánky, figurkami a kamerou.
 
 const FIELD_COLORS := {
-	"start": Color("f7ecd3"), "vrchol": Color("ffcf4a"), "vyplata": Color("6fbf4b"),
-	"pokuta": Color("e0525f"), "klid": Color("8d86a8"), "huliva": Color("ff8a3d"),
+	"start": Color("f7ecd3"), "vrchol": Color("ffb81f"), "vyplata": Color("4fa82f"),
+	"pokuta": Color("d32f40"), "klid": Color("6a62a0"), "huliva": Color("ff7a1f"),
 }
 const FIELD_TEXT := {"vyplata": "+3", "pokuta": "−3", "klid": "", "huliva": "H", "start": "", "vrchol": ""}
 
@@ -12,6 +12,8 @@ var _points: PackedVector3Array
 var _pawns: Array[Pawn] = []
 var _pos := [0, 0]
 var _camera: Camera3D
+var _prizes: Array[Node3D] = []
+var _field_looks := {}
 var _follow := -1
 var _angle := 0.0
 var _decor := RandomNumberGenerator.new()
@@ -28,6 +30,14 @@ func _init(board: Board) -> void:
 	_camera.fov = 50.0
 	_camera.position = Vector3(20, 13, 14)
 	add_child(_camera)
+	# Přisvítí figurky, když stojí ve stínu kopce.
+	var torch := OmniLight3D.new()
+	torch.light_color = Color("ffe6c8")
+	torch.light_energy = 1.1
+	torch.light_specular = 0.15
+	torch.omni_range = 9.0
+	torch.omni_attenuation = 0.6
+	_camera.add_child(torch)
 
 
 func _ready() -> void:
@@ -35,14 +45,16 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	for prize in _prizes:
+		prize.rotate_y(delta * 0.9)
 	_angle += delta * 0.08
 	var eye := Vector3(cos(_angle) * 20.0, 13.0, sin(_angle) * 20.0)
 	var look := Vector3(0, 3.0, 0)
 	if _follow >= 0:
 		look = _pawns[_follow].position + Vector3(0, 0.8, 0)
 		var a := atan2(look.z, look.x) + 0.35
-		var r := Vector2(look.x, look.z).length() + 6.0
-		eye = Vector3(cos(a) * r, look.y + 3.6, sin(a) * r)
+		var r := Vector2(look.x, look.z).length() + 5.3
+		eye = Vector3(cos(a) * r, look.y + 3.1, sin(a) * r)
 		_angle = a
 	var w := 1.0 - exp(-delta * 3.0)
 	_camera.position = _camera.position.lerp(eye, w)
@@ -104,90 +116,65 @@ func _face(player: int, field: int) -> void:
 
 
 func _build_sky() -> void:
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color("20143d")
-	sky_mat.sky_horizon_color = Color("d9688a")
-	sky_mat.ground_horizon_color = Color("c65f86")
-	sky_mat.ground_bottom_color = Color("2a1a45")
-	sky_mat.sun_angle_max = 18.0
-	var sky := Sky.new()
-	sky.sky_material = sky_mat
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
-	env.sky = sky
+	env.sky = Look.sky()
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("a58fd6")
-	env.ambient_light_energy = 0.65
+	env.ambient_light_color = Color("b9b4dc")
+	env.ambient_light_energy = 0.6
+	env.ambient_light_sky_contribution = 0.25
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_white = 6.0
+	env.ssao_enabled = true
+	env.ssao_radius = 0.7
+	env.ssao_intensity = 2.2
 	env.glow_enabled = true
-	env.glow_intensity = 0.5
+	env.glow_intensity = 0.55
+	env.glow_bloom = 0.04
 	env.fog_enabled = true
-	env.fog_light_color = Color("b0608c")
-	env.fog_density = 0.008
+	env.fog_light_color = Color("a78bb0")
+	env.fog_density = 0.0045
+	env.fog_aerial_perspective = 0.55
+	env.fog_sky_affect = 0.0
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.05
+	env.adjustment_saturation = 1.12
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
-	sun.light_color = Color("ffd0a0")
-	sun.light_energy = 1.5
+	sun.light_color = Color("ffd9ae")
+	sun.light_energy = 2.3
+	sun.light_angular_distance = 1.2
 	sun.shadow_enabled = true
-	sun.rotation = Vector3(-0.75, 0.6, 0)
+	sun.shadow_blur = 1.4
+	sun.directional_shadow_max_distance = 55.0
+	sun.look_at_from_position(Vector3(-0.62, 0.62, -0.76), Vector3.ZERO)
 	add_child(sun)
+	var fill := DirectionalLight3D.new()
+	fill.light_color = Color("a9b8ff")
+	fill.light_energy = 0.4
+	fill.light_specular = 0.0
+	fill.look_at_from_position(Vector3(0.7, 0.5, 0.6), Vector3.ZERO)
+	add_child(fill)
 
 
 func _build_terrain() -> void:
-	const RINGS := 130
-	const SEGMENTS := 180
-	const RADIUS := 13.0
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for ring in RINGS + 1:
-		for seg in SEGMENTS + 1:
-			var r := RADIUS * ring / RINGS
-			var a := TAU * seg / SEGMENTS
-			var h := HillGeometry.height_at(a, r)
-			st.set_color(_ground_color(a, r, h))
-			st.add_vertex(Vector3(cos(a) * r, h, sin(a) * r))
-	for ring in RINGS:
-		for seg in SEGMENTS:
-			var i := ring * (SEGMENTS + 1) + seg
-			var j := i + SEGMENTS + 1
-			for k in [i, j, i + 1, i + 1, j, j + 1]:
-				st.add_index(k)
-	st.generate_normals()
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true
-	mat.roughness = 0.95
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var m := MeshInstance3D.new()
-	m.mesh = st.commit()
-	m.material_override = mat
-	add_child(m)
-	var plain := Shapes.cone(70, 70, 0.1)
-	Shapes.add(self, plain, Color("41683c"), Vector3(0, -0.08, 0))
-
-
-func _ground_color(a: float, r: float, h: float) -> Color:
-	var low := Color("4d7a42").lerp(Color("7d7a8c"), smoothstep(1.8, 4.0, h))
-	var base := low.lerp(Color("7a5aa6"), smoothstep(4.6, 6.8, h))
-	var d := HillGeometry.path_distance(a, r)
-	if d < 0.72 and r < HillGeometry.R_BOTTOM + 0.7:
-		return Color("d8bd8c").lerp(Color("c9b3dc"), smoothstep(4.0, 8.0, h))
-	var speckle := 0.94 + 0.12 * absf(sin(a * 37.0) * cos(r * 11.0))
-	return Color(base.r * speckle, base.g * speckle, base.b * speckle)
+	add_child(Ground.new(_decor))
+	var flies := Look.fireflies(110, Vector3(13, 3.0, 13))
+	flies.position.y = 3.6
+	add_child(flies)
 
 
 func _build_fields(board: Board) -> void:
-	var disc := Shapes.cone(0.6, 0.54, 0.12)
 	for i in _points.size():
 		var kind := board.fields[i]
 		var p := _points[i]
-		Shapes.add(self, disc, FIELD_COLORS[kind], p + Vector3(0, 0.04, 0), Vector3.ZERO,
-				0.7 if kind in ["huliva", "vrchol"] else 0.12)
+		_field(p, kind)
 		if FIELD_TEXT[kind] != "":
 			var l := _text(FIELD_TEXT[kind], 64, Ui.NIGHT, 0)
-			l.position = p + Vector3(0, 0.115, 0)
+			l.position = p + Vector3(0, 0.125, 0)
 			var out := Vector3(p.x, 0, p.z).normalized()
 			l.basis = Basis(Vector3.UP.cross(out), -out, Vector3.UP)
 			add_child(l)
@@ -207,93 +194,143 @@ func _text(text: String, size: int, color: Color, outline := 12) -> Label3D:
 	return l
 
 
+## Kámen s barevnou plochou.
+func _field(p: Vector3, kind: String) -> void:
+	var node := Look.add(self, "pole", p + Vector3(0, -0.06, 0), p.x * 7.0)
+	for m: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+		for i in m.mesh.get_surface_count():
+			if m.mesh.surface_get_material(i).resource_name == "pole":
+				m.set_surface_override_material(i, _field_material(kind))
+
+
+func _field_material(kind: String) -> StandardMaterial3D:
+	if not _field_looks.has(kind):
+		var source := StandardMaterial3D.new()
+		source.albedo_color = FIELD_COLORS[kind]
+		var m := Look.surface("pole", source)
+		m.roughness = 0.8
+		m.metallic_specular = 0.25
+		m.emission_enabled = true
+		m.emission = FIELD_COLORS[kind]
+		m.emission_energy_multiplier = 0.3 if kind in ["huliva", "vrchol"] else 0.06
+		_field_looks[kind] = m
+	return _field_looks[kind]
+
+
 ## Stánek s Palicí na vnitřní straně cesty, čelem ven.
 func _build_stand(p: Vector3) -> void:
-	var stand := Node3D.new()
 	var out := Vector3(p.x, 0, p.z).normalized()
-	stand.position = p - out * 0.95
-	stand.rotation.y = atan2(out.x, out.z)
-	add_child(stand)
-	Shapes.add(stand, Shapes.box(Vector3(0.9, 0.5, 0.35)), Color("8a5a33"), Vector3(0, 0.25, 0))
-	for s in [-1, 1]:
-		Shapes.add(stand, Shapes.box(Vector3(0.06, 1.3, 0.06)), Color("5b3a22"), Vector3(0.42 * s, 0.65, 0))
-	for i in 5:
-		Shapes.add(stand, Shapes.box(Vector3(0.21, 0.06, 0.7)), Ui.ROSE if i % 2 == 0 else Ui.CREAM,
-				Vector3(-0.42 + 0.21 * i, 1.32, 0.1), Vector3(0.3, 0, 0))
-	Shapes.add(stand, Shapes.cone(0.05, 0.05, 0.4), Ui.GOLD, Vector3(0, 0.7, 0), Vector3.ZERO, 0.8)
-	Shapes.add(stand, Shapes.ball(0.15), Ui.GOLD, Vector3(0, 0.95, 0), Vector3.ZERO, 0.8)
-	var l := _text("PALICE", 40, Ui.GOLD)
-	l.position = Vector3(0, 1.62, 0.1)
-	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	stand.add_child(l)
+	var stand := Look.add(self, "stanek", p - out * 1.0, atan2(out.x, out.z), 0.78)
+	stand.set_meta("big", 0.9)
+	var prize := Look.add(stand, "palice", Vector3(0, 0.74, 0.12), 0.0, 1.15)
+	_prizes.append(prize)
+	var sign_text := _text("PALICE", 44, Ui.GOLD)
+	sign_text.pixel_size = 0.0042
+	sign_text.position = Vector3(0, 0.32, 0.41)
+	stand.add_child(sign_text)
+	var lamp := OmniLight3D.new()
+	lamp.light_color = Color("ffd070")
+	lamp.light_energy = 1.6
+	lamp.omni_range = 2.4
+	lamp.position = Vector3(0, 1.45, 0.4)
+	stand.add_child(lamp)
 
 
 func _build_couch(p: Vector3) -> void:
-	var couch := Node3D.new()
-	couch.position = Vector3(0, HillGeometry.HEIGHT, 0)
-	couch.rotation.y = atan2(p.x, p.z)
-	add_child(couch)
-	var red := Color("b23a52")
-	Shapes.add(couch, Shapes.box(Vector3(1.7, 0.35, 0.8)), red, Vector3(0, 0.25, 0))
-	Shapes.add(couch, Shapes.box(Vector3(1.7, 0.75, 0.25)), red.darkened(0.12), Vector3(0, 0.6, -0.4))
-	for s in [-1, 1]:
-		Shapes.add(couch, Shapes.box(Vector3(0.24, 0.55, 0.85)), red.lightened(0.08), Vector3(0.88 * s, 0.35, 0))
+	var couch := Look.add(self, "gauc", Vector3(0, HillGeometry.HEIGHT, 0), atan2(p.x, p.z), 1.15)
 	var l := _text("GAUČ", 72, Ui.GOLD)
-	l.position = Vector3(0, 1.7, 0)
+	l.position = Vector3(0, 1.45, 0)
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	couch.add_child(l)
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Ui.GOLD
-	lamp.light_energy = 2.0
+	lamp.light_energy = 0.6
+	lamp.light_specular = 0.1
 	lamp.omni_range = 5.0
 	lamp.position = Vector3(0, 2.0, 0.6)
 	couch.add_child(lamp)
 
 
+func _on_ground(a: float, r: float) -> Vector3:
+	return Vector3(cos(a) * r, Ground.height(a, r) - 0.03, sin(a) * r)
+
+
 func _build_scenery() -> void:
-	for i in 46:
+	_build_village()
+	_build_forest()
+	_build_hillside()
+
+
+## Chaty s plotem a za nimi paneláky.
+func _build_village() -> void:
+	for i in 9:
+		var a := TAU * i / 9.0 + _decor.randf_range(-0.18, 0.18)
+		var r := _decor.randf_range(19.0, 22.0)
+		var hut := Look.add(self, "chata", _on_ground(a, r), PI / 2.0 - a + PI + _decor.randf_range(-0.4, 0.4), 1.35)
+		hut.set_meta("big", 1.4)
+		var smoke := Look.smoke(0.42, 14, 5.0)
+		smoke.position = Vector3(0.32, 1.78, -0.22)
+		hut.add_child(smoke)
+		for k: int in [-1, 0, 1]:
+			var fa := a + 0.082 * k + 0.02
+			Look.add(self, "plot", _on_ground(fa, r - 2.3), PI / 2.0 - fa, 1.15)
+	for i in 11:
+		var a := TAU * i / 11.0 + _decor.randf_range(-0.16, 0.16)
+		Look.add(self, "panelak", _on_ground(a, _decor.randf_range(32.0, 40.0)), PI / 2.0 - a + PI,
+				_decor.randf_range(1.7, 2.5))
+
+
+func _build_forest() -> void:
+	for i in 150:
 		var a := _decor.randf() * TAU
-		var r := _decor.randf_range(12.5, 24.0)
-		var p := Vector3(cos(a) * r, 0, sin(a) * r)
-		match i % 4:
-			0, 1:
-				_tree(p, _decor.randf_range(0.8, 1.6))
-			2:
-				_hut(p, a)
-			3:
-				_block(Vector3(cos(a), 0, sin(a)) * _decor.randf_range(27.0, 38.0), a)
+		var r := _decor.randf_range(17.4, 29.0) if i < 80 else _decor.randf_range(28.0, 60.0)
+		var kind := "jedle" if _decor.randf() < 0.5 else "strom"
+		if _taken(a, r, 1.5):
+			continue
+		Look.add(self, kind, _on_ground(a, r), _decor.randf() * TAU, _decor.randf_range(0.9, 1.75))
 
 
-func _tree(p: Vector3, size: float) -> void:
-	Shapes.add(self, Shapes.cone(0.12 * size, 0.1 * size, 0.8 * size), Color("6b4a2f"), p + Vector3(0, 0.4 * size, 0))
-	for k in 3:
-		Shapes.add(self, Shapes.cone((0.85 - k * 0.2) * size, 0.05, 0.9 * size),
-				Color("3f7a3a").lightened(k * 0.07), p + Vector3(0, (0.95 + k * 0.5) * size, 0))
+## Drobnosti u cesty: kameny, houby, keře, kytky a lampiony.
+func _build_hillside() -> void:
+	var kinds := ["kamen", "houba", "ker", "konopi", "houba", "konopi", "kamen"]
+	for i in 420:
+		var a := _decor.randf() * TAU
+		var r := _decor.randf_range(2.6, 17.0)
+		var kind: String = kinds[i % kinds.size()]
+		var size := _decor.randf_range(0.45, 0.9) * (0.75 if kind == "konopi" else 1.0)
+		if HillGeometry.path_distance(a, r) < 0.95 + 0.4 * size or _taken(a, r, 0.8) or _steep(a, r) or _near_field(a, r):
+			continue
+		Look.add(self, kind, _on_ground(a, r), _decor.randf() * TAU, size)
+	for i in range(2, _points.size() - 1, 6):
+		var p := (_points[i] + _points[i + 1]) / 2.0
+		var a := atan2(p.z, p.x)
+		var r := Vector2(p.x, p.z).length() + 0.8
+		var post := Look.add(self, "lucerna", _on_ground(a, r), PI - a, 0.85)
+		var lamp := OmniLight3D.new()
+		lamp.light_color = Color("ff9a4a")
+		lamp.light_energy = 1.3
+		lamp.omni_range = 2.8
+		lamp.position = Vector3(0.28, 0.95, 0)
+		post.add_child(lamp)
 
 
-func _hut(p: Vector3, a: float) -> void:
-	var hut := Node3D.new()
-	hut.position = p
-	hut.rotation.y = -a + PI / 2.0
-	add_child(hut)
-	var wall: Color = [Color("d9a066"), Color("8fb7c9"), Color("cf7f7f")][_decor.randi() % 3]
-	Shapes.add(hut, Shapes.box(Vector3(1.6, 1.0, 1.3)), wall, Vector3(0, 0.5, 0))
-	var roof := PrismMesh.new()
-	roof.size = Vector3(1.9, 0.7, 1.6)
-	Shapes.add(hut, roof, Color("7a3b34"), Vector3(0, 1.35, 0))
-	Shapes.add(hut, Shapes.box(Vector3(0.36, 0.36, 0.04)), Ui.GOLD, Vector3(0.35, 0.6, 0.66), Vector3.ZERO, 1.2)
+func _steep(a: float, r: float) -> bool:
+	return Ground.slope(a, r) > 0.7
 
 
-## Panelák s náhodně rozsvícenými okny.
-func _block(p: Vector3, a: float) -> void:
-	var block := Node3D.new()
-	block.position = p
-	block.rotation.y = -a - PI / 2.0
-	add_child(block)
-	var floors := _decor.randi_range(4, 8)
-	Shapes.add(block, Shapes.box(Vector3(5.0, floors, 2.0)), Color("8b86a0"), Vector3(0, floors / 2.0, 0))
-	var window := Shapes.box(Vector3(0.5, 0.45, 0.05))
-	for y in floors:
-		for x in 5:
-			if _decor.randf() < 0.45:
-				Shapes.add(block, window, Ui.GOLD, Vector3(-1.9 + x * 0.95, y + 0.55, 1.02), Vector3.ZERO, 1.2)
+func _near_field(a: float, r: float) -> bool:
+	for p in _points:
+		if Vector2(cos(a) * r - p.x, sin(a) * r - p.z).length() < 1.0:
+			return true
+	return false
+
+
+## Stojí tu už stánek nebo chata?
+func _taken(a: float, r: float, gap: float) -> bool:
+	var p := Vector3(cos(a) * r, 0, sin(a) * r)
+	for node in get_children():
+		if node is Node3D and node.has_meta("big"):
+			var q: Vector3 = (node as Node3D).position
+			if Vector2(p.x - q.x, p.z - q.z).length() < gap + float(node.get_meta("big")):
+				return true
+	return false

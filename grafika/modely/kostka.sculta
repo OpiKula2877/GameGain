@@ -1,0 +1,2 @@
+# Kostka 1 až 6 bez teček, hrana 1,3
+kostka = box(1.3, 1.3, 1.3) | bevel(all, 0.13, segs=5) | smooth(60) | mat("lak_kostka", color=(0.97, 0.92, 0.82), roughness=0.3)

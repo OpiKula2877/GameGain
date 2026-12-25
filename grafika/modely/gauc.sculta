@@ -1,0 +1,9 @@
+# Gauč na vrcholu
+ram = box(1.5, 0.66, 0.16, at=(0, 0, 0.17)) | bevel(all, 0.03, segs=3) | mat("latka_gauc", color=(0.66, 0.13, 0.17), roughness=0.95)
+nozky = union([cone(0.028, 0.045, 0.12, segs=18, at=(x, y, 0.05)) for x in [-0.64, 0.64] for y in [-0.25, 0.25]]) | mat("drevo_tmave", color=(0.30, 0.17, 0.10), roughness=0.5)
+def _polstr(w, d, h, r) = box(w, d, h) | bevel(all, r, segs=5) | subsurf(1)
+sedaky = union([_polstr(0.6, 0.6, 0.2, 0.07) | move(k * 0.295, -0.05, 0.31) for k in [-1, 1]]) | mat("latka_gauc", color=(0.76, 0.16, 0.20), roughness=0.95)
+operadlo = union([_polstr(0.62, 0.22, 0.52, 0.09) | rot(-10, 0, 0) | move(k * 0.295, 0.25, 0.58) for k in [-1, 1]]) | mat("latka_gauc", color=(0.72, 0.15, 0.19), roughness=0.95)
+bocnice = union([_polstr(0.22, 0.7, 0.38, 0.09) | move(k * 0.69, -0.02, 0.36) for k in [-1, 1]]) | mat("latka_gauc", color=(0.66, 0.13, 0.17), roughness=0.95)
+polstarky = union([_polstr(0.3, 0.12, 0.3, 0.05) | rot(-22, k * 14, k * 10) | move(k * 0.4, 0.06, 0.55) for k in [-1, 1]]) | mat("vlna_polstar", color=(0.95, 0.68, 0.18), roughness=1)
+zaplata = box(0.15, 0.16, 0.012) | rot(0, 0, 18) | move(0.3, -0.2, 0.409) | mat("latka_zaplata", color=(0.24, 0.50, 0.62), roughness=1)

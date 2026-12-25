@@ -20,8 +20,7 @@ static func basis_for(value: int) -> Basis:
 
 
 func _init() -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	add_child(Look.model("ctyrsten"))
 	for skip in 4:
 		var face: Array[int] = []
 		for i in 4:
@@ -29,26 +28,8 @@ func _init() -> void:
 				face.append(i)
 		var center := (VERTICES[face[0]] + VERTICES[face[1]] + VERTICES[face[2]]) / 3.0
 		var normal := center.normalized()
-		var a := VERTICES[face[0]]
-		var b := VERTICES[face[1]]
-		var c := VERTICES[face[2]]
-		if (b - a).cross(c - a).dot(normal) > 0.0:
-			var swap := b
-			b = c
-			c = swap
-		for v in [a, b, c]:
-			st.set_normal(normal)
-			st.add_vertex(v)
 		for i in face:
 			_add_number(i + 1, center, normal)
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = st.commit()
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Ui.LEAF
-	mat.roughness = 0.35
-	mat.rim_enabled = true
-	mesh.material_override = mat
-	add_child(mesh)
 
 
 func _add_number(number: int, center: Vector3, normal: Vector3) -> void:

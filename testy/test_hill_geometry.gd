@@ -23,3 +23,11 @@ func test_terrain_carries_path() -> void:
 	for p in HillGeometry.points(60):
 		var h := HillGeometry.height_at(atan2(p.z, p.x), Vector2(p.x, p.z).length())
 		ok(absf(h - p.y) < 0.08, "bod %s terén %f" % [p, h])
+
+
+func test_first_turn_has_full_width() -> void:
+	# Vnější okraj první otáčky nesmí spadnout dolů uprostřed cesty.
+	for i in range(1, 20):
+		var p := HillGeometry.at(i / 60.0)
+		var h := HillGeometry.height_at(atan2(p.z, p.x), Vector2(p.x, p.z).length() + 0.8)
+		ok(absf(h - p.y) < 0.02, "bod %d: cesta %f, okraj %f" % [i, p.y, h])

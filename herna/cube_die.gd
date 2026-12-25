@@ -26,9 +26,7 @@ static func basis_for(value: int) -> Basis:
 
 
 func _init() -> void:
-	var box := BoxMesh.new()
-	box.size = Vector3.ONE * 1.3
-	_add(box, Transform3D.IDENTITY, Ui.CREAM)
+	add_child(Look.model("kostka"))
 	var dot := CylinderMesh.new()
 	dot.top_radius = 0.13
 	dot.bottom_radius = 0.13

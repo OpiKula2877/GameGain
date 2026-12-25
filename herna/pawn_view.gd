@@ -23,8 +23,12 @@ func _init(id: String, height := 150) -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation = Vector3(-0.6, 0.5, 0)
 	view.add_child(sun)
-	var env := Environment.new()
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("a58fd6")
-	env.ambient_light_energy = 0.7
-	cam.environment = env
+	sun.light_color = Color("ffe0bd")
+	sun.light_energy = 1.3
+	sun.shadow_enabled = true
+	var back := DirectionalLight3D.new()
+	back.rotation = Vector3(-0.3, PI - 0.6, 0)
+	back.light_color = Color("b59cff")
+	back.light_energy = 0.8
+	view.add_child(back)
+	cam.environment = Look.studio()

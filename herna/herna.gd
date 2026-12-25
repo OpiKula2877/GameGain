@@ -37,6 +37,9 @@ func _ready() -> void:
 	top_layer.layer = 5
 	top_layer.add_child(_pause)
 	add_child(top_layer)
+	# Kopec na ukázku, ať je na co koukat, než se všichni připojí.
+	_hill = Hill.new(Board.generate(45, RandomNumberGenerator.new()))
+	add_child(_hill)
 	_show_connect()
 	net.player_joined.connect(_on_joined)
 	net.player_left.connect(_on_left)
@@ -169,6 +172,7 @@ func _begin(state: GameState) -> void:
 		flow.set_connected(p, net.seats.peer_of(p) != 0)
 	if _hill:
 		_hill.queue_free()
+	if _hud:
 		_hud.queue_free()
 		_dice.queue_free()
 	_show(null)

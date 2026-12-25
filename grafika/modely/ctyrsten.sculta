@@ -1,0 +1,2 @@
+# Čtyřstěnná kostka se sraženými hranami, poloměr 1
+ctyrsten = cone(0.942809, 0, 1.333333, segs=3, z0=-0.333333) | bevel(all, 0.055, segs=4) | smooth(50) | mat("lak_ctyrsten", color=(0.30, 0.62, 0.08), roughness=0.25)

@@ -1,0 +1,5 @@
+# Trs lysohlávek
+def _noha(x, y, h, r, n) = sweep(circle2d(r * 0.24, segs=16), bezier([(x, y, 0), (x + n * 0.5, y, h * 0.5), (x + n, y, h)], segs=10), scales=[1.35, 0.9, 0.8], cap="flat")
+def _klobouk(x, y, h, r) = revolve([(0, -0.1 * r), (0.75 * r, -0.2 * r), (r, -0.3 * r), (1.04 * r, -0.2 * r), (0.88 * r, 0.24 * r), (0.45 * r, 0.62 * r), (0.12 * r, 0.8 * r), (0, 0.9 * r)], segs=40) | smooth(70) | move(x, y, h)
+nohy = union([_noha(0, 0, 0.34, 0.17, 0.02), _noha(0.13, 0.05, 0.22, 0.12, 0.06), _noha(-0.12, 0.03, 0.18, 0.1, -0.05), _noha(0.03, -0.12, 0.13, 0.08, 0.02)]) | mat("plet_noha", color=(0.93, 0.87, 0.72), roughness=0.7)
+klobouky = union([_klobouk(0.02, 0, 0.36, 0.17), _klobouk(0.19, 0.05, 0.24, 0.12), _klobouk(-0.17, 0.03, 0.2, 0.1), _klobouk(0.05, -0.12, 0.15, 0.08)]) | mat("kuze_klobouk", color=(0.76, 0.42, 0.16), roughness=0.4)

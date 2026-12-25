@@ -1,0 +1,6 @@
+# Vzrostlá kytka
+def _prst(d) = extrude2d(fillet2d([(0, 0), (0.026 * d / 0.3, d * 0.3), (0.03 * d / 0.3, d * 0.5), (0, d), (-0.03 * d / 0.3, d * 0.5), (-0.026 * d / 0.3, d * 0.3)], r=0.002, segs=2), -0.0035, 0.0035)
+_list = union([_prst(0.3 * (1 - 0.13 * abs(i))) | rot(0, 0, 31 * i) for i in range(-3, 4)]) | deform("bend", axis=y, angle=26)
+stonek = cone(0.028, 0.012, 1.1, segs=14, at=(0, 0, 0.55)) | mat("list_stonek", color=(0.36, 0.48, 0.18), roughness=0.7)
+listy = union([_list | scale(1.15 - 0.09 * k) | move(0, 0.05, 0) | rot(38 - 4 * k, 0, 137.5 * k) | move(0, 0, 0.18 + 0.105 * k) for k in range(9)]) | mat("list", color=(0.16, 0.44, 0.13), roughness=0.55)
+palice = union([icosphere(0.055 - 0.004 * k, subdiv=2, at=(0.018 * cos(k * 2.4), 0.018 * sin(k * 2.4), 0.98 + 0.055 * k)) for k in range(6)]) | remesh(0.011) | deform("noise", amount=0.008, scale=22, octaves=2, seed=5) | mat("listi_kvet", color=(0.48, 0.60, 0.24), roughness=0.9)

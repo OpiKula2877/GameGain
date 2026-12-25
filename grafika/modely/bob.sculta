@@ -1,0 +1,23 @@
+# Brko Bob
+boty = union([oblo(k * 0.1, -0.05, 0.05, 0.085, 0.145, 0.07) | cut(box(1, 1, 0.2, at=(0, 0, -0.1))) for k in [-1, 1]]) | mat("latka_boty", color=(0.85, 0.16, 0.13), roughness=0.7)
+podrazky = union([oblo(k * 0.1, -0.05, 0.02, 0.092, 0.153, 0.03) | cut(box(1, 1, 0.2, at=(0, 0, -0.1))) for k in [-1, 1]]) | mat("guma", color=(0.95, 0.93, 0.88), roughness=0.6)
+nohy = union([koncetina([(k * 0.09, 0, 0.2), (k * 0.11, -0.01, 0.13), (k * 0.1, -0.01, 0.07)], 0.032, 0.03) for k in [-1, 1]]) | mat("latka_koncetiny", color=(0.20, 0.16, 0.24), roughness=0.8)
+filtr = revolve([(0, 0.16), (0.135, 0.16), (0.147, 0.175), (0.152, 0.36), (0, 0.36)], segs=56) | mat("korek", color=(0.80, 0.55, 0.28), roughness=0.85)
+prouzky = union([pipe(0.158, 0.13, 0.018, segs=56, at=(0, 0, 0.345)), pipe(0.156, 0.13, 0.008, segs=56, at=(0, 0, 0.318))]) | mat("kov_zlato", color=(1.0, 0.74, 0.22), metallic=1, roughness=0.3)
+telo = revolve([(0, 0.35), (0.154, 0.35), (0.158, 0.42), (0.178, 0.62), (0.2, 0.84), (0.212, 0.98), (0.2, 1.0), (0, 1.0)], segs=64) | deform("noise", amount=0.008, scale=9, octaves=2, seed=4) | smooth(60) | mat("papir", color=(0.96, 0.93, 0.85), roughness=0.9)
+lem = sweep(rect2d(0.035, 0.007), [((0.157 + 0.049 * i / 50) * cos(-0.9 + 4.6 * i / 50), (0.157 + 0.049 * i / 50) * sin(-0.9 + 4.6 * i / 50), 0.38 + 0.56 * i / 50) for i in range(51)], up=(0, 0, 1)) | mat("papir_lem", color=(0.87, 0.82, 0.70), roughness=0.9)
+zar = revolve([(0, 0.97), (0.208, 0.97), (0.216, 1.0), (0.205, 1.035), (0.16, 1.07), (0, 1.09)], segs=56) | deform("noise", amount=0.022, scale=11, octaves=3, seed=2) | mat("zar", color=(1.0, 0.32, 0.05), roughness=0.9, emissive=(1.0, 0.28, 0.03))
+popel = union([icosphere(0.055 + 0.03 * rand(i), subdiv=2, at=(0.12 * cos(i * 2.4) * sqrt(i / 11), 0.12 * sin(i * 2.4) * sqrt(i / 11), 1.075 + 0.03 * rand(i, seed=3))) for i in range(12)]) | remesh(0.012) | smooth(70) | mat("popel", color=(0.30, 0.28, 0.29), roughness=1.0)
+ruce = union([koncetina([(-0.17, 0, 0.58), (-0.3, 0.0, 0.52), (-0.33, -0.05, 0.42), (-0.26, -0.13, 0.4)], 0.03, 0.028), koncetina([(0.17, 0, 0.58), (0.3, 0, 0.56), (0.37, -0.04, 0.66), (0.35, -0.08, 0.76)], 0.03, 0.028)]) | mat("latka_koncetiny", color=(0.20, 0.16, 0.24), roughness=0.8)
+rukavice = union([
+  oblo(-0.245, -0.15, 0.4, 0.058, 0.05, 0.05), oblo(-0.21, -0.17, 0.44, 0.022, 0.024, 0.038, 18),
+  oblo(0.35, -0.09, 0.8, 0.052, 0.045, 0.058), oblo(0.33, -0.1, 0.875, 0.02, 0.02, 0.052, 18), oblo(0.375, -0.1, 0.872, 0.02, 0.02, 0.05, 18), oblo(0.298, -0.1, 0.8, 0.036, 0.022, 0.02, 18)])
+  | mat("latka_bila", color=(0.97, 0.95, 0.90), roughness=0.75)
+manzety = union([torus(0.036, 0.013, segs=24, rings=10, at=(0, 0, 0)) | rot(0, 70, 25) | move(-0.285, -0.115, 0.4), torus(0.036, 0.013, segs=24, rings=10) | rot(18, 0, 0) | move(0.352, -0.078, 0.745)]) | mat("latka_bila", color=(0.97, 0.95, 0.90), roughness=0.75)
+bile = oci(0.082, -0.138, 0.76, 0.078)
+duhovky = duha(0.082, -0.138, 0.76, 0.078)
+zornice = zorna(0.082, -0.138, 0.76, 0.078)
+odlesk = lesk(0.082, -0.138, 0.76, 0.078)
+vic = vicka(0.082, -0.138, 0.76, 0.078, 6) | mat("papir_vicka", color=(0.86, 0.78, 0.64), roughness=0.85)
+usta = koncetina([(-0.095, -0.165, 0.625), (-0.04, -0.197, 0.575), (0.05, -0.197, 0.575), (0.11, -0.16, 0.645)], 0.012, 0.012) | mat("usta", color=(0.25, 0.08, 0.08), roughness=0.6)
+jazyk = oblo(0.045, -0.19, 0.572, 0.03, 0.016, 0.034, 24) | mat("plet_jazyk", color=(0.92, 0.36, 0.38), roughness=0.35)

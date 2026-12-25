@@ -1,0 +1,5 @@
+# Lampion na dřevěném sloupku
+sloup = sweep(circle2d(0.035, segs=16), bezier([(0, 0, -0.05), (0.01, 0, 0.5), (-0.02, 0, 1.0), (0.0, 0, 1.25)], segs=12), scales=[1.2, 1, 0.8], cap="round") | add(koncetina([(0, 0, 1.12), (0.12, 0, 1.24), (0.3, 0, 1.2)], 0.024, 0.018)) | mat("drevo_tmave", color=(0.34, 0.21, 0.13), roughness=0.85)
+drat = cyl(0.004, 0.1, segs=8, at=(0.28, 0, 1.16)) | mat("kov", color=(0.6, 0.6, 0.64), metallic=1, roughness=0.4)
+lampion = revolve([(0, -0.14), (0.05, -0.14)] + [((0.13 * sqrt(max(0.02, 1 - (i / 7.0 - 1) * (i / 7.0 - 1) * 0.86))) * (1 if i % 2 == 0 else 0.93), -0.13 + 0.26 * i / 14) for i in range(15)] + [(0.05, 0.14), (0, 0.14)], segs=36) | move(0.28, 0, 0.98) | mat("lampion", color=(1.0, 0.55, 0.22), roughness=0.8, emissive=(1.0, 0.42, 0.12))
+cepicky = union([cyl(0.056, 0.025, segs=24, at=(0.28, 0, 0.98 + k * 0.145)) for k in [-1, 1]]) | mat("drevo_tmave", color=(0.34, 0.21, 0.13), roughness=0.85)

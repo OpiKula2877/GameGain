@@ -32,7 +32,9 @@ Projekt je v Godotu 4.8 (GDScript). Jeden projekt má dvě role: na PC se spust�
 | `ovladac/` | obrazovky telefonu |
 | `minihry/<id>/` | `logic.gd`, `phone.gd`, `pc.gd` |
 | `data/` | texty, slova, otázky, figurky |
-| `testy/` | testy a robot `play.gd` |
+| `assets/` | modely (GLB) a textury (WebP), jen pro PC |
+| `grafika/` | zdroje modelů pro Scultu a generátor textur |
+| `testy/` | testy, robot `play.gd` a snímky scény `ukazka.gd` |
 
 Příkazy předpokládají Godot v proměnné `G`:
 
@@ -46,5 +48,19 @@ bash testy/vse.sh                                          # všechny testy
 ```
 
 Skript `testy/vse.sh` hledá Godot v proměnné `GODOT`. S parametrem `--bot` hraje robot sám.
+
+### Grafika
+
+Modely popisují skripty `grafika/modely/*.sculta`. Vyrábí je `sculta-mcp` z `~/.sculta/bin`, pracovní složka je `~/Documents/Sculta`. Textury počítá `grafika/textury.py`, potřebuje numpy (stačí Python z Blenderu), a `grafika/zmensit.py` je převede na WebP (potřebuje Pillow).
+
+```bash
+python grafika/postav.py                                   # všechny modely
+python grafika/postav.py bob --nahled build/nahledy        # jeden model i s náhledem
+python grafika/textury.py drevo && python grafika/zmensit.py
+"$G" --headless --path . --import
+"$G" --path . -s testy/ukazka.gd -- --snimky=build/ukazka  # snímky kopce, figurek a kostek
+```
+
+Povrch modelu určuje začátek názvu materiálu: `drevo_dvere` dostane texturu dřeva. Přehled je v `herna/look.gd`.
 
 Nová minihra: složka se třemi skripty podle `core/minigame.gd` a její id v `minihry/registry.gd`.

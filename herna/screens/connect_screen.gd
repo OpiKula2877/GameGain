@@ -9,14 +9,17 @@ var _address: Label
 func _init() -> void:
 	Ui.fill(self)
 	var bg := ColorRect.new()
-	bg.color = Ui.NIGHT
+	bg.color = Color(Ui.NIGHT, 0.6)
 	add_child(Ui.fill(bg))
 	var center := CenterContainer.new()
 	add_child(Ui.fill(center))
 	var col := Ui.column(22)
 	col.custom_minimum_size.x = 820
 	center.add_child(col)
-	col.add_child(Ui.label("HULIVA", 110, Ui.LEAF))
+	var title := Ui.label("HULIVA", 130, Ui.LEAF)
+	title.add_theme_constant_override("outline_size", 26)
+	title.add_theme_color_override("font_outline_color", Ui.NIGHT)
+	col.add_child(title)
 	col.add_child(Ui.label("Otevřete appku v telefonech. PC si najdou samy.", 28))
 	var seats := Ui.row(24)
 	col.add_child(seats)
