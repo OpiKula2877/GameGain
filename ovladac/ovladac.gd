@@ -121,6 +121,8 @@ static func bottom_margin(safe: int, keyboard: int, ratio: float) -> int:
 
 
 func _process(_delta: float) -> void:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+		return
 	var height := DisplayServer.virtual_keyboard_get_height()
 	if height != _keyboard:
 		_keyboard = height
