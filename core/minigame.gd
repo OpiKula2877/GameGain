@@ -36,3 +36,11 @@ func view_for(_who: int) -> Dictionary:
 ## Prázdné, dokud se hraje. Potom {winner = 0 | 1 | -1} nebo {success = bool}.
 func result() -> Dictionary:
 	return {}
+
+
+## Bezpečné čtení čísla ze vstupu telefonu.
+static func number(data: Dictionary, key: String, default: float) -> float:
+	var v: Variant = data.get(key)
+	if (v is int or v is float) and is_finite(v):
+		return clampf(v, -1e6, 1e6)
+	return default

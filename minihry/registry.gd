@@ -1,7 +1,7 @@
 class_name MinigameRegistry
 ## Seznam miniher. Každá má složku s logic.gd, phone.gd a pc.gd.
 
-const IDS: Array[String] = []
+const IDS: Array[String] = ["serif", "pretahovana"]
 
 
 static func ids() -> Array[String]:
