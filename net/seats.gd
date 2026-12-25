@@ -35,6 +35,19 @@ func owns(player: int, token: String) -> bool:
 	return token != "" and _tokens[player] == token
 
 
+func tokens() -> Array[String]:
+	return _tokens.duplicate()
+
+
+## Usadí telefony tak, jak seděly v uložené partii, bez ohledu na pořadí připojení.
+func arrange(saved: Array[String]) -> void:
+	for i in 2:
+		if saved[i] != "" and _tokens[1 - i] == saved[i]:
+			_tokens.reverse()
+			_peers.reverse()
+			return
+
+
 func all_connected() -> bool:
 	return not _peers.has(0)
 

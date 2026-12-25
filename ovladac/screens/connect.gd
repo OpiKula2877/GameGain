@@ -22,7 +22,8 @@ func _build() -> void:
 	_input.placeholder_text = "192.168.1.20"
 	_input.custom_minimum_size.y = 64
 	_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_input.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER_DECIMAL
+	# Číselná klávesnice Androidu dovolí jen jednu tečku.
+	_input.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_URL
 	_input.add_theme_font_size_override("font_size", 26)
 	column.add_child(_input)
 	var b := Ui.button("Připojit na adresu", Ui.GOLD)

@@ -1,6 +1,7 @@
 extends PhoneScreen
 
 var _view := {}
+var _area: FlingArea
 
 
 func _build() -> void:
@@ -9,17 +10,20 @@ func _build() -> void:
 
 func show_view(view: Dictionary) -> void:
 	if view == _view:
+		# Stejný pohled přijde i po výpadku, kdy se hod cestou ztratil.
+		if not view.rolled:
+			_area.enabled = true
 		return
 	_view = view.duplicate()
 	Ui.clear(column)
 	if not view.rolled:
 		column.add_child(Ui.label("Huliva", 48, Ui.LEAF))
-		var area := FlingArea.new("HOĎ HULIVOU")
-		area.flung.connect(func(_strength):
-			area.enabled = false
+		_area = FlingArea.new("HOĎ HULIVOU")
+		_area.flung.connect(func(_strength):
+			_area.enabled = false
 			Input.vibrate_handheld(120)
 			action.emit({a = "huliva_hod"}))
-		column.add_child(area)
+		column.add_child(_area)
 		return
 	column.add_child(Ui.spacer())
 	if view.text != "":

@@ -10,6 +10,7 @@ const SHAKE := 25.0
 
 var enabled := true
 
+var _tracking := false
 var _start := Vector2.ZERO
 var _start_ms := 0
 var _shake_pause := 0.0
@@ -35,12 +36,15 @@ func _init(text := "HOĎ", hint := "Švihni nahoru, zatřes telefonem, nebo klep
 	col.add_child(b)
 
 
-func _gui_input(event: InputEvent) -> void:
+## Čte vstup dřív než tlačítko, protože palec na něm obvykle švih začíná.
+func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
+			_tracking = get_global_rect().has_point(event.position)
 			_start = event.position
 			_start_ms = Time.get_ticks_msec()
-		else:
+		elif _tracking:
+			_tracking = false
 			var seconds := (Time.get_ticks_msec() - _start_ms) / 1000.0
 			if is_fling(event.position - _start, seconds):
 				_fire(1.0 + (_start.y - event.position.y) / 300.0)

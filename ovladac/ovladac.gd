@@ -31,6 +31,7 @@ var _step := 0
 var _holder: MarginContainer
 var _pause: Button
 var _offline: PanelContainer
+var _keyboard := 0
 
 
 func _ready() -> void:
@@ -56,8 +57,12 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _step > 0:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST:
+		return
+	if _step > 0:
 		net.send_action({a = "pauza"})
+	else:
+		get_tree().quit()
 
 
 func _load_config(profile: String) -> void:
@@ -86,7 +91,12 @@ func _build() -> void:
 	_pause.custom_minimum_size = Vector2(48, 44)
 	_pause.pressed.connect(func(): net.send_action({a = "pauza"}))
 	add_child(_pause)
-	_offline = Ui.panel(Ui.label("Ztracené spojení, zkouším znovu…", 20, Ui.NIGHT), Ui.GOLD)
+	var lost := Ui.column()
+	lost.add_child(Ui.label("Ztracené spojení, zkouším znovu…", 20, Ui.NIGHT))
+	var back := Ui.button("Zpět na hledání", Ui.CREAM, 56)
+	back.pressed.connect(_leave)
+	lost.add_child(back)
+	_offline = Ui.panel(lost, Ui.GOLD)
 	_offline.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_offline.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_offline.visible = false
@@ -101,7 +111,20 @@ func _apply_safe_area() -> void:
 	var screen := DisplayServer.screen_get_size()
 	var ratio := float(BASE_SIZE.x) / screen.x
 	_holder.add_theme_constant_override("margin_top", int(safe.position.y * ratio))
-	_holder.add_theme_constant_override("margin_bottom", int((screen.y - safe.end.y) * ratio))
+	_holder.add_theme_constant_override("margin_bottom",
+			bottom_margin(screen.y - safe.end.y, _keyboard, ratio))
+
+
+## Klávesnice nesmí zakrýt pole, do kterého se píše.
+static func bottom_margin(safe: int, keyboard: int, ratio: float) -> int:
+	return int(maxi(safe, keyboard) * ratio)
+
+
+func _process(_delta: float) -> void:
+	var height := DisplayServer.virtual_keyboard_get_height()
+	if height != _keyboard:
+		_keyboard = height
+		_apply_safe_area()
 
 
 func _show_screen(screen_name: String, script: GDScript) -> void:
@@ -121,6 +144,14 @@ func _show_connect(status: String) -> void:
 	if status != "":
 		_screen.set_status(status)
 	_discovery.start_search()
+
+
+## Zapomene dosavadní PC, třeba když dostalo jinou adresu. Sedadlo drží token.
+func _leave() -> void:
+	net.close()
+	_config.set_value("hrac", "adresa", "")
+	_config.save(_config_path)
+	_show_connect("")
 
 
 func _join(address: String) -> void:

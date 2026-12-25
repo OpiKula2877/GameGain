@@ -15,6 +15,8 @@ var stand_bought: Array = []
 var used_minigames: Array[String] = []
 ## Paměť miniher mezi koly, například kdo naposledy maloval.
 var minigame_memory := {}
+## Čí telefon hraje za kterého hráče, ať se po obnovení neprohodí.
+var tokens: Array[String] = ["", ""]
 var rng := RandomNumberGenerator.new()
 
 
@@ -39,7 +41,7 @@ func to_dict() -> Dictionary:
 		stand_bought = stand_bought.duplicate(true),
 		used_minigames = Array(used_minigames),
 		minigame_memory = minigame_memory.duplicate(true),
-		seed = rng.seed, rng_state = rng.state,
+		tokens = Array(tokens), seed = rng.seed, rng_state = rng.state,
 	}
 
 
@@ -59,6 +61,7 @@ static func from_dict(d: Dictionary) -> GameState:
 	s.stand_bought = d.stand_bought
 	s.used_minigames.assign(d.used_minigames)
 	s.minigame_memory = d.minigame_memory
+	s.tokens.assign(d.get("tokens", ["", ""]))
 	s.rng.seed = d.seed
 	s.rng.state = d.rng_state
 	return s

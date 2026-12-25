@@ -162,6 +162,8 @@ func _new_game(settings: Dictionary, pawns: Array) -> void:
 
 
 func _begin(state: GameState) -> void:
+	net.seats.arrange(state.tokens)
+	state.tokens = net.seats.tokens()
 	flow = GameFlow.new(state, MinigameRegistry.create, MinigameRegistry.ids())
 	for p in 2:
 		flow.set_connected(p, net.seats.peer_of(p) != 0)

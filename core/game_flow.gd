@@ -43,7 +43,7 @@ func act(player: int, action: Dictionary) -> Array[Dictionary]:
 	if player < 0 or player > 1 or not kind is String:
 		return none
 	if kind == "pauza":
-		if missing_player() >= 0:
+		if missing_player() >= 0 or phase == "statistiky":
 			return none
 		paused = not paused
 		return [{e = "pauza", on = paused}]
@@ -98,7 +98,8 @@ func missing_player() -> int:
 
 
 func is_halted() -> bool:
-	return paused or missing_player() >= 0
+	# Závěrečné statistiky zůstanou na očích, i když už někdo odešel.
+	return phase != "statistiky" and (paused or missing_player() >= 0)
 
 
 func view_for(who: int) -> Dictionary:
@@ -109,7 +110,7 @@ func view_for(who: int) -> Dictionary:
 	var view := _phase_view(who)
 	view.step = step
 	view.player = who
-	view.can_pause = true
+	view.can_pause = phase != "statistiky"
 	return view
 
 

@@ -113,3 +113,14 @@ func test_showdown_repeats_until_decided() -> void:
 	eq(f.finale.winner, 1)
 	eq(f.view_for(0).screen, "huliva", "poražený hází")
 	eq(f.state.players[1].money, 5, "rozstřel není o peníze")
+
+
+func test_stats_stay_when_a_phone_leaves() -> void:
+	var f := _finale_flow({clubs = 3}, {}, [])
+	f.phase = "statistiky"
+	f.finale = {winner = 0}
+	f.set_connected(1, false)
+	ok(not f.is_halted(), "statistiky nezakryje pauza")
+	eq(f.view_for(0).screen, "statistiky")
+	eq(f.act(0, {a = "pauza"}), [] as Array[Dictionary])
+	eq(f.act(0, {a = "konec", step = f.step}), [{e = "konec"}] as Array[Dictionary])

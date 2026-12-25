@@ -39,3 +39,11 @@ func test_broken_save() -> void:
 	f.close()
 	ok(SaveFile.read(PATH) == null, "useknutý soubor")
 	SaveFile.clear(PATH)
+
+
+func test_save_remembers_phones() -> void:
+	var s := GameState.create({}, 1)
+	s.tokens = ["bob", "karel"]
+	SaveFile.write(s, PATH)
+	eq(SaveFile.read(PATH).tokens, ["bob", "karel"] as Array[String])
+	SaveFile.clear(PATH)
