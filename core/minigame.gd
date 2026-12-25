@@ -1,0 +1,38 @@
+class_name Minigame
+extends RefCounted
+## Rozhraní minihry. Logika bez grafiky, náhoda jen z ctx.rng.
+
+const PC := -1
+
+var rng: RandomNumberGenerator
+## Trvalá paměť minihry mezi koly.
+var memory := {}
+var handicap: Array[float] = [0.0, 0.0]
+
+
+func info() -> Dictionary:
+	return {id = "", title = "", kind = "duel", rules = ""}
+
+
+func setup(ctx: Dictionary) -> void:
+	rng = ctx.rng
+	memory = ctx.get("data", {})
+	handicap = ctx.get("handicap", handicap)
+
+
+func handle_input(_player: int, _data: Dictionary) -> void:
+	pass
+
+
+func tick(_delta: float) -> void:
+	pass
+
+
+## Co smí vidět hráč, nebo PC. Tajemství druhého sem nepatří.
+func view_for(_who: int) -> Dictionary:
+	return {}
+
+
+## Prázdné, dokud se hraje. Potom {winner = 0 | 1 | -1} nebo {success = bool}.
+func result() -> Dictionary:
+	return {}

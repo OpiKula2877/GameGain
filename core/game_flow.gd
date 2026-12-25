@@ -13,6 +13,8 @@ var step := 1
 var paused := false
 ## Předepsané hody pro testy.
 var debug_rolls: Array[int] = []
+var minigame: Minigame
+var stake := ""
 
 var _connected: Array[bool] = [true, true]
 var _order: Array[int] = [0, 0]
@@ -21,10 +23,15 @@ var _stand := -1
 var _pending: Array[int] = []
 var _after_huliva := ""
 var _huliva := {}
+var _factory: Callable
+var _ids: Array[String] = []
+var _confirmed: Array[bool] = [false, false]
 
 
-func _init(s: GameState) -> void:
+func _init(s: GameState, minigame_factory := Callable(), minigame_ids: Array[String] = []) -> void:
 	state = s
+	_factory = minigame_factory
+	_ids = minigame_ids
 	if s.round > 0:
 		phase = "hod"
 
@@ -59,11 +66,20 @@ func act(player: int, action: Dictionary) -> Array[Dictionary]:
 			# Stopka i vykouřeno jsou pro hru totéž.
 			if player == _pending[0] and not _huliva.is_empty():
 				return _finish_huliva()
+		["pravidla", "pripraven"]:
+			return _confirm(player)
+		["minihra", "vstup"]:
+			if action.get("data") is Dictionary:
+				minigame.handle_input(player, action.data)
+				return [{e = "vstup", player = player}] + _check_result()
 	return none
 
 
-func tick(_delta: float) -> Array[Dictionary]:
-	return []
+func tick(delta: float) -> Array[Dictionary]:
+	if phase != "minihra" or is_halted():
+		return []
+	minigame.tick(delta)
+	return _check_result()
 
 
 func set_connected(player: int, connected: bool) -> void:
@@ -115,6 +131,12 @@ func _phase_view(who: int) -> Dictionary:
 						value = _huliva.get("value", 0), take = _huliva.get("take", 0),
 						text = _huliva.get("text", "")}
 			return _wait("Huliva", "Hází %s. Tvař se soucitně." % _name(_pending[0]))
+		"pravidla":
+			var info := minigame.info()
+			return {screen = "pravidla", title = info.title, rules = info.rules, kind = info.kind,
+					stake = Stake.NAMES[stake], ready = _confirmed[maxi(who, 0)]}
+		"minihra":
+			return {screen = "minihra", id = minigame.info().id, game = minigame.view_for(who)}
 	return _wait("Koukej na PC", "")
 
 
@@ -263,7 +285,46 @@ func _end_round() -> Array[Dictionary]:
 	if state.players[0].at_top or state.players[1].at_top:
 		_enter("finale")
 		return []
+	if not _ids.is_empty() and state.round % int(state.settings.interval) == 0:
+		stake = Stake.draw(state.rng, state.settings.interval)
+		return _open_minigame(MinigameDeck.next(state, _ids))
 	return _next_round()
+
+
+func _open_minigame(id: String) -> Array[Dictionary]:
+	minigame = _factory.call(id)
+	_confirmed = [false, false]
+	_enter("pravidla")
+	return [{e = "rvacka", stake = stake, info = minigame.info()}]
+
+
+func _confirm(player: int) -> Array[Dictionary]:
+	if _confirmed[player]:
+		return []
+	_confirmed[player] = true
+	if _confirmed.has(false):
+		return [{e = "pripraven", player = player}]
+	var id: String = minigame.info().id
+	minigame.setup({rng = state.rng, handicap = Handicap.factors(state),
+			data = state.minigame_memory.get_or_add(id, {})})
+	_enter("minihra")
+	return [{e = "minihra", id = id}]
+
+
+func _check_result() -> Array[Dictionary]:
+	var result := minigame.result()
+	if result.is_empty():
+		return []
+	var info := minigame.info()
+	var before := [state.players[0].money, state.players[1].money]
+	var rollers := Stake.settle(state, stake, info.kind, result)
+	var out: Array[Dictionary] = [{e = "vysledek", info = info, stake = stake, result = result,
+			gains = [state.players[0].money - before[0], state.players[1].money - before[1]]}]
+	minigame = null
+	if rollers.is_empty():
+		return out + _next_round()
+	_start_huliva(rollers, "rvacka")
+	return out
 
 
 func _start_huliva(players: Array[int], after: String) -> void:
@@ -300,4 +361,6 @@ func _finish_huliva() -> Array[Dictionary]:
 	match _after_huliva:
 		"tah":
 			return out + _end_turn()
+		"rvacka":
+			return out + _next_round()
 	return out
