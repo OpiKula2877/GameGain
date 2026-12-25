@@ -1,0 +1,47 @@
+class_name SaveFile
+## Uložená partie: hlavička, otisk a data. Poškozený soubor se pozná dřív, než se čte.
+
+const PATH := "user://hra.sav"
+const MAGIC := "HULIVA"
+
+
+static func write(s: GameState, path := PATH) -> Error:
+	return store(path, s.to_dict())
+
+
+static func store(path: String, d: Dictionary) -> Error:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return FileAccess.get_open_error()
+	var data := var_to_bytes(d)
+	f.store_buffer(MAGIC.to_ascii_buffer())
+	f.store_buffer(_hash(data))
+	f.store_buffer(data)
+	return OK
+
+
+## Vrátí null, když partie chybí, je poškozená nebo z jiné verze.
+static func read(path := PATH) -> GameState:
+	if not FileAccess.file_exists(path):
+		return null
+	var all := FileAccess.get_file_as_bytes(path)
+	var head := MAGIC.length()
+	if all.size() <= head + 32 or all.slice(0, head) != MAGIC.to_ascii_buffer():
+		return null
+	var data := all.slice(head + 32)
+	if _hash(data) != all.slice(head, head + 32):
+		return null
+	var d: Variant = bytes_to_var(data)
+	return GameState.from_dict(d) if d is Dictionary else null
+
+
+static func clear(path := PATH) -> void:
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+
+
+static func _hash(data: PackedByteArray) -> PackedByteArray:
+	var h := HashingContext.new()
+	h.start(HashingContext.HASH_SHA256)
+	h.update(data)
+	return h.finish()
