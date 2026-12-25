@@ -2,6 +2,7 @@ extends SceneTree
 ## Spustí skutečnou hru pro zkoušky. Argumenty navíc:
 ##   --bot            mačká náhodná povolená tlačítka
 ##   --snimky=slozka  každé 2 s uloží snímek okna
+##   --rychlost=4     zrychlí animace
 ##   --konec=sekundy  ukončí program
 
 var _args := OS.get_cmdline_user_args()
@@ -9,6 +10,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _initialize() -> void:
+	Engine.time_scale = Main.option(_args, "rychlost", "1").to_float()
 	var main: Node = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	_rng.seed = hash(str(_args))
@@ -26,7 +28,7 @@ func _bot() -> void:
 	while true:
 		await create_timer(0.25).timeout
 		var buttons: Array = root.find_children("*", "Button", true, false).filter(
-				func(b): return b.is_visible_in_tree() and not b.disabled and b.text != "II")
+				func(b): return b.is_visible_in_tree() and not b.disabled and b.text not in ["II", "Konec", "Odveta", "Pokračovat v rozehrané", "Připojit na adresu"])
 		if not buttons.is_empty():
 			buttons[_rng.randi() % buttons.size()].pressed.emit()
 

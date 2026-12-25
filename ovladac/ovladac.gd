@@ -7,6 +7,14 @@ const SCREENS := {
 	"lobby": preload("res://ovladac/screens/lobby.gd"),
 	"cekej": preload("res://ovladac/screens/wait.gd"),
 	"pauza": preload("res://ovladac/screens/pause.gd"),
+	"figurky": preload("res://ovladac/screens/pawn.gd"),
+	"hod": preload("res://ovladac/screens/roll.gd"),
+	"stanek": preload("res://ovladac/screens/stand.gd"),
+	"huliva": preload("res://ovladac/screens/huliva.gd"),
+	"pravidla": preload("res://ovladac/screens/rules.gd"),
+	"minihra": preload("res://ovladac/screens/minigame.gd"),
+	"finale": preload("res://ovladac/screens/finale.gd"),
+	"statistiky": preload("res://ovladac/screens/stats.gd"),
 }
 const ConnectScreen := preload("res://ovladac/screens/connect.gd")
 

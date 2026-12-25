@@ -1,0 +1,192 @@
+{
+	"start": [
+		"Vítejte na Kopci. Já jsem MC Bongo a tohle je můj výkon trestu.",
+		"Dobrý večer. Nahoře je gauč. Dole jste vy. Souvislost si najděte.",
+		"Kamery běží, rodiče nevědí, můžeme začít.",
+		"Hrajeme o slávu, prachy a zbytky důstojnosti. Toho posledního je málo.",
+		"Vítejte u pořadu, který nikdo neobjednal a všichni zaplatí."
+	],
+	"kolo": [
+		"Další kolo. Čas letí, když ho mrháte.",
+		"Tak hoď, nebo umřem.",
+		"Pokračujeme. Bohužel.",
+		"Nové kolo, staré chyby.",
+		"Kopec se sám nevyleze. Zkoušel jsem čekat.",
+		"Jede se dál. Ambulance taky."
+	],
+	"hod_nizky": [
+		"Jednička. Tolik vám dávali i ve škole. Kéž by.",
+		"Jedna. Šnek se ohlédl a zasmál se.",
+		"Jedno políčko. To by zvládl i Luboš.",
+		"Jednička. Osud šetří.",
+		"Jedna. Kostka to myslela osobně."
+	],
+	"hod_vysoky": [
+		"Šestka! Užij si ji, víc štěstí letos nebude.",
+		"Šest. Někdo zaprodal duši, a levně.",
+		"Šestka. Kolena protestují už předem.",
+		"Šest políček. Nahoře řídne vzduch i úsudek.",
+		"Šestka. Statistika se omlouvá."
+	],
+	"vyplata": [
+		"Tři prachy. Finanční úřad už si dělá poznámky.",
+		"Výplata. Po zdanění gesto, před zdaněním taky gesto.",
+		"Peníze! Ukaž je mámě, ať má taky radost.",
+		"Tři prachy. V téhle ekonomice skoro rohlík.",
+		"Výplata dorazila. Důvod neznáme, neptejte se."
+	],
+	"pokuta": [
+		"Pokuta. Za co? Však ty víš.",
+		"Tři prachy pryč. Úředník si koupí nový razítko.",
+		"Pokuta za jízdu na kopec bez smyslu života.",
+		"Zaplať a usmívej se. Bez úsměvu je to dražší.",
+		"Pokuta. Odvolat se můžeš u boha, úřední hodiny neznáme."
+	],
+	"klid": [
+		"Nic. Přesně jako v neděli odpoledne.",
+		"Prázdné políčko. Připomíná mi moje manželství.",
+		"Tady se nic neděje. Užij si to, dokud můžeš.",
+		"Ticho. Jen vítr a výčitky.",
+		"Klid. Podezřelý klid."
+	],
+	"mytne": [
+		"{hrac} vybírá mýtné. {souper} vybírá kapsy.",
+		"Dálniční známka neplatí. {souper} platí.",
+		"Bylo tu obsazeno. {hrac} to řeší po evropsku. Poplatkem.",
+		"{souper} platí za to, že existuje. Vítej v dospělosti.",
+		"Mýtné. Přátelství je krásná věc, ale peníze jsou peníze."
+	],
+	"nakup": [
+		"Zlatá palice! K ničemu není, ale svítí.",
+		"Prodáno. Reklamace do pekla, třetí okénko.",
+		"Další Palice. Dědicové se poperou.",
+		"Nákup roku. Pro obchodníka.",
+		"Palice je doma. Peníze jsou v teple. Cizím."
+	],
+	"bez_nakupu": [
+		"Šetříme? Na co, na urnu?",
+		"Obchodník se tváří, jako by umřel pes.",
+		"Bez nákupu. I výloha se urazila.",
+		"Rozumné rozhodnutí. Takové tu nemáme rádi.",
+		"Tak nic. Palice pláče."
+	],
+	"huliva_pole": [
+		"Políčko Huliva. Bez soudu, bez obhájce.",
+		"Šlápnutí do zlatého. Je to za odměnu, nebo za trest? Ano.",
+		"Huliva zdarma. Nic lepšího zdarma nedostaneš.",
+		"Tady se neptáme proč. Tady se hází.",
+		"Kopec si vybral oběť."
+	],
+	"huliva_1": [
+		"Jeden. To je spíš aromaterapie.",
+		"Jeden potah. Babka Bonga se směje.",
+		"Jeden. Vesmír má dnes slitování.",
+		"Jednička. Ani plíce si nevšimnou.",
+		"Jeden. Takhle vypadá milost."
+	],
+	"huliva_2": [
+		"Dva. Jeden za sebe, druhý za nás.",
+		"Dva potahy. Symetrie je krásná.",
+		"Dva. Zlatá střední cesta do příkopu.",
+		"Dvojka. Rozumné, skoro jako recept od lékaře.",
+		"Dva. Komu se nelení, tomu se mlží."
+	],
+	"huliva_3": [
+		"Tři. Řekni sbohem krátkodobé paměti. Řekni sbohem čemu?",
+		"Tři potahy. Gauč se připravuje na přistání.",
+		"Tři. Od teď ti telefon přijde těžký.",
+		"Trojka. Doporučuji najít si předem ledničku.",
+		"Tři. Čas je stejně jen dohoda."
+	],
+	"huliva_4": [
+		"Čtyři. Notář už je na cestě.",
+		"Čtyřka. Vyberte někdo písničku na obřad.",
+		"Čtyři. Deset procent šance a stejně. To je talent.",
+		"Čtyři potahy. Uvidíme se na druhé straně.",
+		"Čtyři. Kdyby něco, řekneme, že tě neznáme."
+	],
+	"suchy_trest": [
+		"Strop je strop. Místo potahů ponížení.",
+		"Limit vyčerpán. Důstojnost je na řadě.",
+		"Dál už se nehulí. Dál už se jen trpí.",
+		"Plíce mají volno. Ego ne.",
+		"Suchý trest. Mokré budou jen oči."
+	],
+	"rvacka": [
+		"Rvačka! Konečně důvod, proč jsem vstal z rakve.",
+		"Je čas zjistit, kdo je ten horší z vás dvou.",
+		"Rvačka. Přátelství se odkládá u vchodu.",
+		"Minihra! Krátká, jako vaše pozornost.",
+		"Telefony do ruky, svědomí do kapsy."
+	],
+	"souboj_vyhra": [
+		"{hrac} vítězí. {souper} si jde sednout do kouta.",
+		"Gratuluju. {souper}, tvoji rodiče měli dvě možnosti a vybrali špatně.",
+		"{hrac} bere všechno. {souper} bere na vědomí.",
+		"Vítěz: {hrac}. Oběť: známá.",
+		"{souper}, to nebyla prohra. To byl životní styl."
+	],
+	"remiza": [
+		"Remíza. Oba stejně špatní, krásná rovnost.",
+		"Nerozhodně. Porota odešla na oběd.",
+		"Remíza. Nikdo nevyhrál, nejvíc jsem prohrál já.",
+		"Stejně. Jako vejce vejci, jen míň užiteční.",
+		"Nerozhodně. Ani prohrát neumíte pořádně."
+	],
+	"coop_uspech": [
+		"Povedlo se. Dejte to do životopisu, nic lepšího tam nemáte.",
+		"Spolupráce! Komunisti by plakali dojetím.",
+		"Dokázali jste to. Přepisuji závěť i statistiky.",
+		"Úspěch. Náhoda je mocná čarodějka.",
+		"Dva idioti, jeden výsledek. Klobouk dolů."
+	],
+	"coop_prohra": [
+		"Dva mozky. Dohromady skoro jeden.",
+		"Týmová práce: nikdo za nic nemůže.",
+		"Prohráli jste společně. To se nepočítá jako terapie.",
+		"Kdybyste byli záchranáři, hřbitov by přistavoval.",
+		"Neúspěch. Ale hezky synchronizovaný."
+	],
+	"vrchol": [
+		"{hrac} je na vrcholu! Dál už to půjde jen z kopce. Doslova.",
+		"Vrchol! {hrac} zapichuje vlajku do gauče.",
+		"{hrac} už je nahoře. Kyslík ani smysl tu nejsou.",
+		"Máme tu horolezce. Dohrajeme kolo a pak se bude soudit.",
+		"{hrac} je nahoře. {souper} studuje podrážky."
+	],
+	"bankrot": [
+		"Nula prachů. Konečně jsi zase sám sebou.",
+		"Bankrot. Exekutor pozdravuje a nic nenese.",
+		"Kapsy prázdné, hlava taky. Aspoň to ladí.",
+		"Nula. Kulaté číslo, hranatý osud.",
+		"Na mizině. Vítej mezi umělci."
+	],
+	"finale": [
+		"Gong! Sečteme škody.",
+		"Konec hry. Ne života, i když rozdíl je malý.",
+		"Zhasněte. Teď se rozdávají ceny a výčitky.",
+		"Tohle je ta chvíle, kdy se ukáže, že jste celou dobu počítali špatně.",
+		"Finále. Prosím o ticho, vzpomínáme na vaši důstojnost."
+	],
+	"zhulenec": [
+		"Cena za celoživotní dílo, odvedené za čtyřicet minut.",
+		"Zhulenec večera. Plíce děkují, že už to skončilo.",
+		"Tahle cena se nedává. Tahle cena se vykašle.",
+		"Rodina je hrudá. Pardon. Hrdá.",
+		"Aplaus! Pomalý, ať to stihne zaregistrovat."
+	],
+	"rozstrel": [
+		"Naprostá shoda. Rozhodne Poslední šluk.",
+		"Remíza na všech frontách. Vytáhněte revolvery.",
+		"Účetní to vzdal. Rozhodne Šerif.",
+		"Stejně Palic, stejně prachů, stejně beznadějní.",
+		"Nerozhodně. Tak postaru, v pravé poledne."
+	],
+	"vitez": [
+		"{hrac} je Král kopce! Koruna je z alobalu, jako všechno tady.",
+		"Král kopce: {hrac}. Království: jeden gauč, dva drobky.",
+		"{hrac} vyhrává. {souper} dostane ještě jednu ránu osudu.",
+		"Sláva! {hrac} zůstane v dějinách. Asi do rána.",
+		"Vítězí {hrac}. {souper}, nech tu klíče a odejdi."
+	]
+}

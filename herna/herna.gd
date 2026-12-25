@@ -1,19 +1,46 @@
 class_name Herna
 extends Node
-## PC: drží hru, přijímá akce telefonů a kreslí společnou obrazovku.
+## PC: drží hru, přijímá akce telefonů, přehrává události a kreslí společnou obrazovku.
+
+const VIEW_INTERVAL := 0.066
 
 var net: Net
+var flow: GameFlow
 
 var _discovery: Discovery
+var _layer: CanvasLayer
 var _connect: ConnectScreen
+var _hill: Hill
+var _hud: Hud
+var _dice: DiceStage
+var _screen: Control
+var _pause: PcScreen
+var _pause_text: Label
+var _events: EventPlayer
+var _bongo := Moderator.new()
+var _next_views := 0.0
 
 
 func _ready() -> void:
-	_connect = ConnectScreen.new()
-	add_child(_connect)
-	_connect.set_addresses(Addresses.usable(IP.get_local_addresses()))
+	_layer = CanvasLayer.new()
+	add_child(_layer)
+	_events = EventPlayer.new()
+	_events.handlers = _handlers()
+	_events.finished.connect(_sync)
+	add_child(_events)
+	_pause = PcScreen.new(800.0, 0.85)
+	_pause.column.add_child(Ui.label("PAUZA", 90, Ui.GOLD))
+	_pause_text = Ui.label("", 30)
+	_pause.column.add_child(_pause_text)
+	_pause.visible = false
+	var top_layer := CanvasLayer.new()
+	top_layer.layer = 5
+	top_layer.add_child(_pause)
+	add_child(top_layer)
+	_show_connect()
 	net.player_joined.connect(_on_joined)
 	net.player_left.connect(_on_left)
+	net.action_received.connect(_on_action)
 	if net.host() != OK:
 		_connect.set_error("Port %d je obsazený. Neběží už jedna Huliva?" % Net.GAME_PORT)
 		return
@@ -22,19 +49,346 @@ func _ready() -> void:
 	_discovery.start_host(Net.GAME_PORT)
 
 
+func _process(delta: float) -> void:
+	if flow == null or _events.busy:
+		return
+	var events := flow.tick(delta)
+	if not events.is_empty():
+		_play(events)
+	elif flow.phase == "minihra" and not flow.is_halted():
+		_screen.show_view(flow.minigame.view_for(Minigame.PC))
+		_next_views -= delta
+		if _next_views <= 0.0:
+			_next_views = VIEW_INTERVAL
+			_send_views()
+
+
+# --- Spojení ---
+
 func _on_joined(player: int) -> void:
 	print("připojen ", player)
-	_refresh()
+	_seats_changed(player, true)
 
 
 func _on_left(player: int) -> void:
 	print("odpojen ", player)
-	_refresh()
+	_seats_changed(player, false)
 
 
-func _refresh() -> void:
-	var taken := [net.seats.peer_of(0) != 0, net.seats.peer_of(1) != 0]
-	_connect.set_seats(taken)
+func _seats_changed(player: int, connected: bool) -> void:
+	if flow:
+		flow.set_connected(player, connected)
+		_update_pause()
+	else:
+		net.seats.forget_disconnected()
+		if _connect:
+			_connect.set_seats([net.seats.peer_of(0) != 0, net.seats.peer_of(1) != 0])
+			if net.seats.all_connected():
+				_show_settings()
+		elif not net.seats.all_connected():
+			_show_connect()
+	_send_views()
+
+
+func _on_action(player: int, action: Dictionary) -> void:
+	if flow == null:
+		return
+	if _events.busy and str(action.get("a")) != "pauza":
+		return
+	var events := flow.act(player, action)
+	if events.is_empty():
+		return
+	var kind: String = events[0].e
+	if kind == "pauza" or (kind == "vstup" and events.size() == 1):
+		_update_pause()
+		_send_views()
+	elif kind == "odveta":
+		_new_game(flow.state.settings, [flow.state.players[0].pawn, flow.state.players[1].pawn])
+	elif kind == "konec":
+		get_tree().quit()
+	else:
+		_play(events)
+
+
+func _send_views() -> void:
 	for p in 2:
-		net.send_view(p, {screen = "lobby", step = 0, player = p,
-				text = "Oba sedíte." if net.seats.all_connected() else "Čekáme na druhého."})
+		net.send_view(p, _view_for(p))
+
+
+func _view_for(p: int) -> Dictionary:
+	if flow == null:
+		return {screen = "lobby", step = 0, player = p, can_pause = false,
+				text = "Nastavte hru myší na PC." if net.seats.all_connected() else "Čekáme na druhého."}
+	if _events.busy and not flow.is_halted():
+		return {screen = "cekej", step = flow.step, player = p, can_pause = true,
+				title = "Koukej na PC", text = ""}
+	return flow.view_for(p)
+
+
+# --- Obrazovky ---
+
+func _show(screen: Control) -> void:
+	if _screen:
+		_screen.queue_free()
+	_screen = screen
+	_connect = screen as ConnectScreen
+	if screen:
+		_layer.add_child(screen)
+
+
+func _show_connect() -> void:
+	var s := ConnectScreen.new()
+	s.set_addresses(Addresses.usable(IP.get_local_addresses()))
+	s.set_seats([net.seats.peer_of(0) != 0, net.seats.peer_of(1) != 0])
+	_show(s)
+
+
+func _show_settings() -> void:
+	var saved := SaveFile.read()
+	var s := SettingsScreen.new(saved != null)
+	s.start.connect(func(settings): _new_game(settings, []))
+	s.resume.connect(func(): _begin(saved))
+	_show(s)
+
+
+func _new_game(settings: Dictionary, pawns: Array) -> void:
+	SaveFile.clear()
+	_begin(GameState.create(settings, randi()))
+	if pawns.size() == 2:
+		for p in 2:
+			flow.act(p, {a = "figurka", id = pawns[p], step = flow.step})
+		_place_pawns()
+		_sync()
+
+
+func _begin(state: GameState) -> void:
+	flow = GameFlow.new(state, MinigameRegistry.create, MinigameRegistry.ids())
+	for p in 2:
+		flow.set_connected(p, net.seats.peer_of(p) != 0)
+	if _hill:
+		_hill.queue_free()
+		_hud.queue_free()
+		_dice.queue_free()
+	_show(null)
+	_hill = Hill.new(state.board)
+	add_child(_hill)
+	_dice = DiceStage.new()
+	_layer.add_child(_dice)
+	_hud = Hud.new()
+	_layer.add_child(_hud)
+	if state.players[1].pawn != "" and state.players[0].pawn != "":
+		_place_pawns()
+	_hud.say(_bongo.line("start", "", ""))
+	_sync()
+
+
+func _place_pawns() -> void:
+	var s := flow.state
+	_hill.set_pawns([s.players[0].pawn, s.players[1].pawn] as Array[String],
+			[s.players[0].pos, s.players[1].pos] as Array[int])
+
+
+## Po animacích srovná obrazovku PC i telefonů se stavem hry.
+func _sync() -> void:
+	_hud.refresh(flow.state)
+	_hud.visible = flow.phase not in ["figurky", "minihra"]
+	_hud.show_title("")
+	match flow.phase:
+		"figurky":
+			if not _screen is PawnsScreen:
+				_show(PawnsScreen.new())
+			_screen.refresh(flow.state)
+		"poradi":
+			_show(null)
+			_hill.follow(-1)
+			_hud.show_title("Kdo začne? Házejte oba.")
+		"hod":
+			_show(null)
+			SaveFile.write(flow.state)
+			_hill.follow(flow.state.current)
+			_hud.show_title("Hraje %s" % _name(flow.state.current), Ui.PLAYER[flow.state.current])
+		"stanek":
+			_hud.show_title("%s u stánku" % _name(flow.state.current), Ui.PLAYER[flow.state.current])
+		"huliva":
+			_show(null)
+			var who := flow.huliva_player()
+			_hill.follow(who)
+			_hud.show_title(flow.huliva_text() if flow.huliva_rolled() else "%s hází Hulivou" % _name(who),
+					Ui.PLAYER[who])
+		"pravidla":
+			if not _screen is RulesScreen:
+				_show(RulesScreen.new(flow.minigame.info(), flow.stake))
+			_screen.set_waiting(flow.waiting_names())
+		"minihra":
+			_show(MinigameRegistry.pc_screen(flow.minigame.info().id))
+			_screen.show_view(flow.minigame.view_for(Minigame.PC))
+		"finale":
+			if not _screen is FinaleScreen:
+				_show(FinaleScreen.new(_names()))
+		"statistiky":
+			SaveFile.clear()
+			_hill.follow(-1)
+			_hud.visible = false
+			_show(StatsScreen.new(flow.state, flow.finale.winner))
+	_update_pause()
+	_send_views()
+
+
+func _update_pause() -> void:
+	_pause.visible = flow.is_halted()
+	var missing := flow.missing_player()
+	if missing < 0:
+		_pause_text.text = "Pokračovat jde z kteréhokoli telefonu."
+	else:
+		_pause_text.text = "Čekáme, až se %s vrátí na příjem." % _name(missing)
+
+
+func _name(player: int) -> String:
+	return flow.player_name(player)
+
+
+func _names() -> Array[String]:
+	return [_name(0), _name(1)]
+
+
+# --- Události ---
+
+func _play(events: Array[Dictionary]) -> void:
+	_events.play(events)
+	_send_views()
+
+
+func _say(key: String, player := 0) -> void:
+	_hud.say(_bongo.line(key, _name(player), _name(1 - player)))
+
+
+func _pause_for(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _handlers() -> Dictionary:
+	return {
+		"figurka": func(_e):
+			if flow.phase == "poradi":
+				_screen.refresh(flow.state)
+				await _pause_for(1.2)
+				_place_pawns(),
+		"poradi": func(e):
+			_hud.show_title("")
+			await _dice.throw(CubeDie.new(), e.value, "%s: %d" % [_name(e.player), e.value], 0.7),
+		"poradi_remiza": func(_e):
+			_hud.show_title("Stejně. Znovu!")
+			await _pause_for(1.2),
+		"zacina": func(e):
+			_hud.show_title("Začíná %s" % _name(e.player), Ui.PLAYER[e.player])
+			await _pause_for(1.6),
+		"kolo": func(_e):
+			_hud.refresh(flow.state)
+			if randf() < 0.5:
+				_say("kolo"),
+		"hod": func(e):
+			_hud.show_title("")
+			_hud.hush()
+			_hill.follow(e.player)
+			await _dice.throw(CubeDie.new(), e.value, str(e.value), 0.5)
+			if e.value == 1 or e.value == 6:
+				_say("hod_nizky" if e.value == 1 else "hod_vysoky", e.player),
+		"posun": func(e):
+			await _hill.walk(e.player, e.from, e.to),
+		"nakup": func(e):
+			_hud.refresh(flow.state)
+			_hill.pawn(e.player).celebrate()
+			_hud.show_title("Zlatá palice!", Ui.GOLD)
+			_say("nakup", e.player)
+			await _pause_for(2.0),
+		"bez_nakupu": func(e):
+			_hud.show_title("")
+			_say("bez_nakupu", e.player)
+			await _pause_for(1.2),
+		"mytne": func(e):
+			_hud.refresh(flow.state)
+			_hud.show_title("Mýtné: %d prachy" % e.amount if e.amount > 1 else "Mýtné: 1 prach",
+					Ui.PLAYER[e.player])
+			_say("mytne", e.player)
+			await _pause_for(2.2),
+		"pole": _on_field,
+		"vrchol": func(e):
+			_hud.refresh(flow.state)
+			_hill.pawn(e.player).celebrate()
+			_hud.show_title("Vrchol! +1 Palice" if e.first else "Vrchol. Pozdě, ale přece.", Ui.GOLD)
+			if e.first:
+				_say("vrchol", e.player)
+			await _pause_for(3.0),
+		"huliva": func(e):
+			_hud.show_title("")
+			await _dice.throw(TetraDie.new(), e.value, _puffs_text(e.value), 1.4)
+			_hud.refresh(flow.state)
+			_say("huliva_%d" % e.value, e.player),
+		"suchy_trest": func(e):
+			_say("suchy_trest", e.player)
+			_hud.show_title(e.text)
+			await _pause_for(1.5),
+		"rvacka": func(e):
+			_hill.follow(-1)
+			_hud.show_title("RVAČKA!" if e.stake != "rozstrel" else "POSLEDNÍ ŠLUK", Ui.ROSE)
+			_say("rvacka" if e.stake != "rozstrel" else "rozstrel")
+			await _pause_for(2.4),
+		"vysledek": _on_result,
+		"finale": func(e):
+			_hill.follow(-1)
+			_hud.show_title("GONG!", Ui.GOLD)
+			_say("finale")
+			await _pause_for(3.0)
+			_hud.show_title("")
+			_hud.hush()
+			var s := FinaleScreen.new(_names())
+			_show(s)
+			await s.run(e.data),
+		"vitez": func(e):
+			_show(null)
+			_hud.visible = true
+			_hud.refresh(flow.state)
+			_hill.follow(e.player)
+			_hill.pawn(e.player).celebrate()
+			_hud.show_title("Král kopce: %s" % _name(e.player), Ui.GOLD)
+			_say("vitez", e.player)
+			await _pause_for(5.0),
+	}
+
+
+func _on_field(e: Dictionary) -> void:
+	_hud.refresh(flow.state)
+	match e.field:
+		"vyplata":
+			_hud.show_title("+%d prachy" % e.amount, Ui.LEAF)
+		"pokuta":
+			_hud.show_title("Pokuta %d" % e.amount if e.amount != 0 else "Pokuta, ale není z čeho", Ui.ROSE)
+		"huliva":
+			_hud.show_title("Políčko Huliva", Ui.EMBER)
+	if e.field == "pokuta" and flow.state.players[e.player].money == 0:
+		_say("bankrot", e.player)
+	else:
+		_say("huliva_pole" if e.field == "huliva" else e.field, e.player)
+	await _pause_for(1.8)
+
+
+func _on_result(e: Dictionary) -> void:
+	_show(null)
+	_hud.visible = true
+	_hud.refresh(flow.state)
+	var gains := "   ".join([0, 1].map(func(p): return "%s +%d" % [_name(p), e.gains[p]]))
+	if e.info.kind == "coop":
+		_hud.show_title("Povedlo se!\n" + gains if e.result.success else "Prohráli jste oba.",
+				Ui.LEAF if e.result.success else Ui.ROSE)
+		_say("coop_uspech" if e.result.success else "coop_prohra")
+	elif e.result.winner == -1:
+		_hud.show_title("Remíza\n" + gains)
+		_say("remiza")
+	else:
+		_hud.show_title("Vítěz: %s\n%s" % [_name(e.result.winner), gains], Ui.PLAYER[e.result.winner])
+		_say("souboj_vyhra", e.result.winner)
+	await _pause_for(4.0)
+
+
+static func _puffs_text(n: int) -> String:
+	return "1 potah" if n == 1 else "%d potahy" % n

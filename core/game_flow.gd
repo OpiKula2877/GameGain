@@ -104,7 +104,7 @@ func view_for(who: int) -> Dictionary:
 	if is_halted():
 		var missing := missing_player()
 		return {screen = "pauza", step = step, can_pause = false,
-				waiting_for = "" if missing < 0 else _name(missing)}
+				waiting_for = "" if missing < 0 else player_name(missing)}
 	var view := _phase_view(who)
 	view.step = step
 	view.player = who
@@ -121,22 +121,22 @@ func _phase_view(who: int) -> Dictionary:
 		"poradi":
 			if _order[maxi(who, 0)] == 0:
 				return {screen = "hod", title = "Kdo začne?", text = "Vyšší číslo jde první."}
-			return _wait("Hodil jsi %d" % _order[maxi(who, 0)], "Čekáme na soupeře.")
+			return _wait("Padlo ti %d" % _order[maxi(who, 0)], "Čekáme na soupeře.")
 		"hod":
 			if who == state.current:
 				return {screen = "hod", title = "Jsi na tahu", text = _summary(me)}
-			return _wait("Na tahu je %s" % _name(state.current), _summary(me))
+			return _wait("Na tahu je %s" % player_name(state.current), _summary(me))
 		"stanek":
 			if who == state.current:
 				return {screen = "stanek", price = Economy.stand_price(state, _stand),
 						money = me.money}
-			return _wait("Koukej na PC", "%s smlouvá u stánku." % _name(state.current))
+			return _wait("Koukej na PC", "%s smlouvá u stánku." % player_name(state.current))
 		"huliva":
 			if who == _pending[0]:
 				return {screen = "huliva", rolled = not _huliva.is_empty(),
 						value = _huliva.get("value", 0), take = _huliva.get("take", 0),
 						text = _huliva.get("text", "")}
-			return _wait("Huliva", "Hází %s. Tvař se soucitně." % _name(_pending[0]))
+			return _wait("Huliva", "Hází %s. Tvař se soucitně." % player_name(_pending[0]))
 		"pravidla":
 			var info := minigame.info()
 			return {screen = "pravidla", title = info.title, rules = info.rules, kind = info.kind,
@@ -166,9 +166,29 @@ static func clubs_text(n: int) -> String:
 	return "%d Palice" % n if n >= 2 and n <= 4 else "%d Palic" % n
 
 
-func _name(player: int) -> String:
+func player_name(player: int) -> String:
 	var n := state.players[player].name
 	return n if n != "" else "Hráč %d" % (player + 1)
+
+
+func huliva_player() -> int:
+	return _pending[0]
+
+
+func huliva_rolled() -> bool:
+	return not _huliva.is_empty()
+
+
+## Kolik má hráč na řadě potáhnout, nebo jaký má suchý trest.
+func huliva_text() -> String:
+	if _huliva.has("text"):
+		return _huliva.text
+	var n: int = _huliva.take
+	return "%s: %s" % [player_name(_pending[0]), "1 potah" if n == 1 else "%d potahy" % n]
+
+
+func waiting_names() -> Array:
+	return [0, 1].filter(func(p): return not _confirmed[p]).map(player_name)
 
 
 func _enter(next: String) -> void:
