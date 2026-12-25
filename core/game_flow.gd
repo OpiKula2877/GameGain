@@ -15,6 +15,7 @@ var paused := false
 var debug_rolls: Array[int] = []
 var minigame: Minigame
 var stake := ""
+var finale := {}
 
 var _connected: Array[bool] = [true, true]
 var _order: Array[int] = [0, 0]
@@ -72,6 +73,11 @@ func act(player: int, action: Dictionary) -> Array[Dictionary]:
 			if action.get("data") is Dictionary:
 				minigame.handle_input(player, action.data)
 				return [{e = "vstup", player = player}] + _check_result()
+		["finale", "dalsi"]:
+			return _open_showdown() if finale.winner == -1 else _crown()
+		["statistiky", "odveta"], ["statistiky", "konec"]:
+			step += 1
+			return [{e = kind}]
 	return none
 
 
@@ -137,6 +143,12 @@ func _phase_view(who: int) -> Dictionary:
 					stake = Stake.NAMES[stake], ready = _confirmed[maxi(who, 0)]}
 		"minihra":
 			return {screen = "minihra", id = minigame.info().id, game = minigame.view_for(who)}
+		"finale":
+			return {screen = "finale", tie = finale.winner == -1, won = finale.winner == who,
+					text = _summary(me)}
+		"statistiky":
+			return {screen = "statistiky", won = finale.winner == who, puffs = me.puffs,
+					wins = me.wins, earned = me.earned, spent = me.spent}
 	return _wait("Koukej na PC", "")
 
 
@@ -283,12 +295,24 @@ func _end_turn() -> Array[Dictionary]:
 
 func _end_round() -> Array[Dictionary]:
 	if state.players[0].at_top or state.players[1].at_top:
+		finale = Finale.compute(state)
 		_enter("finale")
-		return []
+		return [{e = "finale", data = finale}]
 	if not _ids.is_empty() and state.round % int(state.settings.interval) == 0:
 		stake = Stake.draw(state.rng, state.settings.interval)
 		return _open_minigame(MinigameDeck.next(state, _ids))
 	return _next_round()
+
+
+## Poslední šluk: jedno kolo Šerifa, dokud se nerozhodne.
+func _open_showdown() -> Array[Dictionary]:
+	stake = "rozstrel"
+	return _open_minigame("serif")
+
+
+func _crown() -> Array[Dictionary]:
+	_start_huliva([1 - int(finale.winner)], "finale")
+	return [{e = "vitez", player = finale.winner}]
 
 
 func _open_minigame(id: String) -> Array[Dictionary]:
@@ -305,8 +329,9 @@ func _confirm(player: int) -> Array[Dictionary]:
 	if _confirmed.has(false):
 		return [{e = "pripraven", player = player}]
 	var id: String = minigame.info().id
-	minigame.setup({rng = state.rng, handicap = Handicap.factors(state),
-			data = state.minigame_memory.get_or_add(id, {})})
+	var data: Dictionary = {rounds = 1} if stake == "rozstrel" \
+			else state.minigame_memory.get_or_add(id, {})
+	minigame.setup({rng = state.rng, handicap = Handicap.factors(state), data = data})
 	_enter("minihra")
 	return [{e = "minihra", id = id}]
 
@@ -315,6 +340,9 @@ func _check_result() -> Array[Dictionary]:
 	var result := minigame.result()
 	if result.is_empty():
 		return []
+	if stake == "rozstrel":
+		finale.winner = result.winner
+		return _open_showdown() if result.winner == -1 else _crown()
 	var info := minigame.info()
 	var before := [state.players[0].money, state.players[1].money]
 	var rollers := Stake.settle(state, stake, info.kind, result)
@@ -363,4 +391,6 @@ func _finish_huliva() -> Array[Dictionary]:
 			return out + _end_turn()
 		"rvacka":
 			return out + _next_round()
+		"finale":
+			_enter("statistiky")
 	return out
