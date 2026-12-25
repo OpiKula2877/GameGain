@@ -1,0 +1,5 @@
+# Křišťálová koule na stolku s ubrusem
+stolek = loft([(0, [(0.52 * (1 + 0.06 * cos(9 * 2 * pi * i / 90)) * cos(2 * pi * i / 90), 0.52 * (1 + 0.06 * cos(9 * 2 * pi * i / 90)) * sin(2 * pi * i / 90)) for i in range(90)]), (0.55, [(0.44 * cos(2 * pi * i / 90), 0.44 * sin(2 * pi * i / 90)) for i in range(90)]), (0.6, [(0.42 * cos(2 * pi * i / 90), 0.42 * sin(2 * pi * i / 90)) for i in range(90)])], segs=90) | smooth(60) | mat("latka_ubrus", color=(0.34, 0.12, 0.52), roughness=0.9)
+podstavec = revolve([(0, 0.6), (0.2, 0.6), (0.21, 0.63), (0.14, 0.68), (0.17, 0.74), (0, 0.74)], segs=44) | mat("kov_zlato", color=(1.0, 0.74, 0.22), metallic=1, roughness=0.3)
+koule = sphere(0.24, segs=48, rings=28, at=(0, 0, 0.93)) | mat("sklo", color=(0.62, 0.72, 1.0, 0.42), roughness=0.03, alpha=0.42)
+zare = icosphere(0.1, subdiv=3, at=(0, 0, 0.92)) | deform("noise", amount=0.05, scale=9, octaves=2, seed=4) | mat("lampion", color=(0.72, 0.40, 1.0), roughness=0.5, emissive=(0.55, 0.2, 1.0))

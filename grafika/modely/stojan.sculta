@@ -1,0 +1,5 @@
+# Malířský stojan; plátno 2,6 x 2,6 má střed ve výšce 2,05 a přidá ho hra
+nohy = union([cyl(0.05, 3.75, segs=16) | rot(0, k * -7, 0) | move(k * 0.85, 0.1, 1.85) for k in [-1, 1]] + [cyl(0.05, 3.6, segs=16) | rot(-17, 0, 0) | move(0, 0.72, 1.72)]) | mat("drevo_stojan", color=(0.66, 0.44, 0.26), roughness=0.75)
+police = box(2.7, 0.24, 0.09, at=(0, -0.06, 0.69)) | bevel(all, 0.02, segs=2) | mat("drevo_stojan", color=(0.60, 0.39, 0.22), roughness=0.75)
+pricka = box(1.5, 0.08, 0.1, at=(0, 0.12, 3.42)) | bevel(all, 0.02, segs=2) | mat("drevo_stojan", color=(0.60, 0.39, 0.22), roughness=0.75)
+blok = box(2.66, 0.09, 2.66, at=(0, 0.0, 2.05)) | bevel(all, 0.015, segs=2) | mat("papir_ram", color=(0.86, 0.80, 0.68), roughness=0.9)

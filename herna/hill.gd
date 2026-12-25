@@ -13,7 +13,6 @@ var _pawns: Array[Pawn] = []
 var _pos := [0, 0]
 var _camera: Camera3D
 var _prizes: Array[Node3D] = []
-var _field_looks := {}
 var _follow := -1
 var _angle := 0.0
 var _decor := RandomNumberGenerator.new()
@@ -116,48 +115,7 @@ func _face(player: int, field: int) -> void:
 
 
 func _build_sky() -> void:
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	env.sky = Look.sky()
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("b9b4dc")
-	env.ambient_light_energy = 0.6
-	env.ambient_light_sky_contribution = 0.25
-	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_white = 6.0
-	env.ssao_enabled = true
-	env.ssao_radius = 0.7
-	env.ssao_intensity = 2.2
-	env.glow_enabled = true
-	env.glow_intensity = 0.55
-	env.glow_bloom = 0.04
-	env.fog_enabled = true
-	env.fog_light_color = Color("a78bb0")
-	env.fog_density = 0.0045
-	env.fog_aerial_perspective = 0.55
-	env.fog_sky_affect = 0.0
-	env.adjustment_enabled = true
-	env.adjustment_contrast = 1.05
-	env.adjustment_saturation = 1.12
-	var we := WorldEnvironment.new()
-	we.environment = env
-	add_child(we)
-	var sun := DirectionalLight3D.new()
-	sun.light_color = Color("ffd9ae")
-	sun.light_energy = 2.3
-	sun.light_angular_distance = 1.2
-	sun.shadow_enabled = true
-	sun.shadow_blur = 1.4
-	sun.directional_shadow_max_distance = 55.0
-	sun.look_at_from_position(Vector3(-0.62, 0.62, -0.76), Vector3.ZERO)
-	add_child(sun)
-	var fill := DirectionalLight3D.new()
-	fill.light_color = Color("a9b8ff")
-	fill.light_energy = 0.4
-	fill.light_specular = 0.0
-	fill.look_at_from_position(Vector3(0.7, 0.5, 0.6), Vector3.ZERO)
-	add_child(fill)
+	Look.add_evening(self)
 
 
 func _build_terrain() -> void:
@@ -197,24 +155,7 @@ func _text(text: String, size: int, color: Color, outline := 12) -> Label3D:
 ## Kámen s barevnou plochou.
 func _field(p: Vector3, kind: String) -> void:
 	var node := Look.add(self, "pole", p + Vector3(0, -0.06, 0), p.x * 7.0)
-	for m: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
-		for i in m.mesh.get_surface_count():
-			if m.mesh.surface_get_material(i).resource_name == "pole":
-				m.set_surface_override_material(i, _field_material(kind))
-
-
-func _field_material(kind: String) -> StandardMaterial3D:
-	if not _field_looks.has(kind):
-		var source := StandardMaterial3D.new()
-		source.albedo_color = FIELD_COLORS[kind]
-		var m := Look.surface("pole", source)
-		m.roughness = 0.8
-		m.metallic_specular = 0.25
-		m.emission_enabled = true
-		m.emission = FIELD_COLORS[kind]
-		m.emission_energy_multiplier = 0.3 if kind in ["huliva", "vrchol"] else 0.06
-		_field_looks[kind] = m
-	return _field_looks[kind]
+	Look.paint(node, FIELD_COLORS[kind], 0.3 if kind in ["huliva", "vrchol"] else 0.06)
 
 
 ## Stánek s Palicí na vnitřní straně cesty, čelem ven.

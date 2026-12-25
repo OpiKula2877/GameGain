@@ -1,0 +1,2 @@
+# Dvě rukavice na laně, lano jde podél osy X
+rukavice = union([pest(0, 0, 0) | rot(0, 90, 0) | move(k * 0.1, 0, 0) for k in [-1, 1]]) | mat("latka_bila", color=(0.97, 0.95, 0.90), roughness=0.75)

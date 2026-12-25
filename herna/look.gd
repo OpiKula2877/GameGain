@@ -10,10 +10,10 @@ const SURFACES := {
 	"listi": ["listi", 0.6, 1.6], "jehlici": ["jehlici", 1.1, 1.2], "skala": ["skala", 0.7, 1.0],
 	"beton": ["beton", 0.42, 0.8], "omitka": ["omitka", 1.5, 0.6], "tasky": ["tasky", 0.95, 1.0],
 	"cihly": ["cihly", 1.6, 1.0], "hlina": ["omitka", 3.0, 1.0], "kov": ["kov", 1.5, 0.3],
-	"pole": ["omitka", 1.4, 0.5], "ploutev": ["srst", 1.4, 0.4],
+	"trava": ["trava", 1.1, 1.0], "pole": ["omitka", 1.4, 0.5], "ploutev": ["srst", 1.4, 0.4],
 }
 ## Skála a listí mají vlastní barvu nebo tmavé stíny, proto se barva modelu zesvětlí.
-const BRIGHTEN := {"listi": 1.7, "jehlici": 1.8, "srst": 1.35, "vlasy": 1.05, "skala": 1.5, "kura": 1.4,
+const BRIGHTEN := {"trava": 2.6, "listi": 1.7, "jehlici": 1.8, "srst": 1.35, "vlasy": 1.05, "skala": 1.5, "kura": 1.4,
 		"popel": 1.5, "drevo": 1.3, "vlna": 1.2}
 
 static var _materials := {}
@@ -112,6 +112,162 @@ static func sky() -> Sky:
 
 static func _cloud_noise() -> Texture2D:
 	return texture("omitka", "barva")
+
+
+## Soumrak venku: obloha, mlha, slunce a studené doplňkové světlo.
+static func add_evening(parent: Node3D, fog := 0.0045) -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky()
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("b9b4dc")
+	env.ambient_light_energy = 0.6
+	env.ambient_light_sky_contribution = 0.25
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.fog_enabled = true
+	env.fog_light_color = Color("a78bb0")
+	env.fog_density = fog
+	env.fog_aerial_perspective = 0.55
+	env.fog_sky_affect = 0.0
+	_finish(env)
+	_add_environment(parent, env)
+	var sun := DirectionalLight3D.new()
+	sun.light_color = Color("ffd9ae")
+	sun.light_energy = 2.3
+	sun.light_angular_distance = 1.2
+	sun.shadow_enabled = true
+	sun.shadow_blur = 1.4
+	sun.directional_shadow_max_distance = 55.0
+	sun.look_at_from_position(Vector3(-0.62, 0.62, -0.76), Vector3.ZERO)
+	parent.add_child(sun)
+	var fill := DirectionalLight3D.new()
+	fill.light_color = Color("a9b8ff")
+	fill.light_energy = 0.4
+	fill.light_specular = 0.0
+	fill.look_at_from_position(Vector3(0.7, 0.5, 0.6), Vector3.ZERO)
+	parent.add_child(fill)
+
+
+## Uvnitř: tmavé pozadí, slabé okolní světlo. Lampy si přidá scéna.
+static func add_indoor(parent: Node3D, ambient: Color, energy := 0.4) -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("0c0818")
+	env.sky = sky()
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = ambient
+	env.ambient_light_energy = energy
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	_finish(env)
+	_add_environment(parent, env)
+
+
+static func _finish(env: Environment) -> void:
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_white = 6.0
+	env.ssao_enabled = true
+	env.ssao_radius = 0.7
+	env.ssao_intensity = 2.2
+	env.glow_enabled = true
+	env.glow_intensity = 0.55
+	env.glow_bloom = 0.04
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.05
+	env.adjustment_saturation = 1.12
+
+
+static func _add_environment(parent: Node3D, env: Environment) -> void:
+	var we := WorldEnvironment.new()
+	we.environment = env
+	parent.add_child(we)
+
+
+## Rovná plocha s texturou, která se opakuje podle souřadnic světa.
+static func plate(parent: Node3D, texture_name: String, size: Vector2, repeat: float, tint := Color.WHITE) -> MeshInstance3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = tint
+	m.uv1_triplanar = true
+	m.uv1_world_triplanar = true
+	m.uv1_scale = Vector3.ONE * repeat
+	m.albedo_texture = texture(texture_name, "barva")
+	m.normal_enabled = true
+	m.normal_texture = texture(texture_name, "normal")
+	m.ao_enabled = true
+	m.ao_texture = texture(texture_name, "orm")
+	m.roughness_texture = texture(texture_name, "orm")
+	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+	m.metallic_specular = 0.35
+	var plane := PlaneMesh.new()
+	plane.size = size
+	var node := MeshInstance3D.new()
+	node.mesh = plane
+	node.material_override = m
+	parent.add_child(node)
+	return node
+
+
+## Barva nátěru „pole“, tedy tabulí a tlačítek, které mění barvu za hry.
+static func paint(node: Node3D, color: Color, glow := 0.0) -> void:
+	var key := "nater %s %s" % [color, glow]
+	if not _materials.has(key):
+		var source := StandardMaterial3D.new()
+		source.albedo_color = color
+		var m := surface("pole", source)
+		m.roughness = 0.7
+		m.metallic_specular = 0.25
+		if glow > 0.0:
+			m.emission_enabled = true
+			m.emission = color
+			m.emission_energy_multiplier = glow
+		_materials[key] = m
+	for mesh: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+		for i in mesh.mesh.get_surface_count():
+			if mesh.mesh.surface_get_material(i).resource_name == "pole":
+				mesh.set_surface_override_material(i, _materials[key])
+
+
+## Jednorázový výtrysk kapek, jisker nebo konfet. Sám po sobě uklidí.
+static func burst(parent: Node3D, pos: Vector3, colors: Array[Color], amount: int, speed: float,
+		size := 0.09, glow := false, life := 1.3) -> void:
+	var p := GPUParticles3D.new()
+	p.amount = amount
+	p.lifetime = life
+	p.one_shot = true
+	p.explosiveness = 0.95
+	var move := ParticleProcessMaterial.new()
+	move.direction = Vector3.UP
+	move.spread = 75.0
+	move.initial_velocity_min = speed * 0.4
+	move.initial_velocity_max = speed
+	move.gravity = Vector3(0, -5.5, 0)
+	move.scale_min = 0.5
+	move.scale_max = 1.4
+	var pick := Gradient.new()
+	pick.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	pick.offsets = PackedFloat32Array(range(colors.size()).map(func(i: int) -> float: return i / float(colors.size())))
+	pick.colors = PackedColorArray(colors)
+	move.color_initial_ramp = GradientTexture1D.new()
+	(move.color_initial_ramp as GradientTexture1D).gradient = pick
+	p.process_material = move
+	p.draw_pass_1 = _dot(size * 1.6, true) if glow else _chip(size)
+	p.position = pos
+	p.finished.connect(p.queue_free)
+	parent.add_child(p)
+	p.emitting = true
+
+
+static func _chip(size: float) -> SphereMesh:
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
+	m.roughness = 0.5
+	var ball := SphereMesh.new()
+	ball.radius = size / 2.0
+	ball.height = size * 0.8
+	ball.radial_segments = 8
+	ball.rings = 4
+	ball.material = m
+	return ball
 
 
 ## Prostředí pro malé náhledy figurek a kostek s průhledným pozadím.

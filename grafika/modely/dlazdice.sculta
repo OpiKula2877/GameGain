@@ -1,0 +1,3 @@
+# Drn, hrana 0,92, vršek ve výšce 0,2
+hlina = box(0.92, 0.92, 0.17, at=(0, 0, 0.065)) | bevel(vertical, 0.09, segs=4) | mat("hlina", color=(0.36, 0.22, 0.13), roughness=1)
+drn = box(0.95, 0.95, 0.09, at=(0, 0, 0.16)) | bevel(vertical, 0.1, segs=4) | bevel(outer_rim, 0.03, segs=3) | mat("trava", color=(0.60, 0.80, 0.35), roughness=0.95)

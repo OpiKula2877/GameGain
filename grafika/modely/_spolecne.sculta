@@ -7,3 +7,5 @@ def zorna(x, y, z, r) = union([oblo(k * x * 0.93, y - r * 0.84, z - r * 0.12, r 
 def lesk(x, y, z, r) = union([sphere(r * 0.12, segs=14, rings=8, at=(k * x * 0.93 - r * 0.2, y - r * 1.07, z + r * 0.04)) for k in [-1, 1]]) | mat("lesk", color=(1, 1, 1), roughness=0.1, emissive=(1, 1, 1))
 def _vicko(r, sklon) = sphere(r * 1.12, segs=36, rings=18) | cut(box(r * 4, r * 4, r * 3, at=(0, 0, -r * 1.5))) | rot(sklon, 0, 0)
 def vicka(x, y, z, r, sklon=14) = union([_vicko(r, sklon) | rot(0, -8 * k, 0) | move(k * x, y, z) for k in [-1, 1]])
+def pest(x, y, z) = union([oblo(x, y + 0.01, z, 0.062, 0.058, 0.066, 28)] + [oblo(x - 0.035, y - 0.045, z + 0.04 - 0.029 * i, 0.04, 0.026, 0.0165, 18) for i in range(4)] + [oblo(x + 0.03, y - 0.04, z + 0.05, 0.02, 0.04, 0.018, 18)])
+def manzeta(x, y, z) = torus(0.042, 0.017, segs=26, rings=10) | rot(90, 0, 0) | move(x, y, z)

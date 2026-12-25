@@ -1,0 +1,4 @@
+# Stáčené lano podél osy X, délka 9
+_smycka = union2d(union2d(circle2d(0.036, at=(0.032, 0), segs=16), circle2d(0.036, at=(-0.016, 0.0277), segs=16)), circle2d(0.036, at=(-0.016, -0.0277), segs=16))
+lano = sweep(_smycka, [(-4.5 + 9.0 * i / 240, 0, 0) for i in range(241)], twist=9000, up=(0, 0, 1)) | smooth(60) | mat("latka_lano", color=(0.80, 0.62, 0.36), roughness=0.95)
+fabor = union([box(0.05, 0.16, 0.16) | bevel(all, 0.02, segs=2), extrude2d([(-0.02, 0), (0.1, -0.02), (0.12, -0.34), (0.05, -0.27), (-0.03, -0.36)], -0.1, -0.085, plane="xz")]) | mat("latka_fabor", color=(0.90, 0.14, 0.22), roughness=0.8)

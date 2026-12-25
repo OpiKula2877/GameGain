@@ -1,0 +1,9 @@
+# Revolver v rukavici, hlaveň míří proti ose Y
+rukavice = pest(0, 0, 0) | mat("latka_bila", color=(0.97, 0.95, 0.90), roughness=0.75)
+lem = manzeta(0, 0.07, -0.005) | mat("latka_bila", color=(0.97, 0.95, 0.90), roughness=0.75)
+pazba = koncetina([(0, 0.0, 0.07), (0, 0.02, 0.0), (0, 0.05, -0.08), (0, 0.06, -0.12)], 0.03, 0.036) | mat("drevo_pazba", color=(0.42, 0.20, 0.10), roughness=0.5)
+ram = box(0.052, 0.2, 0.075, at=(0, -0.09, 0.105)) | bevel(all, 0.014, segs=3) | mat("kov_ocel", color=(0.50, 0.53, 0.60), metallic=1, roughness=0.3)
+valec = cyl(0.05, 0.1, segs=36, axis=y, at=(0, -0.1, 0.11)) | cut(union([cyl(0.013, 0.2, segs=14, axis=y, at=(0.05 * cos(pi * i / 3), -0.13, 0.11 + 0.05 * sin(pi * i / 3))) for i in range(6)])) | mat("kov_ocel", color=(0.62, 0.65, 0.72), metallic=1, roughness=0.25)
+hlaven = cyl(0.026, 0.27, segs=28, axis=y, at=(0, -0.3, 0.125)) | add(torus(0.026, 0.008, segs=28, rings=10) | rot(90, 0, 0) | move(0, -0.43, 0.125)) | cut(cyl(0.015, 0.1, segs=20, axis=y, at=(0, -0.44, 0.125))) | mat("kov_ocel", color=(0.50, 0.53, 0.60), metallic=1, roughness=0.3)
+muska = box(0.01, 0.03, 0.022, at=(0, -0.41, 0.158)) | mat("kov_zlato", color=(1.0, 0.74, 0.22), metallic=1, roughness=0.3)
+kohout = box(0.016, 0.03, 0.05, at=(0, 0.015, 0.155)) | rot(0, 0, 0) | mat("kov_zlato", color=(1.0, 0.74, 0.22), metallic=1, roughness=0.3)

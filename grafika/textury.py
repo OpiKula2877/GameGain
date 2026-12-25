@@ -167,6 +167,31 @@ def cesta():
     save("cesta", mix(c, s, stone), h, 7, 0.95 - 0.22 * stone, ao=1.5)
 
 
+def pisek():
+    n = 1024
+    wave = np.sin((grid(n)[1] * 22 + noise(n, 161, 2, 2.0) * 7) * 2 * np.pi) * 0.5 + 0.5
+    fine = noise(n, 162, 50, 0.5)
+    big = noise(n, 163, 2, 1.8)
+    d1, _, cid = cells(n, 22, 164, 1)
+    r = np.random.default_rng(165).random(22 * 22)[cid]
+    size = 0.05 + 0.13 * r ** 3
+    stone = smooth(0, 0.05, size - d1) * (r > 0.35)
+    h = 0.3 * wave * big + 0.14 * fine + 0.25 * big + stone * 0.22
+    c = mix(np.broadcast_to(rgb("b27a45"), (n, n, 3)), rgb("e9bd80"), norm(0.5 * big + 0.25 * wave * big + 0.25 * fine))
+    c = mix(c, mix(np.broadcast_to(rgb("8d6a50"), (n, n, 3)), rgb("d0b495"), r), stone)
+    save("pisek", c, h, 6, 0.95 - 0.15 * stone, ao=1.0)
+
+
+def blato():
+    n = 512
+    big = noise(n, 171, 2, 2.0)
+    lumps = noise(n, 172, 6, 1.7)
+    wet = smooth(0.52, 0.42, big * 0.4 + lumps * 0.6)
+    h = 0.75 * np.maximum(lumps, 0.45) + 0.05 * noise(n, 173, 30, 0.8) * (1 - wet)
+    c = mix(np.broadcast_to(rgb("5a3b22"), (n, n, 3)), rgb("2f1d11"), wet)
+    save("blato", c * (0.8 + 0.4 * big)[..., None], h, 8, 0.75 - 0.68 * wet, ao=0.8)
+
+
 def skala():
     n = 1024
     a1, a2, i1 = cells(n, 5, 11, 1.0, 0.16, 1.5)
@@ -392,7 +417,7 @@ def kov():
          0.26 + 0.24 * brush + 0.12 * (scratch > 0), 1.0, ao=0.2)
 
 
-ALL = [trava, cesta, skala, listi, jehlici, kura, drevo, latka, vlna, srst, kuze, supiny, omitka, beton, tasky,
+ALL = [trava, cesta, pisek, blato, skala, listi, jehlici, kura, drevo, latka, vlna, srst, kuze, supiny, omitka, beton, tasky,
        cihly, papir, kov]
 OUT.mkdir(parents=True, exist_ok=True)
 wanted = sys.argv[1:]

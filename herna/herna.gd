@@ -230,7 +230,11 @@ func _sync() -> void:
 				_show(RulesScreen.new(flow.minigame.info(), flow.stake))
 			_screen.set_waiting(flow.waiting_names())
 		"minihra":
-			_show(MinigameRegistry.pc_screen(flow.minigame.info().id))
+			if not SceneScreen.belongs(_screen, flow.minigame):
+				var scene: SceneScreen = MinigameRegistry.pc_screen(flow.minigame.info().id)
+				scene.game = flow.minigame
+				scene.set_cast([flow.state.players[0].pawn, flow.state.players[1].pawn] as Array[String], _names())
+				_show(scene)
 			_screen.show_view(flow.minigame.view_for(Minigame.PC))
 		"finale":
 			if not _screen is FinaleScreen:

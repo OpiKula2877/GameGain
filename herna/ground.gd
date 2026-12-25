@@ -95,6 +95,11 @@ func _grass(random: RandomNumberGenerator) -> MultiMeshInstance3D:
 		places.append(Transform3D(turn, Vector3(cos(a) * r, h - 0.02, sin(a) * r)))
 		var warm := random.randf()
 		tints.append(Color(0.8 + 0.5 * warm, 0.85 + 0.25 * warm, 0.8 + 0.2 * h / 8.0) * random.randf_range(0.75, 1.1))
+	return tufts(places, tints, random)
+
+
+## Trsy trávy na daných místech.
+static func tufts(places: Array[Transform3D], tints: Array[Color], random: RandomNumberGenerator) -> MultiMeshInstance3D:
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_custom_data = true
@@ -112,8 +117,24 @@ func _grass(random: RandomNumberGenerator) -> MultiMeshInstance3D:
 	return node
 
 
+## Rovná louka. free(x, z) řekne, kde tráva smí růst.
+static func meadow(area: Rect2, count: int, free: Callable, random: RandomNumberGenerator) -> MultiMeshInstance3D:
+	var places: Array[Transform3D] = []
+	var tints: Array[Color] = []
+	for i in count:
+		var x := random.randf_range(area.position.x, area.end.x)
+		var z := random.randf_range(area.position.y, area.end.y)
+		if not free.call(x, z):
+			continue
+		var size := random.randf_range(0.6, 1.3)
+		places.append(Transform3D(Basis(Vector3.UP, random.randf() * TAU).scaled(Vector3.ONE * size), Vector3(x, 0, z)))
+		var warm := random.randf()
+		tints.append(Color(0.8 + 0.5 * warm, 0.85 + 0.25 * warm, 0.85) * random.randf_range(0.75, 1.1))
+	return tufts(places, tints, random)
+
+
 ## Trs ze sedmi zahnutých stébel.
-func _tuft(random: RandomNumberGenerator) -> ArrayMesh:
+static func _tuft(random: RandomNumberGenerator) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var index := 0

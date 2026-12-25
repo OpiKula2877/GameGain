@@ -1,0 +1,4 @@
+# Zlatý peníz s lístkem, stojí na hraně
+peniz = cyl(0.22, 0.06, segs=48, axis=y, at=(0, 0, 0.24)) | cut(union([cyl(0.175, 0.03, segs=48, axis=y, at=(0, k * 0.03, 0.24)) for k in [-1, 1]])) | bevel(sharp, 0.006, segs=2) | mat("zlato", color=(1.0, 0.76, 0.16), metallic=0.45, roughness=0.32, emissive=(0.32, 0.2, 0.02))
+def _cip(d) = extrude2d([(0, 0), (d * 0.12, d * 0.45), (0, d), (-d * 0.12, d * 0.45)], -0.028, 0.028, plane="xz")
+listek = union([_cip(0.15 * (1 - 0.13 * abs(i))) | rot(0, 33 * i, 0) | move(0, 0.0015 * i, 0.18) for i in range(-3, 4)]) | remesh(0.006) | mat("zlato", color=(1.0, 0.76, 0.16), metallic=0.45, roughness=0.32, emissive=(0.32, 0.2, 0.02))

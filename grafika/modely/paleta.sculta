@@ -1,0 +1,9 @@
+# Paleta v rukavici
+rukavice = pest(0, 0.02, -0.06) | mat("latka_bila", color=(0.97, 0.95, 0.90), roughness=0.75)
+paleta = extrude2d(ellipse2d(0.3, 0.22, segs=48), 0, 0.022) | cut(cyl(0.045, 0.2, segs=24, at=(0.14, 0.09, 0))) | rot(24, 0, 0) | mat("drevo_paleta", color=(0.76, 0.52, 0.30), roughness=0.6)
+def _flek(x, y) = oblo(x, y, 0.024, 0.042, 0.038, 0.018, 20) | rot(24, 0, 0)
+cervena = _flek(-0.2, 0.03) | mat("lak_a", color=(0.90, 0.10, 0.12), roughness=0.25)
+zluta = _flek(-0.12, -0.11) | mat("lak_b", color=(1.0, 0.76, 0.08), roughness=0.25)
+modra = _flek(0.01, -0.14) | mat("lak_c", color=(0.10, 0.28, 0.86), roughness=0.25)
+zelena = _flek(0.14, -0.1) | mat("lak_d", color=(0.16, 0.62, 0.16), roughness=0.25)
+bila = _flek(-0.08, 0.1) | mat("lak_e", color=(0.98, 0.96, 0.92), roughness=0.25)

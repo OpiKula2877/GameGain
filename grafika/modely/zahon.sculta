@@ -1,0 +1,4 @@
+# Dřevěný rám záhonu na 4 x 4 drny, vnitřek 4,1
+ram = box(4.5, 4.5, 0.3, at=(0, 0, 0.1)) | cut(box(4.1, 4.1, 1, at=(0, 0, 0.1))) | bevel(sharp, 0.025, segs=2) | mat("drevo_steny", color=(0.60, 0.36, 0.20), roughness=0.85)
+puda = box(4.15, 4.15, 0.08, at=(0, 0, -0.02)) | mat("hlina", color=(0.26, 0.15, 0.09), roughness=1)
+rohy = union([box(0.24, 0.24, 0.44, at=(i * 2.15, j * 2.15, 0.15)) | bevel(all, 0.03, segs=2) for i in [-1, 1] for j in [-1, 1]]) | mat("drevo_tmave", color=(0.34, 0.20, 0.12), roughness=0.85)

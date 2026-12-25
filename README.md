@@ -34,7 +34,7 @@ Projekt je v Godotu 4.8 (GDScript). Jeden projekt má dvě role: na PC se spust�
 | `data/` | texty, slova, otázky, figurky |
 | `assets/` | modely (GLB) a textury (WebP), jen pro PC |
 | `grafika/` | zdroje modelů pro Scultu a generátor textur |
-| `testy/` | testy, robot `play.gd` a snímky scény `ukazka.gd` |
+| `testy/` | testy, robot `play.gd` a snímky scén `ukazka.gd`, `ukazka_miniher.gd` |
 
 Příkazy předpokládají Godot v proměnné `G`:
 
@@ -59,8 +59,11 @@ python grafika/postav.py bob --nahled build/nahledy        # jeden model i s ná
 python grafika/textury.py drevo && python grafika/zmensit.py
 "$G" --headless --path . --import
 "$G" --path . -s testy/ukazka.gd -- --snimky=build/ukazka  # snímky kopce, figurek a kostek
+"$G" --path . -s testy/ukazka_miniher.gd -- --snimky=build/ukazka --jen=serif  # snímky scén miniher
 ```
 
 Povrch modelu určuje začátek názvu materiálu: `drevo_dvere` dostane texturu dřeva. Přehled je v `herna/look.gd`.
+
+Každá minihra má na PC vlastní 3D scénu. Základ (kamera, figurky hráčů, titulek, jmenovky, konfety) je v `herna/scene_screen.gd`, scéna sama v `minihry/*/pc.gd`: `_build()` ji postaví a `_update(view)` do ní promítne stav hry.
 
 Nová minihra: složka se třemi skripty podle `core/minigame.gd` a její id v `minihry/registry.gd`.

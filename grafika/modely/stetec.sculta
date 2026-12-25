@@ -1,0 +1,6 @@
+# Štětec v rukavici, míří vzhůru a dopředu
+rukavice = pest(0, 0, 0) | mat("latka_bila", color=(0.97, 0.95, 0.90), roughness=0.75)
+_t = cyl(0.016, 0.46, segs=14, at=(0, 0, 0.08))
+nasada = _t | rot(20, 0, 0) | mat("lak_nasada", color=(0.86, 0.24, 0.16), roughness=0.3)
+objimka = cyl(0.022, 0.08, segs=18, at=(0, 0, 0.34)) | rot(20, 0, 0) | mat("kov_zlato", color=(1.0, 0.74, 0.22), metallic=1, roughness=0.3)
+stetiny = revolve([(0, 0.37), (0.022, 0.37), (0.034, 0.42), (0.026, 0.48), (0, 0.55)], segs=22) | rot(20, 0, 0) | mat("lak_barva", color=(0.12, 0.30, 0.85), roughness=0.4)
