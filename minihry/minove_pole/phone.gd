@@ -26,6 +26,7 @@ func _init() -> void:
 		var b := Ui.button("", Ui.PLUM, 80)
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func(): input.emit({mine = i} if _placing else {cell = i}))
+		b.add_theme_color_override("font_disabled_color", Ui.NIGHT)
 		grid.add_child(b)
 		_cells.append(b)
 	_stop = Ui.button("Stačilo, beru body", Ui.GOLD)

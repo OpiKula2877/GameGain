@@ -3,6 +3,7 @@ extends SceneTree
 ##   --bot            mačká náhodná povolená tlačítka
 ##   --snimky=slozka  každé 2 s uloží snímek okna
 ##   --rychlost=4     zrychlí animace
+##   --pokracovat     robot zvolí rozehranou hru
 ##   --konec=sekundy  ukončí program
 
 var _args := OS.get_cmdline_user_args()
@@ -29,6 +30,11 @@ func _bot() -> void:
 		await create_timer(0.25).timeout
 		var buttons: Array = root.find_children("*", "Button", true, false).filter(
 				func(b): return b.is_visible_in_tree() and not b.disabled and b.text not in ["II", "Konec", "Odveta", "Pokračovat v rozehrané", "Připojit na adresu"])
+		if _args.has("--pokracovat"):
+			for b: Button in root.find_children("*", "Button", true, false):
+				if b.text == "Pokračovat v rozehrané" and b.is_visible_in_tree():
+					print("pokračuji v rozehrané")
+					buttons = [b]
 		if not buttons.is_empty():
 			buttons[_rng.randi() % buttons.size()].pressed.emit()
 		for edit: LineEdit in root.find_children("*", "LineEdit", true, false):

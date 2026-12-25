@@ -112,3 +112,13 @@ func test_reconnect_mid_minigame() -> void:
 	eq(f.view_for(0), before)
 	f.tick(0.5)
 	eq(game.time, 1.0)
+
+
+func test_events_are_typed() -> void:
+	var f := _flow(1)
+	_to_game(f)
+	f.stake = "prachy"
+	for data in [{x = 1}, {win = true}]:
+		var events: Array = f.act(0, {a = "vstup", data = data, step = f.step})
+		ok(events.is_typed(), "Herna čeká pole událostí s typem")
+	ok(f.tick(0.1).is_typed())

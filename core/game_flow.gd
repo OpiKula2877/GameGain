@@ -72,7 +72,8 @@ func act(player: int, action: Dictionary) -> Array[Dictionary]:
 		["minihra", "vstup"]:
 			if action.get("data") is Dictionary:
 				minigame.handle_input(player, action.data)
-				return [{e = "vstup", player = player}] + _check_result()
+				var out: Array[Dictionary] = [{e = "vstup", player = player}]
+				return out + _check_result()
 		["finale", "dalsi"]:
 			return _open_showdown() if finale.winner == -1 else _crown()
 		["statistiky", "odveta"], ["statistiky", "konec"]:

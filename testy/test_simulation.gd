@@ -45,7 +45,11 @@ func _play(length: int, interval: int, seed: int, sum: Dictionary) -> void:
 				a.a = "dalsi"
 			_:
 				continue
-		for e in f.act(p, a):
+		var events: Array = f.act(p, a)
+		if not events.is_typed():
+			ok(false, "události bez typu ve fázi %s" % f.phase)
+			return
+		for e in events:
 			if e.e == "huliva":
 				takes[e.player] += e.take
 			elif e.e == "rvacka":

@@ -80,17 +80,19 @@ func _player_panel(player: int) -> Control:
 	return p
 
 
-func refresh(s: GameState) -> void:
+## `before` jsou Palice a prachy před bonusy, ať panel neprozradí finále.
+func refresh(s: GameState, before: Array = []) -> void:
 	for i in 2:
 		var p := s.players[i]
 		_panels[i].name.text = p.name
-		_panels[i].money.text = "%s   %d prachů" % [GameFlow.clubs_text(p.clubs), p.money]
+		var clubs: int = p.clubs if before.is_empty() else before[i].clubs
+		_panels[i].money.text = "%s   %d prachů" % [GameFlow.clubs_text(clubs), p.money]
 		_panels[i].puffs.text = "hozeno potahů: %d" % p.puffs
 	_round.text = "Kolo %d" % s.round if s.round > 0 else ""
 	var interval: int = s.settings.interval
 	var left := interval - s.round % interval if s.round % interval != 0 else 0
 	_brawl.text = "Rvačka po tomhle kole" if left == 0 else "Rvačka za %d" % (left + 1)
-	_brawl.visible = s.round > 0
+	_brawl.visible = s.round > 0 and before.is_empty()
 
 
 func show_title(text: String, color := Ui.CREAM) -> void:

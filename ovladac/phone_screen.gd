@@ -9,7 +9,8 @@ var column: VBoxContainer
 
 func _init() -> void:
 	for side in ["left", "right", "top", "bottom"]:
-		add_theme_constant_override("margin_" + side, 20)
+		# Nahoře zůstává místo pro tlačítko pauzy.
+		add_theme_constant_override("margin_" + side, 62 if side == "top" else 20)
 	column = Ui.column()
 	add_child(column)
 	_build()

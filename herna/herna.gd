@@ -182,6 +182,10 @@ func _begin(state: GameState) -> void:
 	_sync()
 
 
+func _refresh_hud() -> void:
+	_hud.refresh(flow.state, flow.finale.before if flow.phase == "finale" else [])
+
+
 func _place_pawns() -> void:
 	var s := flow.state
 	_hill.set_pawns([s.players[0].pawn, s.players[1].pawn] as Array[String],
@@ -190,7 +194,7 @@ func _place_pawns() -> void:
 
 ## Po animacích srovná obrazovku PC i telefonů se stavem hry.
 func _sync() -> void:
-	_hud.refresh(flow.state)
+	_refresh_hud()
 	_hud.visible = flow.phase not in ["figurky", "minihra"]
 	_hud.show_title("")
 	match flow.phase:
@@ -283,7 +287,7 @@ func _handlers() -> Dictionary:
 			_hud.show_title("Začíná %s" % _name(e.player), Ui.PLAYER[e.player])
 			await _pause_for(1.6),
 		"kolo": func(_e):
-			_hud.refresh(flow.state)
+			_refresh_hud()
 			if randf() < 0.5:
 				_say("kolo"),
 		"hod": func(e):
@@ -296,7 +300,7 @@ func _handlers() -> Dictionary:
 		"posun": func(e):
 			await _hill.walk(e.player, e.from, e.to),
 		"nakup": func(e):
-			_hud.refresh(flow.state)
+			_refresh_hud()
 			_hill.pawn(e.player).celebrate()
 			_hud.show_title("Zlatá palice!", Ui.GOLD)
 			_say("nakup", e.player)
@@ -306,14 +310,14 @@ func _handlers() -> Dictionary:
 			_say("bez_nakupu", e.player)
 			await _pause_for(1.2),
 		"mytne": func(e):
-			_hud.refresh(flow.state)
+			_refresh_hud()
 			_hud.show_title("Mýtné: %d prachy" % e.amount if e.amount > 1 else "Mýtné: 1 prach",
 					Ui.PLAYER[e.player])
 			_say("mytne", e.player)
 			await _pause_for(2.2),
 		"pole": _on_field,
 		"vrchol": func(e):
-			_hud.refresh(flow.state)
+			_refresh_hud()
 			_hill.pawn(e.player).celebrate()
 			_hud.show_title("Vrchol! +1 Palice" if e.first else "Vrchol. Pozdě, ale přece.", Ui.GOLD)
 			if e.first:
@@ -322,7 +326,7 @@ func _handlers() -> Dictionary:
 		"huliva": func(e):
 			_hud.show_title("")
 			await _dice.throw(TetraDie.new(), e.value, _puffs_text(e.value), 1.4)
-			_hud.refresh(flow.state)
+			_refresh_hud()
 			_say("huliva_%d" % e.value, e.player),
 		"suchy_trest": func(e):
 			_say("suchy_trest", e.player)
@@ -347,7 +351,7 @@ func _handlers() -> Dictionary:
 		"vitez": func(e):
 			_show(null)
 			_hud.visible = true
-			_hud.refresh(flow.state)
+			_refresh_hud()
 			_hill.follow(e.player)
 			_hill.pawn(e.player).celebrate()
 			_hud.show_title("Král kopce: %s" % _name(e.player), Ui.GOLD)
@@ -357,7 +361,7 @@ func _handlers() -> Dictionary:
 
 
 func _on_field(e: Dictionary) -> void:
-	_hud.refresh(flow.state)
+	_refresh_hud()
 	match e.field:
 		"vyplata":
 			_hud.show_title("+%d prachy" % e.amount, Ui.LEAF)
@@ -375,7 +379,7 @@ func _on_field(e: Dictionary) -> void:
 func _on_result(e: Dictionary) -> void:
 	_show(null)
 	_hud.visible = true
-	_hud.refresh(flow.state)
+	_refresh_hud()
 	var gains := "   ".join([0, 1].map(func(p): return "%s +%d" % [_name(p), e.gains[p]]))
 	if e.info.kind == "coop":
 		_hud.show_title("Povedlo se!\n" + gains if e.result.success else "Prohráli jste oba.",

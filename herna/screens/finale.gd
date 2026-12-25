@@ -27,7 +27,7 @@ func run(data: Dictionary) -> void:
 			var who: Array = b.winners.map(func(i): return _names[i])
 			column.add_child(Ui.label(" a ".join(who), 64,
 					Ui.PLAYER[b.winners[0]] if b.winners.size() == 1 else Ui.CREAM))
-			column.add_child(Ui.label("%d %s     +1 Palice" % [b.value, b.unit], 28, Ui.MUTED))
+			column.add_child(Ui.label("%s: %d     +1 Palice" % [b.unit, b.value], 28, Ui.MUTED))
 		await _wait(3.4)
 	_page("Konečné skóre")
 	_table(data.after)

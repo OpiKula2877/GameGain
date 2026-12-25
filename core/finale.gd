@@ -2,10 +2,10 @@ class_name Finale
 ## Závěrečné sčítání: tři bonusové Palice, potom Palice, prachy a případný rozstřel.
 
 const BONUSES := {
-	zhulenec = {title = "Zhulenec večera", field = "puffs", unit = "hozených potahů"},
-	prachova = {title = "Prachová Palice", field = "earned", unit = "vydělaných prachů"},
-	rvackova = {title = "Rvačková Palice", field = "wins", unit = "vyhraných miniher"},
-	rozhazovacna = {title = "Rozhazovačná Palice", field = "spent", unit = "utracených prachů"},
+	zhulenec = {title = "Zhulenec večera", field = "puffs", unit = "Hozené potahy"},
+	prachova = {title = "Prachová Palice", field = "earned", unit = "Vydělané prachy"},
+	rvackova = {title = "Rvačková Palice", field = "wins", unit = "Vyhrané minihry"},
+	rozhazovacna = {title = "Rozhazovačná Palice", field = "spent", unit = "Utracené prachy"},
 }
 
 
