@@ -45,6 +45,7 @@ bash testy/vse.sh                                          # všechny testy
 "$G" --path . -s testy/play.gd -- --ovladac --profil=A --adresa=127.0.0.1   # telefon v okně
 "$G" --headless --path . --export-release "Windows Desktop" build/Huliva.exe
 "$G" --headless --path . --export-debug Android build/huliva.apk
+"$LOCALAPPDATA/Programs/Inno Setup 6/ISCC.exe" instalator/huliva.iss  # build/Huliva-Setup-0.1.0.exe
 ```
 
 Skript `testy/vse.sh` hledá Godot v proměnné `GODOT`. S parametrem `--bot` hraje robot sám.
