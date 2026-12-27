@@ -4,9 +4,11 @@ Párty hra pro dva hráče na jednom PC a dvou telefonech s Androidem. Oba šplh
 
 ## Jak si zahrát
 
-1. PC i oba telefony připojte ke stejné Wi-Fi.
-2. Zkopírujte `build/huliva.apk` do obou telefonů a otevřete ho. Android se zeptá na povolení instalace z neznámého zdroje.
-3. Na PC spusťte `build/Huliva.exe`. Když se zeptá brána firewall, povolte **soukromé sítě**.
+Potřebujete PC s Windows 10 nebo 11 (64 bitů) a dva telefony s Androidem 7 nebo novějším. Soubory jsou v [posledním vydání](https://github.com/OpiKula2877/GameGain/releases/latest) i v obchodě na [store.opikula.dev](https://store.opikula.dev/cs/app/huliva/).
+
+1. PC i oba telefony připojte ke stejné Wi-Fi. Internet hra nepotřebuje.
+2. Do obou telefonů stáhněte soubor `Huliva-….apk` a otevřete ho. Android se zeptá na povolení instalace z neznámého zdroje.
+3. Na PC stáhněte a spusťte `Huliva-Setup-….exe`. Soubor není podepsaný, takže Windows může varovat: zvolte **Další informace** a **Přesto spustit**. Potom spusťte hru, a když se zeptá brána firewall, povolte **soukromé sítě**.
 4. V telefonech otevřete aplikaci Huliva. PC si najdou samy.
 5. Na PC myší nastavte délku hry, interval rvaček, strop potahů a handicap. Zbytek se ovládá telefony.
 
@@ -36,7 +38,7 @@ Projekt je v Godotu 4.8 (GDScript). Jeden projekt má dvě role: na PC se spust�
 | `grafika/` | zdroje modelů pro Scultu a generátor textur |
 | `testy/` | testy, robot `play.gd` a snímky scén `ukazka.gd`, `ukazka_miniher.gd` |
 
-Příkazy předpokládají Godot v proměnné `G`:
+Příkazy předpokládají Godot v proměnné `G`. Hotové soubory vznikají ve složce `build/`, která v repu není:
 
 ```bash
 bash testy/vse.sh                                          # všechny testy
