@@ -163,10 +163,29 @@ func _drop_peer() -> void:
 
 
 func _on_peer_connected(id: int) -> void:
-	# Ztracený telefon se pozná do 5 sekund.
+	# Ztracený telefon pozná Herna do 5 sekund. Telefon na Hernu čeká déle, občas staví mapu.
+	if _hosting:
+		_set_patience(id, 2000, 4500)
+	elif id == 1:
+		_set_patience(id, 8000, 12000)
+
+
+func _set_patience(id: int, shortest: int, longest: int) -> void:
 	var peer := multiplayer.multiplayer_peer as ENetMultiplayerPeer
-	if peer and (_hosting or id == 1):
-		peer.get_peer(id).set_timeout(32, 2000, 4500)
+	if peer and multiplayer.get_peers().has(id):
+		peer.get_peer(id).set_timeout(32, shortest, longest)
+
+
+## Herna se chystá na dlouhou práci bez obsluhy sítě. Telefony kvůli tomu neodpojí.
+func expect_freeze() -> void:
+	for id in multiplayer.get_peers():
+		_set_patience(id, 20000, 30000)
+	# Dlouhý snímek by časovač přeskočil, proto se odpočítává až po něm.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().create_timer(3.0, true, false, true).timeout
+	for id in multiplayer.get_peers():
+		_set_patience(id, 2000, 4500)
 
 
 func _on_peer_disconnected(id: int) -> void:

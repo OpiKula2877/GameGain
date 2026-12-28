@@ -131,7 +131,10 @@ func _only(herna: Herna, ids: PackedStringArray) -> void:
 			quit(1)
 			return
 		print("%s: %s za %.0f s" % [id, game.result(), played])
+		# Další hra až po obrazovce s výsledkem, jinak by jí scénu zavřela.
 		await create_timer(1.0).timeout
+		while herna._events.busy:
+			await process_frame
 	quit()
 
 

@@ -193,6 +193,7 @@ func _begin(state: GameState) -> void:
 		_hud.queue_free()
 		_dice.queue_free()
 	_show(null)
+	net.expect_freeze()
 	_hill = BoardMap.create(state.settings.map, state.board)
 	add_child(_hill)
 	_dice = DiceStage.new()

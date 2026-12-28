@@ -107,6 +107,30 @@ func test_phone_retries_until_host_appears() -> void:
 	await _clean([a, h])
 
 
+## Na slabším PC trvá stavba mapy pár vteřin a Herna mezitím síť neobsluhuje.
+func test_phone_survives_a_busy_host() -> void:
+	var h := _node("H")
+	var a := _node("A")
+	a.disconnected.connect(func(): log.append("ztraceno"))
+	h.host(PORT)
+	a.join("127.0.0.1", "a", PORT)
+	await _wait(["joined", 0])
+	await tree.create_timer(0.5).timeout
+	h.expect_freeze()
+	tree.multiplayer_poll = false
+	var end := Time.get_ticks_msec() + 6500
+	while Time.get_ticks_msec() < end:
+		a.multiplayer.poll()
+		await tree.process_frame
+	tree.multiplayer_poll = true
+	await tree.create_timer(1.0).timeout
+	ok(not log.has("ztraceno"), "telefon na Hernu počkal")
+	ok(not log.has(["left", 0]), "Herna telefon nevyhodila")
+	h.send_view(0, {po = "stavbě"})
+	await _wait(["A", {po = "stavbě"}])
+	await _clean([a, h])
+
+
 func test_discovery_loopback() -> void:
 	var host := Discovery.new()
 	var phone := Discovery.new()
