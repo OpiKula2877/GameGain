@@ -104,7 +104,7 @@ PC, pravidla minihry                          TELEFON
 ## 6. Minihry
 
 **Pryč:** Malíř a věštec, protože se v něm píše, včetně slov, porovnávání slov a testů. Z původního plánu se ruší Výslech, Odhadovna a Zkorumpovaná porota. **[volba]**
-**Zůstává:** Telepatie, ale bez otázek: oba vybírají stejný ze 4 obrázků **[zadání 28. 12.]**, Šerif, Přetahovaná a Minové pole. S novými je společných miniher 34, k tomu 9 jen na jedné mapě (D) a 9 aktivit pro jednoho (E).
+**Zůstává:** Telepatie, ale bez otázek: oba vybírají stejný ze 4 obrázků **[zadání 28. 12.]**, Šerif, Přetahovaná a Minové pole. S novými je společných miniher 40 (z toho 6 v části F), k tomu 9 jen na jedné mapě (D) a 9 aktivit pro jednoho (E).
 
 ### Pravidla společná pro všechny nové hry
 
@@ -181,8 +181,6 @@ Každá mapa má navíc 3 minihry pro oba hráče, které se losují jen na ní.
 | 38 | Valhala | **Blesky** (`blesky`) | proti sobě | Joystick a tlačítko pro odstrčení | Kruhová aréna v oblacích, dlaždice před úderem zčervenají a pak zmizí | 2 kola ze 3, vyhrává poslední stojící |
 | 39 | Valhala | **Drakkar** (`drakkar`) | spolu | Každý má vesla na jedné straně lodi, tahem dolů zabere | Loď mezi krami a pod mořským hadem | Doplout do 60 s, nejvýš 4 nárazy |
 
-Pro oba hráče je tedy na každé mapě 37 miniher, celkem jich je 43.
-
 ### E) Políčko Aktivita: 9 krátkých her pro jednoho **[zadání 28. 12.]**
 
 Na každé mapě je asi 14 % políček Aktivita, tedy kolem tří zastávek za partii. Kdo na políčko stoupne, zahraje si sám hru na 8 až 15 sekund. Druhý telefon ukazuje „Koukej na PC“. Výsledek je 0 až 3 body a za ně 0, 2, 4 nebo 6 prachů. Pak pokračuje další hráč. Do statistiky vyhraných miniher se nepočítá. **[volba]**
@@ -200,6 +198,21 @@ Na každé mapě je asi 14 % políček Aktivita, tedy kolem tří zastávek za p
 | Valhala | **Runy** (`runy`) | Zopakuj řadu run, která se rozsvítí | Runový kámen, řady po 3, 4 a 5 | Bod za správnou řadu |
 
 Žádná aktivita nedá všechny body bez zásahu hráče a náhodné klepání nesmí vynést v průměru víc než 1 bod. Aby aktivity nezlevnily Palice, ubylo políček s výplatou (z 58 na 42 %). Simulace drží stejný cíl 40 až 55 % zastávek s dost prachy.
+
+### F) Joystick a tlačítko: 6 her navíc **[zadání 28. 12.]**
+
+Všechny proti sobě, na všech mapách, telefon na šířku, na PC pohled shora nebo šikmo shora, aby byl pořád vidět celý prostor. Tanky zadal uživatel podrobně, ostatní jsou **[volba]**.
+
+| # | Hra (`id`) | Joystick a tlačítko | Co ukazuje PC | Výhra |
+|---|---|---|---|---|
+| 40 | **Tanky** (`tanky`) | Jízda, mírné vychýlení jen otáčí. Tlačítko střílí, nabíjí se asi 3 až 4 s | Velké 3D bludiště shora. Střely se prvních 25 s neodrážejí, pak 2×, 3× a nakonec hromadně. Barva střely ukazuje, kolik odrazů jí zbývá. Vlastní střela neublíží. Bez zmenšující se zóny | První na 3 zásahy, nebo víc zásahů za 75 s. Po zásahu se tank objeví jinde a chvíli je nezranitelný |
+| 41 | **Petardy** (`petardy`) | Chůze po sklepním bludišti. Tlačítko položí petardu | Sklepní kóje s bednami. Petarda za 2 s bouchne do kříže a bedny rozbije. V bednách je delší dosah, víc petard a rychlejší boty | Soupeř přijde o 3 životy. Od 45. sekundy padají ze stropu trubky a prostor ubývá, strop 75 s |
+| 42 | **UFO a krávy** (`ufo`) | Let se setrvačností. Podržené tlačítko zapne paprsek a zvedá krávu | Noční pastvina, dva talíře, sedlák s vidlemi. Náraz do soupeře mu krávu vyklepne | Víc krav ve své lodi za 45 s |
+| 43 | **Hokejbal** (`hokejbal`) | Běh. Podržené tlačítko napřahuje, puštění střílí, bez míčku je to ráz | Plácek mezi garážemi, branky z popelnic, diváci v oknech | První na 3 góly, nebo víc gólů za 60 s |
+| 44 | **Kocour a myš** (`kocour`) | Běh po tmavém bytě. Tlačítko je krátký úprk, kocourovi skok | Myš sbírá sýr, kocour vidí jen kužel světla z očí. Po 25 s se role prohodí | Víc sýrů. Chycená myš o dva přijde a začíná v díře |
+| 45 | **Koulovaná** (`koulovacka`) | Běh za barikádou. Podržení určí délku hodu | Zasněžený dvůr, barikády ze sněhu se zásahy rozpadají, na zemi se dá nabrat sníh | První na 5 zásahů, nebo víc za 50 s |
+
+Miniher pro oba hráče je tak celkem 49, na jedné mapě se jich losuje 43.
 
 U her s rozdílnou rolí se role při dalším losování prohodí, i když přijde až v jiné partii.
 

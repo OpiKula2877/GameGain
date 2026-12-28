@@ -178,13 +178,29 @@ func input(rng, view: Dictionary) -> Dictionary   # uvěřitelný vstup hráče 
 - [ ] PC: obě figurky pořád v záběru, i když je jedna o několik podest výš. Brány se otevřou jen tomu, kdo opravdu došel (`gate`), vítěz stojí u obřího brka.
 - [ ] Definice hotové minihry, commit.
 
+### Task J1: Tanky (řídicí session, vedle kola 2) **[zadání 28. 12.]**
+
+`tanky` podle části 6 F návrhu a definice hotové minihry. Bludiště je samostatná třída `minihry/tanky/maze.gd`.
+
+### Task J2: Holubí nálet a Hokejbal (kolo 2)
+
+`nalet` (pravidla a testy hotové ve větvi `logika`) a `hokejbal` (část 6 F). Definice hotové minihry platí pro každou zvlášť, každá hra má vlastní commit.
+
+### Task J3: Petardy a UFO a krávy (kolo 2)
+
+`petardy` a `ufo` (část 6 F). Definice hotové minihry platí pro každou zvlášť, každá hra má vlastní commit.
+
+### Task J4: Kocour a myš a Koulovaná (kolo 3)
+
+`kocour` a `koulovacka` (část 6 F). Definice hotové minihry platí pro každou zvlášť, každá hra má vlastní commit.
+
 ### Tasks 6–20: Zbylých 27 miniher
 
 Pravidla, ovládání, scéna a podmínka výhry každé hry jsou v části 6 návrhu. Číslo úkolu, kolo a `id`:
 
 | Úkol | Kolo | Hry | Úkol | Kolo | Hry | Úkol | Kolo | Hry |
 |---|---|---|---|---|---|---|---|---|
-| 6 | 2 | `pizza`, `skvrny` | 7 | 2 | `plamenak`, `valhala` (viz V2) | 8 | 2 | `kolobezky`, `nalet` |
+| 6 | 2 | `pizza`, `skvrny` | 7 | 2 | `plamenak`, `valhala` (viz V2) | 8 | 3 | `kolobezky` (`nalet` je v J2) |
 | 9 | 3 | `sraz`, `cesta_domu` | 10 | 3 | `okna`, `popelnice` | 11 | 3 | `rozvoz`, `voziky` |
 | 12 | 4 | `tanecek`, `ohnostroj` | 13 | 4 | `pinec`, `rizky` | 14 | 4 | `stehovani`, `babka_okno` |
 | 15 | 5 | `holubi`, `kelimky` | 16 | 5 | `paserak`, `kosik` | 17 | 5 | `zachod`, `zabradli` |
@@ -200,11 +216,11 @@ Jeden subagent na mapu: M1 sídliště (`klepadlo`, `autobus`, `sprejeri`, aktiv
 
 - [ ] Minihry podle definice hotové minihry. Aktivity také, jen místo výhry obou hráčů se testuje zisk 0, 1, 2 a 3 bodů, konec do 20 s bez dotyku s 0 body a to, že náhodné vstupy nevynesou v průměru víc než 1 bod.
 - [ ] Aktivita se odehrává na kulise své mapy a hraje ji figurka `active_player`, soupeř v ní může být divákem.
-- [ ] Test: na každé mapě vrací `activities(map)` aspoň 3 hry a `pool(map)` aspoň 37.
+- [ ] Test: na každé mapě vrací `activities(map)` aspoň 3 hry a `pool(map)` aspoň 43.
 
 ### Task 21: Ladění celku (kolo 8)
 
-- [ ] Tři subagenti: (a) vzhled a texty všech 43 miniher a 9 aktivit vedle sebe, (b) ovládání, vyvážení a časy podle robotů, (c) výkon, paměť a dlouhý běh deseti partií.
+- [ ] Tři subagenti: (a) vzhled a texty všech 49 miniher a 9 aktivit vedle sebe, (b) ovládání, vyvážení a časy podle robotů, (c) výkon, paměť a dlouhý běh deseti partií.
 - [ ] Partie robotů na všech třech mapách se všemi hrami bez chyb ve výpisu.
 
 ### Task 22: Závěr (řídicí session)
