@@ -190,8 +190,8 @@ Na každé mapě je asi 14 % políček Aktivita, tedy kolem tří zastávek za p
 | Mapa | Aktivita (`id`) | Telefon | PC | Body |
 |---|---|---|---|---|
 | Sídliště | **Automat** (`automat`) | Třemi klepnutími zastav tři válce | Oprýskaný automat v hospodě | Dva stejné symboly 1, tři 2, tři koruny 3 |
-| Sídliště | **Koš** (`kos`) | Švihem hoď 3× na koš | Hřiště, obruč bez síťky, výška i vítr se mění | Bod za koš |
-| Sídliště | **Výtah** (`vytah`) | Drž, výtah jede. Pusť přesně v označeném patře | Průřez panelákem, v patrech bydlí divní lidé | Do 5 cm 3, do 15 cm 2, do 40 cm 1 |
+| Sídliště | **Koš** (`kos`) | Švihem hoď 3× na koš | Hřiště, obruč bez síťky, vzdálenost i vítr se mění | Bod za koš |
+| Sídliště | **Výtah** (`vytah`) | Drž, výtah jede. Pusť přesně v označeném patře | Průřez panelákem, v patrech bydlí divní lidé | Do 18 cm 3, do 40 cm 2, do 90 cm 1 |
 | Kopec | **Houby** (`houby`) | Klepej na jedlé, muchomůrky nech být | Mechová paseka, houby vykukují a mizí | Podle počtu za 10 s, muchomůrka ubírá |
 | Kopec | **Polena** (`polena`) | Klepni, když je sekera nad středem | Špalek před chatou, 3 polena, každé rychlejší | Bod za rozštípnuté |
 | Kopec | **Med** (`med`) | Drž ruku v úlu a včas uteč | Úl bzučí čím dál víc, včely rudnou | Čím déle, tím víc, po žihadle 0 |
