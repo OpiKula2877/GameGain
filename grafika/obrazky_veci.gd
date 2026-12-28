@@ -6,7 +6,7 @@ extends SceneTree
 const SIDE := 192
 const BORDER := 5
 
-## id: [model, natočení doleva a doprava, pohled shora]
+## id: [model, natočení doleva a doprava, pohled shora], navíc můžou být další díly {model: místo}
 const THINGS := {
 	"kaktus": ["kaktus", 0.3, 0.15], "houba": ["houba", 0.3, 0.2], "palice": ["palice", 0.5, 0.15], "kapr": ["kapr", 0.35, 0.1],
 	"mina": ["mina", 0.4, 0.45], "revolver": ["revolver", 1.35, 0.15], "lucerna": ["lucerna", 0.3, 0.1], "strom": ["strom", 0.0, 0.1],
@@ -14,6 +14,7 @@ const THINGS := {
 	"paleta": ["paleta", 0.3, 0.3], "konopi": ["konopi", 0.0, 0.1], "mince": ["mince", 0.4, 0.2], "trpaslik": ["trpaslik", 0.35, 0.1],
 	"krava": ["krava", 0.75, 0.15], "pracka": ["pracka", 0.45, 0.2], "raketa": ["raketa", 0.35, 0.1], "zachod": ["zachod_misa", 0.6, 0.3],
 	"petarda": ["petardy_svazek", 0.3, 0.2], "kanystr": ["petardy_kanystr", 0.35, 0.15], "bota": ["petardy_bota", 0.25, 0.3],
+	"plamenak": ["plamenak_kruh", -0.9, 0.15, {"plamenak_krk": Vector3(0, 0.42, 0.72)}],
 }
 
 
@@ -52,6 +53,8 @@ func _render(id: String, spec: Array) -> void:
 	var stand := Node3D.new()
 	view.add_child(stand)
 	var model := Look.add(stand, spec[0], Vector3.ZERO, spec[1])
+	for part: String in (spec[3] if spec.size() > 3 else {}):
+		Look.add(model, part, spec[3][part])
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	view.add_child(camera)
