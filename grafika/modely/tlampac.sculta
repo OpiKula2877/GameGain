@@ -1,0 +1,9 @@
+# Obecní rozhlas na sloupu: dva trychtýře, jeden kouká na diváka
+sloup = cyl(0.045, 1.0, segs=28, at=(0, 0.08, 0.5)) | mat("beton", color=(0.62, 0.60, 0.64), roughness=0.9)
+objimka = union([pipe(0.062, 0.044, 0.05, segs=28, at=(0, 0.08, z)) for z in [0.56, 0.86]]) | mat("kov_tmavy", color=(0.25, 0.23, 0.30), metallic=0.8, roughness=0.45)
+def _trychtyr(t) = t | rot(-90, 0, 0)
+def _zvon() = union([revolve([(0.05, -0.16), (0.06, -0.02), (0.09, 0.12), (0.17, 0.25), (0.3, 0.34), (0.31, 0.36), (0.285, 0.36), (0.16, 0.275), (0.075, 0.13), (0.045, -0.02), (0.035, -0.16)], segs=64), cyl(0.085, 0.16, segs=36, at=(0, 0, -0.2)) | bevel(sharp, 0.02, segs=3)])
+def _smer(t, x, z, otoc) = t | rot(90, 0, 0) | rot(0, 0, otoc) | move(x, -0.06, z)
+zvony = union([_smer(_zvon(), -0.1, 0.92, -16), _smer(_zvon() | scale(0.8), 0.14, 0.5, 30)]) | mat("lak", color=(0.93, 0.90, 0.80), roughness=0.4)
+lemy = union([_smer(torus(0.298, 0.02, segs=64, rings=12) | move(0, 0, 0.355), -0.1, 0.92, -16), _smer(torus(0.298, 0.02, segs=64, rings=12) | move(0, 0, 0.355) | scale(0.8), 0.14, 0.5, 30)]) | mat("lak_cerveny", color=(0.90, 0.22, 0.20), roughness=0.35)
+jadra = union([_smer(oblo(0, 0, 0.17, 0.055, 0.055, 0.09, 28), -0.1, 0.92, -16), _smer(oblo(0, 0, 0.17, 0.055, 0.055, 0.09, 28) | scale(0.8), 0.14, 0.5, 30)]) | mat("lak_cerveny", color=(0.90, 0.22, 0.20), roughness=0.35)

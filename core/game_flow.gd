@@ -142,9 +142,11 @@ func _phase_view(who: int) -> Dictionary:
 		"pravidla":
 			var info := minigame.info()
 			return {screen = "pravidla", title = info.title, rules = info.rules, kind = info.kind,
-					stake = Stake.NAMES[stake], ready = _confirmed[maxi(who, 0)]}
+					stake = Stake.NAMES[stake], ready = _confirmed[maxi(who, 0)],
+					controls = info.get("controls", []), landscape = info.get("landscape", false)}
 		"minihra":
-			return {screen = "minihra", id = minigame.info().id, game = minigame.view_for(who)}
+			return {screen = "minihra", id = minigame.info().id, game = minigame.view_for(who),
+					landscape = minigame.info().get("landscape", false)}
 		"finale":
 			return {screen = "finale", tie = finale.winner == -1, won = finale.winner == who,
 					text = _summary(me)}

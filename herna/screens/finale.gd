@@ -2,13 +2,14 @@ class_name FinaleScreen
 extends PcScreen
 ## Finále krok po kroku: tabulka, tři bonusové Palice, součet.
 
-var _names: Array[String]
-var _step := 0.0
+const ICONS := {zhulenec = "brko", prachova = "mince", rvackova = "fajfka", rozhazovacna = "mince"}
+
+var _players: Array[PlayerState]
 
 
-func _init(names: Array[String]) -> void:
-	super(1000.0, 0.93)
-	_names = names
+func _init(players: Array[PlayerState]) -> void:
+	super(1040.0, 0.72)
+	_players = players
 
 
 func run(data: Dictionary) -> void:
@@ -16,38 +17,69 @@ func run(data: Dictionary) -> void:
 	_table(data.before)
 	await _wait(4.5)
 	for b: Dictionary in data.bonuses:
-		_page(b.title)
-		var drum := Ui.label("A získává ji…", 32, Ui.MUTED)
-		column.add_child(drum)
-		await _wait(2.6)
-		drum.queue_free()
-		if b.winners.is_empty():
-			column.add_child(Ui.label("Nikdo. Zaslouženě.", 54))
-		else:
-			var who: Array = b.winners.map(func(i): return _names[i])
-			column.add_child(Ui.label(" a ".join(who), 64,
-					Ui.PLAYER[b.winners[0]] if b.winners.size() == 1 else Ui.CREAM))
-			column.add_child(Ui.label("%s: %d     +1 Palice" % [b.unit, b.value], 28, Ui.MUTED))
-		await _wait(3.4)
+		await _bonus(b)
 	_page("Konečné skóre")
 	_table(data.after)
 	column.add_child(Ui.label("Naprostá shoda. Rozhodne Poslední šluk." if data.winner == -1
-			else "Kdo je Král kopce? Ťukněte na telefonu.", 28, Ui.MUTED))
+			else "Kdo je Král kopce? Ťukněte na telefonu.", 30))
+
+
+## Obě okna jsou zhasnutá, dokud se neví. Pak se vítězi rozsvítí.
+func _bonus(b: Dictionary) -> void:
+	_page(b.title)
+	var row := Ui.row(110)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_child(row)
+	var sides: Array[Dictionary] = []
+	for p in 2:
+		var col := Ui.column(10)
+		var window := Ui.portrait(_players[p].pawn, 210.0, Ui.PLAYER[p])
+		window.lit = false
+		col.add_child(Ui.center(window))
+		col.add_child(Ui.number(_players[p].name, 24, Ui.PLAYER[p]))
+		var prize := Ui.clubs(1, 64.0)
+		prize.prefix = "+"
+		prize.modulate.a = 0.0
+		col.add_child(Ui.center(prize))
+		row.add_child(col)
+		sides.append({window = window, prize = prize})
+	var verdict := Ui.row(12)
+	verdict.alignment = BoxContainer.ALIGNMENT_CENTER
+	verdict.custom_minimum_size.y = 48
+	column.add_child(verdict)
+	verdict.add_child(Ui.label_line("A svítí se u…", 28, Ui.MUTED))
+	await _wait(2.4)
+	Ui.clear(verdict)
+	if b.winners.is_empty():
+		verdict.add_child(Ui.label_line("Nikde. Zaslouženě.", 32))
+	else:
+		verdict.add_child(Ui.picture(ICONS.get(b.id, "palice"), 42.0))
+		verdict.add_child(Ui.label_line("%s: %d" % [b.unit, b.value], 30))
+	for p: int in b.winners:
+		sides[p].window.lit = true
+		sides[p].prize.modulate.a = 1.0
+		Ui.pop(sides[p].window, 0.85)
+		Ui.pop(sides[p].prize)
+	await _wait(3.2)
 
 
 func _page(title: String) -> void:
 	Ui.clear(column)
-	column.add_child(Ui.label(title, 50, Ui.GOLD))
+	column.add_child(Ui.heading(title, 56))
 
 
 func _table(rows: Array) -> void:
 	for i in 2:
-		var row := Ui.row()
-		for text: String in [_names[i], GameFlow.clubs_text(rows[i].clubs), "%d prachů" % rows[i].money]:
-			var l := Ui.label(text, 34, Ui.PLAYER[i] if text == _names[i] else Ui.CREAM)
-			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(l)
-		column.add_child(Ui.panel(row))
+		var row := Ui.row(24)
+		row.add_child(Ui.portrait(_players[i].pawn, 110.0, Ui.PLAYER[i]))
+		var who := Ui.heading(_players[i].name, 34, Ui.PLAYER[i])
+		who.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(who)
+		for c: Control in [Ui.clubs(rows[i].clubs, 72.0), Ui.money(rows[i].money, 56.0)]:
+			c.custom_minimum_size.x = 170
+			row.add_child(c)
+		column.add_child(Ui.neon_panel(row, Ui.PLAYER[i], 22))
 
 
 func _wait(seconds: float) -> void:

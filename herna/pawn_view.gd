@@ -14,6 +14,7 @@ func _init(id: String, height := 150) -> void:
 	add_child(view)
 	var pawn := Pawn.new(id, 0)
 	pawn.rotation.y = 0.35
+	pawn.ring.visible = false
 	view.add_child(pawn)
 	var cam := Camera3D.new()
 	cam.position = Vector3(0, 0.85, 3.0)

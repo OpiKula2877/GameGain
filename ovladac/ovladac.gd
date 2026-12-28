@@ -29,9 +29,13 @@ var _screen_name := ""
 var _screen: PhoneScreen
 var _step := 0
 var _holder: MarginContainer
+var _bar: Control
 var _pause: Button
+var _player: Label
 var _offline: PanelContainer
 var _keyboard := 0
+var _landscape := false
+var _check_notch := 0.0
 
 
 func _ready() -> void:
@@ -77,23 +81,29 @@ func _load_config(profile: String) -> void:
 
 
 func _build() -> void:
-	var bg := ColorRect.new()
-	bg.color = Ui.NIGHT
-	add_child(Ui.fill(bg))
+	theme = Ui.theme()
+	add_child(Backdrop.create())
 	_holder = MarginContainer.new()
 	add_child(Ui.fill(_holder))
+	_bar = Control.new()
+	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(Ui.fill(_bar))
 	_apply_safe_area()
-	_pause = Ui.button("II", Ui.PLUM, 44)
-	_pause.add_theme_color_override("font_color", Ui.MUTED)
-	_pause.add_theme_font_size_override("font_size", 18)
-	_pause.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	_pause.position += Vector2(-60, 12)
-	_pause.custom_minimum_size = Vector2(48, 44)
+	# Skutečné otočení displeje přijde až po chvíli, okraje se počítají znovu s ním.
+	resized.connect(_apply_safe_area)
+	_player = Ui.number("", 18)
+	_player.position = Vector2(24, 14)
+	_player.size.y = 44
+	_bar.add_child(_player)
+	_pause = Ui.button("II", Ui.PLUM.lightened(0.12), 46)
+	(_pause as ChunkyButton).text_size = 18
+	_pause.custom_minimum_size = Vector2(54, 46)
+	_place_pause()
 	_pause.pressed.connect(func(): net.send_action({a = "pauza"}))
-	add_child(_pause)
-	var lost := Ui.column()
-	lost.add_child(Ui.label("Ztracené spojení, zkouším znovu…", 20, Ui.NIGHT))
-	var back := Ui.button("Zpět na hledání", Ui.CREAM, 56)
+	_bar.add_child(_pause)
+	var lost := Ui.column(10)
+	lost.add_child(Ui.label("Ztracené spojení, zkouším znovu…", 20, Ui.INK))
+	var back := Ui.button("Zpět na hledání", Ui.CREAM, 64)
 	back.pressed.connect(_leave)
 	lost.add_child(back)
 	_offline = Ui.panel(lost, Ui.GOLD)
@@ -103,16 +113,62 @@ func _build() -> void:
 	add_child(_offline)
 
 
-## Odsadí obsah od výřezu a zaoblených rohů displeje.
+## Kolik bodů má obrazovka na displeji daného rozměru. Dlouhý telefon dostane víc na výšku.
+static func logical_size(screen: Vector2i) -> Vector2:
+	var base := Vector2(BASE_SIZE) if screen.x <= screen.y else Vector2(BASE_SIZE.y, BASE_SIZE.x)
+	var scale := minf(screen.x / base.x, screen.y / base.y)
+	return Vector2(screen) / scale
+
+
+## Odsadí obsah od výřezu a zaoblených rohů displeje. Na šířku bývá výřez po straně.
 func _apply_safe_area() -> void:
-	if not OS.has_feature("mobile"):
+	if OS.has_feature("mobile"):
+		var margins := safe_margins(DisplayServer.get_display_safe_area(), DisplayServer.screen_get_size(), _keyboard)
+		for side: String in margins:
+			_holder.add_theme_constant_override("margin_" + side, margins[side])
+		# Lišta s hráčem a pauzou uhne výřezu spolu s obsahem.
+		_bar.offset_left = margins.left
+		_bar.offset_top = margins.top
+		_bar.offset_right = -margins.right
+	_give_room()
+
+
+static func safe_margins(safe: Rect2i, screen: Vector2i, keyboard: int) -> Dictionary:
+	var ratio := logical_size(screen).x / screen.x
+	return {left = int(safe.position.x * ratio), top = int(safe.position.y * ratio),
+			right = int((screen.x - safe.end.x) * ratio), bottom = bottom_margin(screen.y - safe.end.y, keyboard, ratio)}
+
+
+func _give_room() -> void:
+	if _screen:
+		_screen.set_room(size - Vector2(
+				_holder.get_theme_constant("margin_left") + _holder.get_theme_constant("margin_right"),
+				_holder.get_theme_constant("margin_top") + _holder.get_theme_constant("margin_bottom")))
+
+
+## Hry s joystickem se drží na šířku. Otáčí se jen při změně, ne s každým pohledem.
+func _set_landscape(on: bool) -> void:
+	if on == _landscape:
 		return
-	var safe := DisplayServer.get_display_safe_area()
-	var screen := DisplayServer.screen_get_size()
-	var ratio := float(BASE_SIZE.x) / screen.x
-	_holder.add_theme_constant_override("margin_top", int(safe.position.y * ratio))
-	_holder.add_theme_constant_override("margin_bottom",
-			bottom_margin(screen.y - safe.end.y, _keyboard, ratio))
+	_landscape = on
+	var base := Vector2i(BASE_SIZE.y, BASE_SIZE.x) if on else BASE_SIZE
+	_place_pause()
+	if not is_inside_tree():
+		return
+	get_window().content_scale_size = base
+	if OS.has_feature("mobile"):
+		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE if on else DisplayServer.SCREEN_PORTRAIT)
+	else:
+		get_window().size = base
+
+
+## Na výšku je pauza v rohu, na šířku uprostřed nahoře, kam nedosáhne ani jeden palec.
+func _place_pause() -> void:
+	_pause.set_anchors_preset(Control.PRESET_CENTER_TOP if _landscape else Control.PRESET_TOP_RIGHT)
+	_pause.offset_left = -27 if _landscape else -70
+	_pause.offset_right = _pause.offset_left + 54
+	_pause.offset_top = 8
+	_pause.offset_bottom = 54
 
 
 ## Klávesnice nesmí zakrýt pole, do kterého se píše.
@@ -120,7 +176,12 @@ static func bottom_margin(safe: int, keyboard: int, ratio: float) -> int:
 	return int(maxi(safe, keyboard) * ratio)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	# Otočení o půl kruhu nezmění rozměr okna, ale výřez přeskočí na druhou stranu.
+	_check_notch -= delta
+	if _landscape and _check_notch <= 0.0:
+		_check_notch = 0.5
+		_apply_safe_area()
 	if not DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
 		return
 	var height := DisplayServer.virtual_keyboard_get_height()
@@ -135,12 +196,18 @@ func _show_screen(screen_name: String, script: GDScript) -> void:
 	_screen = script.new()
 	_screen.action.connect(_on_action)
 	_holder.add_child(_screen)
+	_give_room()
+	# Minihra naskočí hned, v Šerifovi se měří čas od prvního snímku.
+	if screen_name != "minihra":
+		Ui.flicker_in(_screen)
 
 
 func _show_connect(status: String) -> void:
+	_set_landscape(false)
 	_show_screen("pripojeni", ConnectScreen)
 	_step = 0
 	_pause.visible = false
+	_show_player(-1)
 	_offline.visible = false
 	_screen.join_requested.connect(_join)
 	if status != "":
@@ -188,10 +255,22 @@ func _on_view(view: Dictionary) -> void:
 		push_error("Neznámá obrazovka: %s" % screen_name)
 		return
 	_step = view.get("step", 0)
+	# Pauza zůstane tak, jak hráč telefon zrovna drží.
+	if screen_name != "pauza":
+		_set_landscape(view.get("landscape", false))
 	if screen_name != _screen_name:
 		_show_screen(screen_name, SCREENS[screen_name])
 	_pause.visible = view.get("can_pause", false)
+	_show_player(view.get("player", -1) if screen_name != "lobby" else -1)
 	_screen.show_view(view)
+
+
+## Čí je tenhle telefon, barvou i číslem.
+func _show_player(player: int) -> void:
+	_player.visible = player >= 0
+	if player >= 0:
+		_player.text = "Hráč %d" % (player + 1)
+		_player.add_theme_color_override("font_color", Ui.PLAYER[player])
 
 
 func _on_action(data: Dictionary) -> void:

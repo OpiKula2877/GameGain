@@ -6,7 +6,8 @@ var _next: Button
 
 func _build() -> void:
 	column.add_child(Ui.spacer())
-	column.add_child(Ui.label("Finále", 48, Ui.GOLD))
+	column.add_child(Ui.sign("FINÁLE", 80, Ui.GOLD))
+	column.add_child(hero("palice", 130.0))
 	_text = Ui.label("", 26)
 	column.add_child(_text)
 	column.add_child(Ui.spacer())

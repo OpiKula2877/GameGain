@@ -6,9 +6,9 @@ var _area: FlingArea
 
 
 func _build() -> void:
-	_title = Ui.label("", 38, Ui.GOLD)
+	_title = Ui.heading("", 40)
 	column.add_child(_title)
-	_text = Ui.label("", 22, Ui.MUTED)
+	_text = Ui.label("", 24)
 	column.add_child(_text)
 	_area = FlingArea.new()
 	_area.flung.connect(func(_strength):
