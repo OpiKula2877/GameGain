@@ -169,31 +169,42 @@ func test_sight_check_notices_obstacles() -> void:
 
 
 ## Kamera projede celou cestu tak jako při hře. Nesmí vletět do věci a musí vidět obličej.
-func test_camera_always_sees_the_pawn() -> void:
-	for n: int in LENGTHS:
-		var map := _busy_estate(n)
-		tree.root.add_child(map)
-		map.set_pawns(["pepa", "bob"] as Array[String], [0, 0] as Array[int])
-		map.follow(0)
-		var world := SightCheck.new(map)
-		ok(world.count() > 300, "je co kontrolovat")
-		for i in 90:
-			map._process(1.0 / 30.0)
-		for i in n:
-			var from := map._spot(i, 0, false)
-			var to := map._spot(i + 1, 0, false)
-			map._pos[0] = i + 1
-			for k in 8:
-				map.pawn(0).position = from.lerp(to, k / 7.0)
-				map._process(0.03)
-				map._stars._process(0.03)
-				_look(world, map, "%d políček, cesta na %d" % [n, i + 1], false)
-			for k in 12:
-				map._process(0.05)
-				map._stars._process(0.05)
-			_look(world, map, "%d políček, stojí na %d" % [n, i + 1], true)
-		map.queue_free()
-		await tree.process_frame
+func test_camera_always_sees_the_pawn_on_a_short_map() -> void:
+	await _ride(LENGTHS[0])
+
+
+func test_camera_always_sees_the_pawn_on_a_middle_map() -> void:
+	await _ride(LENGTHS[1])
+
+
+func test_camera_always_sees_the_pawn_on_a_long_map() -> void:
+	await _ride(LENGTHS[2])
+
+
+func _ride(n: int) -> void:
+	var map := _busy_estate(n)
+	tree.root.add_child(map)
+	map.set_pawns(["pepa", "bob"] as Array[String], [0, 0] as Array[int])
+	map.follow(0)
+	var world := SightCheck.new(map)
+	ok(world.count() > 300, "je co kontrolovat")
+	for i in 90:
+		map._process(1.0 / 30.0)
+	for i in n:
+		var from := map._spot(i, 0, false)
+		var to := map._spot(i + 1, 0, false)
+		map._pos[0] = i + 1
+		for k in 8:
+			map.pawn(0).position = from.lerp(to, k / 7.0)
+			map._process(0.03)
+			map._stars._process(0.03)
+			_look(world, map, "%d políček, cesta na %d" % [n, i + 1], false)
+		for k in 12:
+			map._process(0.05)
+			map._stars._process(0.05)
+		_look(world, map, "%d políček, stojí na %d" % [n, i + 1], true)
+	map.queue_free()
+	await tree.process_frame
 
 
 func _look(world: SightCheck, map: Estate, where: String, resting: bool) -> void:
