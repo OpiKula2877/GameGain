@@ -446,3 +446,13 @@ func test_phone_puts_a_bomb_while_walking() -> void:
 	ok(s.button.charge < 0.5)
 	s.queue_free()
 	await tree.process_frame
+
+
+func test_winner_hit_by_the_last_blast_stands_up() -> void:
+	_empty()
+	var s := await _screen()
+	var end := _pc().merged({phase = "ukaz", scores = [1, 0], stun = [true, true]}, true)
+	s.show_view(end)
+	ok(not s.pawns[0].down, "vítěz slaví vestoje")
+	ok(s.pawns[1].down, "poražený leží")
+	s.queue_free()

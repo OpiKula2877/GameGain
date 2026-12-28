@@ -64,7 +64,9 @@ func _update(view: Dictionary) -> void:
 			_hurt(p, view)
 		if news("found%d" % p, view.found[p]):
 			_praise(p, view)
-		if view.stun[p] or view.scores[p] == 0:
+		# Vítěz slaví vestoje, i když ho poslední rána taky zasáhla.
+		var won: bool = view.phase in ["ukaz", "konec"] and view.scores[p] > view.scores[1 - p]
+		if not won and (view.stun[p] or view.scores[p] == 0):
 			pawns[p].fall()
 		else:
 			pawns[p].rise()
