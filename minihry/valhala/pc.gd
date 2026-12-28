@@ -96,7 +96,7 @@ func _begin(view: Dictionary) -> void:
 
 
 func _closing_shot() -> Array[Vector3]:
-	return [SkyStairs.GATE + Vector3(0, 2.0, 10.2), SkyStairs.GATE + Vector3(0, 2.45, 0)]
+	return [SkyStairs.GATE + Vector3(0, 2.4, 14.6), SkyStairs.GATE + Vector3(0, 3.5, 0)]
 
 
 func _open_gate(_winner: int) -> void:
