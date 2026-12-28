@@ -7,7 +7,7 @@ G="${GODOT:-/c/Users/OpiKula/Godot/Godot_v4.8-stable_win64_console.exe}"
 "$G" --headless --path . --import > /dev/null 2>&1
 out=$(mktemp -d)
 PARTS=4
-SLOW="estate.gd rozvoz.gd voziky.gd cesta_domu.gd"
+SLOW="estate.gd ohnostroj.gd kocour.gd rozvoz.gd voziky.gd cesta_domu.gd"
 {
 for name in $SLOW; do
 	for i in $(seq 0 $((PARTS - 1))); do echo "$name --cast=$i/$PARTS"; done
