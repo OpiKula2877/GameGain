@@ -1,0 +1,9 @@
+# Ponožka s dírou, výška 0,95
+ponozka = sweep(circle2d(0.17, segs=30), bezier([(0.14, 0, 0.88), (0.16, 0, 0.42), (0.16, 0, 0.12), (-0.3, 0, 0.17)], segs=24), scales=[1.2, 1.0, 1.12, 0.92], cap="round") | cut(box(1, 1, 0.5, at=(0.14, 0, 1.12))) | mat("vlna_ponozka", color=(0.98, 0.76, 0.22), roughness=1)
+pruhy = union([torus(0.176, 0.035, segs=40, rings=10, at=(0.15 + 0.004 * i, 0, 0.62 - 0.14 * i)) for i in range(2)]) | mat("vlna_pruh", color=(0.20, 0.42, 0.72), roughness=1)
+lem = pipe(0.235, 0.17, 0.17, segs=40) | bevel(sharp, 0.02, segs=2) | move(0.142, 0, 0.84) | mat("vlna_lem", color=(0.20, 0.42, 0.72), roughness=1)
+dira = cyl(0.172, 0.02, segs=36, at=(0.142, 0, 0.88)) | mat("latka_dira", color=(0.16, 0.10, 0.12), roughness=1)
+spicka = oblo(-0.29, 0, 0.17, 0.17, 0.168, 0.162, 34) | mat("vlna_spicka", color=(0.20, 0.42, 0.72), roughness=1)
+palec = oblo(-0.4, -0.05, 0.22, 0.09, 0.075, 0.075, 26) | mat("plet_palec", color=(1.0, 0.70, 0.56), roughness=0.5)
+nehet = oblo(-0.47, -0.06, 0.255, 0.024, 0.045, 0.035, 18) | mat("lak_nehet", color=(1.0, 0.92, 0.80), roughness=0.3)
+vune = union([koncetina([(-0.34 + 0.17 * i, -0.02, 0.42 + 0.03 * i), (-0.27 + 0.17 * i, -0.02, 0.52 + 0.03 * i), (-0.36 + 0.17 * i, -0.02, 0.6 + 0.03 * i), (-0.29 + 0.17 * i, -0.02, 0.72 + 0.03 * i)], 0.022, 0.012) for i in range(2)]) | mat("plet_vune", color=(0.52, 0.74, 0.20), roughness=0.6)

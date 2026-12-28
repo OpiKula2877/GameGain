@@ -1,0 +1,5 @@
+# Pult pizzerie, šířka 11, výška 1,1, hloubka 3,4. Přední stěna proti ose Y má barevné kachle
+telo = box(10.8, 3.1, 0.98, at=(0, 0, 0.49)) | mat("drevo_telo", color=(0.42, 0.20, 0.12), roughness=0.7)
+deska = box(11.2, 3.5, 0.13, at=(0, 0, 1.04)) | bevel(all, 0.045, segs=3) | mat("drevo_deska", color=(0.50, 0.27, 0.16), roughness=0.5)
+bile = union([box(0.5, 0.06, 0.34, at=(-5.0 + 0.555 * i, -1.56, 0.26 + 0.38 * j)) for i in range(19) for j in range(2) if (i + j) % 2 == 0]) | bevel(all, 0.018, segs=2) | mat("lak_bile", color=(0.97, 0.93, 0.84), roughness=0.2)
+zelene = union([box(0.5, 0.06, 0.34, at=(-5.0 + 0.555 * i, -1.56, 0.26 + 0.38 * j)) for i in range(19) for j in range(2) if (i + j) % 2 == 1]) | bevel(all, 0.018, segs=2) | mat("lak_zelene", color=(0.08, 0.46, 0.28), roughness=0.2)

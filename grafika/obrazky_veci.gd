@@ -14,6 +14,11 @@ const THINGS := {
 	"paleta": ["paleta", 0.3, 0.3], "konopi": ["konopi", 0.0, 0.1], "mince": ["mince", 0.4, 0.2], "trpaslik": ["trpaslik", 0.35, 0.1],
 	"krava": ["krava", 0.75, 0.15], "pracka": ["pracka", 0.45, 0.2], "raketa": ["raketa", 0.35, 0.1], "zachod": ["zachod_misa", 0.6, 0.3],
 	"petarda": ["petardy_svazek", 0.3, 0.2], "kanystr": ["petardy_kanystr", 0.35, 0.15], "bota": ["petardy_bota", 0.25, 0.3],
+	"salam": ["pizza_salam", 0.0, 1.0], "syr": ["pizza_syr", -0.5, 0.45], "ananas": ["pizza_ananas", 0.25, 0.1],
+	"oliva": ["pizza_oliva", 0.1, 0.35], "vejce": ["pizza_vejce", 0.2, 0.9], "chilli": ["pizza_chilli", 0.15, 0.9],
+	"cibule": ["pizza_cibule", 0.0, 1.05], "rajce": ["pizza_rajce", 0.0, 0.4], "okurka": ["pizza_okurka", 0.35, 0.7],
+	"klobasa": ["pizza_klobasa", -0.2, 0.9], "krevet": ["pizza_krevet", 0.25, 0.1], "knedlik": ["pizza_knedlik", 0.0, 0.3],
+	"ponozka": ["pizza_ponozka", 0.3, 0.15], "zuby": ["pizza_zuby", 0.3, 0.15],
 	"plamenak": ["plamenak_kruh", -0.9, 0.15, {"plamenak_krk": Vector3(0, 0.42, 0.72)}],
 }
 

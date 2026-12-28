@@ -1,0 +1,6 @@
+# Tři plátky houskového knedlíku, šířka 1
+_platek = extrude2d(ellipse2d(0.3, 0.25, segs=44), -0.055, 0.055) | bevel(sharp, 0.022, segs=3)
+_mista = [(-0.28, 0.04, 0.27, 66, 14), (0.0, 0.0, 0.26, 58, 4), (0.27, -0.06, 0.24, 48, -10)]
+platky = union([_platek | rot(n, 0, z) | move(x, y, v) for (x, y, v, n, z) in _mista]) | mat("korek_knedlik", color=(1.0, 0.93, 0.76), roughness=0.9)
+kurky = union([torus(0.27, 0.035, segs=44, rings=10) | scale(1.04, 0.87, 1.5) | rot(n, 0, z) | move(x, y, v) for (x, y, v, n, z) in _mista]) | mat("korek_kurka", color=(0.90, 0.66, 0.34), roughness=0.9)
+housky = union([box(0.06, 0.06, 0.02, at=(a, b, 0.052)) | bevel(all, 0.007, segs=2) | rot(n, 0, z) | move(x, y, v) for (x, y, v, n, z) in _mista for (a, b) in [(-0.13, 0.08), (0.1, 0.1), (0.02, -0.02), (-0.08, -0.12), (0.16, -0.06)]]) | mat("korek_houska", color=(0.80, 0.50, 0.20), roughness=0.9)
