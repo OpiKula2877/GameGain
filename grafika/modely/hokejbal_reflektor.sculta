@@ -1,0 +1,7 @@
+# Osvětlovací stožár z lešenářských trubek, výška 4,2, světla míří proti ose Y dolů
+stozar = tube([(0, 0, 0), (0, 0, 3.7)], r=0.07) | add(union([tube([(k * 0.5, 0.3, 0), (0, 0, 1.3)], r=0.04) for k in [-1, 1]])) | mat("kov_stozar", color=(0.56, 0.58, 0.64), metallic=1, roughness=0.5)
+rampa = union([tube([(-0.62, 0, z), (0.62, 0, z)], r=0.045) for z in [3.35, 3.85]]) | mat("kov_stozar", color=(0.56, 0.58, 0.64), metallic=1, roughness=0.5)
+_kryt = revolve([(0, 0.2), (0.12, 0.18), (0.24, 0.0), (0.27, -0.03), (0.2, -0.02), (0, 0.05)], segs=32)
+kryty = union([_kryt | rot(-55, 0, 0) | move(x, -0.12, z) for x in [-0.36, 0.36] for z in [3.35, 3.85]]) | mat("lak_kryt", color=(0.92, 0.64, 0.16), roughness=0.4)
+svetla = union([oblo(0, 0, 0.0, 0.2, 0.2, 0.06, 28) | rot(-55, 0, 0) | move(x, -0.13, z) for x in [-0.36, 0.36] for z in [3.35, 3.85]]) | mat("lampion_svetlo", color=(1.0, 0.95, 0.80), roughness=0.2, emissive=(1.0, 0.90, 0.66))
+pneu = union([torus(0.3, 0.12, segs=32, rings=12, at=(0, 0, 0.12 + 0.2 * i)) for i in range(2)]) | mat("guma_pneu", color=(0.08, 0.08, 0.10), roughness=0.8)

@@ -1,0 +1,13 @@
+# Obruba hřiště 15 x 7,8 s kulatými rohy (poloměr 2) a mezerami na branky. Vzadu (kladné Y) plot z vyřazených dveří a palet
+_prstenec = extrude2d(rect2d(15.5, 8.3, r=2.25, segs=14), 0, 0.3) | cut(extrude2d(rect2d(15, 7.8, r=2.0, segs=14), -1, 1)) | cut(box(30, 3.76, 3))
+bila = _prstenec | bevel(sharp, 0.03, segs=2) | mat("beton_bila", color=(0.96, 0.94, 0.90), roughness=0.8)
+_siroky = extrude2d(rect2d(15.53, 8.33, r=2.26, segs=14), 0, 0.315) | cut(extrude2d(rect2d(14.97, 7.77, r=1.99, segs=14), -1, 1)) | cut(box(30, 3.8, 3))
+cervena = _siroky | intersect(union([box(0.8, 12, 2, at=(-4.8 + 1.6 * i, 0, 0)) for i in range(7)] + [box(1.75, 0.55, 2, at=(k * 7.1, j * y, 0)) for k in [-1, 1] for j in [-1, 1] for y in [2.35, 3.45]])) | mat("beton_cervena", color=(0.90, 0.20, 0.18), roughness=0.8)
+def _dvere(i, h) = box(1.0, 0.07, h, at=(-5.0 + 1.25 * i, 4.42, h / 2)) | cut(union([box(0.7, 0.03, 0.26, at=(-5.0 + 1.25 * i, 4.385, z)) for z in [0.24, h - 0.24]])) | bevel(sharp, 0.012, segs=2) | rot(0, 0, 0)
+modre = union([_dvere(0, 0.92), _dvere(5, 0.98)]) | mat("lak_dvere_modre", color=(0.18, 0.46, 0.70), roughness=0.5)
+zelene = union([_dvere(3, 0.9), _dvere(8, 0.94)]) | mat("lak_dvere_zelene", color=(0.30, 0.60, 0.36), roughness=0.5)
+zlute = _dvere(6, 0.88) | mat("lak_dvere_zlute", color=(0.95, 0.70, 0.22), roughness=0.5)
+kliky = union([sphere(0.045, segs=18, rings=10, at=(-5.0 + 1.25 * i + 0.4, 4.36, 0.5)) for i in [0, 3, 5, 6, 8]]) | mat("kov_klika", color=(0.86, 0.72, 0.34), metallic=1, roughness=0.3)
+palety = union([box(0.14, 0.05, 0.82 + 0.05 * rand(i * 7 + j), at=(-5.0 + 1.25 * i - 0.44 + 0.176 * j, 4.4, 0.43)) for i in [1, 4, 7] for j in range(6)] + [box(1.08, 0.05, 0.12, at=(-5.0 + 1.25 * i, 4.45, z)) for i in [1, 4, 7] for z in [0.22, 0.66]]) | mat("drevo_paleta", color=(0.78, 0.58, 0.36), roughness=0.9)
+vlnity = extrude2d([(-3.0 + 0.05 * i, 4.4 + (0.03 if i % 4 < 2 else -0.02)) for i in range(21)] + [(-2.0, 4.46), (-3.0, 4.46)], 0, 0.86) | mat("kov_vlnity", color=(0.62, 0.66, 0.72), metallic=1, roughness=0.5)
+kuly = union([cyl(0.055, 1.1, segs=18, at=(-5.62 + 1.25 * i, 4.5, 0.55)) for i in range(10)]) | mat("drevo_kul", color=(0.44, 0.28, 0.18), roughness=0.9)
