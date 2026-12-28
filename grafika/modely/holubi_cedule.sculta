@@ -1,0 +1,5 @@
+# Tabulka na násadě od koštěte, výška 1,5, čelo proti ose Y. Rám nese barvu hráče, číslo doplní hra
+nasada = cyl(0.035, 0.75, segs=16, at=(0, 0.03, 0.35)) | mat("drevo_nasada", color=(0.74, 0.50, 0.28), roughness=0.8)
+ram = box(1.12, 0.09, 0.82, at=(0, 0, 1.08)) | cut(box(0.94, 0.06, 0.64, at=(0, -0.05, 1.08))) | bevel(sharp, 0.03, segs=3) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.6)
+deska = box(0.95, 0.03, 0.65, at=(0, -0.01, 1.08)) | mat("papir_deska", color=(1.0, 0.95, 0.82), roughness=0.9)
+hrebiky = union([sphere(0.028, segs=12, rings=8, at=(x, -0.05, 1.08 + z)) for x in [-0.51, 0.51] for z in [-0.36, 0.36]]) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.3)

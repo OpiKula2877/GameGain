@@ -1,0 +1,7 @@
+# Cihlový komín, výška 2,6, nahoře hlava a dvě roury
+telo = box(1.15, 0.85, 2.1, at=(0, 0, 1.05)) | mat("cihly_komin", color=(0.80, 0.42, 0.28), roughness=0.95)
+rimsa = union([box(1.32, 1.02, 0.12, at=(0, 0, 1.86)), box(1.46, 1.16, 0.16, at=(0, 0, 2.12))]) | bevel(all, 0.03, segs=2) | mat("beton_rimsa", color=(0.86, 0.74, 0.58), roughness=0.95)
+roury = union([revolve([(0.15, 0), (0.2, 0), (0.17, 0.42), (0.21, 0.46), (0.21, 0.54), (0.13, 0.54), (0.13, 0.1)], segs=28) | move(k * 0.32, 0, 2.18) for k in [-1, 1]]) | mat("hlina_roura", color=(0.86, 0.38, 0.20), roughness=0.85)
+saze = union([cyl(0.13, 0.02, segs=24, at=(k * 0.32, 0, 2.62)) for k in [-1, 1]]) | mat("tma", color=(0.05, 0.04, 0.05), roughness=1.0)
+dvirka = box(0.42, 0.05, 0.5, at=(0, -0.44, 0.85)) | bevel(all, 0.02, segs=2) | mat("kov_dvirka", color=(0.30, 0.52, 0.48), metallic=1, roughness=0.5)
+klicka = box(0.12, 0.05, 0.035, at=(0.1, -0.48, 0.86)) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.3)
