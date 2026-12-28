@@ -1,0 +1,16 @@
+# Fialový roh s trafikou a zdobenou atikou, šířka 6,4, výška 5,6, čelo v rovině y = 0
+_ok = [(x, 3.7) for x in [-2.2, -0.75, 0.75, 2.2]]
+telo = box(6.4, 3.0, 5.2, at=(0, 1.5, 2.6)) | cut(union([box(0.95, 0.4, 1.5, at=(x, 0, z)) for (x, z) in _ok])) | cut(union([cyl(0.475, 0.4, segs=36, axis="y", at=(x, 0, 4.45)) for (x, z) in _ok])) | cut(box(5.4, 0.6, 1.5, at=(0, 0, 1.3))) | mat("omitka_dum", color=(0.56, 0.42, 0.84), roughness=0.9)
+atika = union([box(6.6, 0.5, 0.3, at=(0, 0.1, 5.25))] + [box(0.4, 0.3, 0.5, at=(-3.0 + 1.0 * i, 0.1, 5.6)) for i in range(7)] + [box(6.6, 0.3, 0.2, at=(0, -0.06, 2.5))]) | bevel(sharp, 0.03, segs=2) | mat("omitka_rimsa", color=(0.99, 0.90, 0.74), roughness=0.8)
+parapety = union([box(1.25, 0.26, 0.1, at=(x, -0.08, 2.9)) for (x, z) in _ok]) | bevel(sharp, 0.02, segs=2) | mat("omitka_rimsa", color=(0.99, 0.90, 0.74), roughness=0.8)
+svetla = union([union([box(0.95, 0.04, 1.5, at=(_ok[i][0], 0.17, 3.7)), cyl(0.475, 0.04, segs=36, axis="y", at=(_ok[i][0], 0.17, 4.45))]) for i in [0, 3]] + [box(5.4, 0.04, 1.5, at=(0, 0.26, 1.3))]) | mat("okno_svit", color=(1.0, 0.78, 0.42), roughness=0.3, emissive=(0.72, 0.42, 0.15))
+tma = union([union([box(0.95, 0.04, 1.5, at=(_ok[i][0], 0.17, 3.7)), cyl(0.475, 0.04, segs=36, axis="y", at=(_ok[i][0], 0.17, 4.45))]) for i in [1, 2]]) | mat("okno_tma", color=(0.10, 0.13, 0.26), roughness=0.1, metallic=0.3)
+krize = union([box(0.06, 0.06, 1.9, at=(x, 0.12, 3.9)) for (x, z) in _ok] + [box(0.95, 0.06, 0.06, at=(x, 0.12, 4.0)) for (x, z) in _ok] + [box(0.09, 0.08, 1.5, at=(-2.7 + 0.9 * i, 0.18, 1.3)) for i in range(7)]) | mat("lak_ram", color=(0.97, 0.94, 0.88), roughness=0.5)
+zbozi = union([box(0.5, 0.12, 0.3 + 0.35 * rand(i, seed=2), at=(-2.35 + 0.9 * i, 0.18, 0.75)) for i in range(6)]) | mat("lak_zbozi", color=(0.20, 0.48, 0.74), roughness=0.5)
+sokl = box(6.42, 0.14, 0.5, at=(0, -0.03, 0.25)) | mat("cihly_sokl", color=(0.50, 0.30, 0.42), roughness=0.9)
+vyves = box(4.2, 0.14, 0.5, at=(0, -0.2, 2.28)) | bevel(all, 0.05, segs=3) | mat("lak_vyves", color=(0.14, 0.10, 0.26), roughness=0.4)
+pismena = text3d("TRAFIKA", 0.36, 0.06) | rot(90, 0, 0) | move(0, -0.28, 2.28) | mat("neon_tyrkys", color=(0.4, 1.0, 0.86), roughness=0.4, emissive=(0.1, 0.95, 0.75))
+_stit = [(k, y, z) for k in [-1, 1] for y in [0.95, 2.1] for z in [3.7]]
+bok_ramy = union([box(0.08, 0.86, 1.26, at=(k * 3.2, y, z)) for (k, y, z) in _stit]) | mat("omitka_rimsa", color=(0.99, 0.92, 0.78), roughness=0.8)
+bok_svit = union([box(0.1, 0.66, 1.06, at=(k * 3.2, y, z)) for (k, y, z) in _stit if k * (y - 1.5) * (z - 4.4) > 0]) | mat("okno_svit", color=(1.0, 0.76, 0.38), roughness=0.3, emissive=(0.72, 0.42, 0.14))
+bok_tma = union([box(0.1, 0.66, 1.06, at=(k * 3.2, y, z)) for (k, y, z) in _stit if k * (y - 1.5) * (z - 4.4) <= 0]) | mat("okno_tma", color=(0.10, 0.13, 0.26), roughness=0.1, metallic=0.3)

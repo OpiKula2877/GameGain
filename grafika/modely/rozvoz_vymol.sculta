@@ -1,0 +1,4 @@
+# Výmol s kalužinou a rozbitým asfaltem kolem, průměr 1,7
+voda = cyl(0.62, 0.02, segs=40, at=(0, 0, 0.012)) | scale(1.05, 0.9, 1) | mat("lak_voda", color=(0.03, 0.03, 0.07), roughness=0.08)
+okraj = union([box(0.2 + 0.1 * rand(i, seed=3), 0.2, 0.09 + 0.05 * rand(i, seed=9)) | bevel(all, 0.025, segs=2) | rot(8 * rand(i, seed=4), -14, 40 * rand(i, seed=5)) | move(0.72 + 0.06 * rand(i, seed=6), 0, 0.03) | rot(0, 0, 360 * i / 15) | scale(1.05, 0.92, 1) for i in range(15)]) | mat("beton_kusy", color=(0.86, 0.80, 0.84), roughness=0.95)
+kaminky = union([oblo((0.95 + 0.14 * rand(i, seed=1)) * cos(2.4 * i), (0.9 + 0.14 * rand(i, seed=2)) * sin(2.4 * i), 0.02, 0.05, 0.045, 0.035, 12) for i in range(9)]) | mat("beton_kaminky", color=(0.70, 0.66, 0.70), roughness=0.95)

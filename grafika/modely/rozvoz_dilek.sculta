@@ -1,0 +1,9 @@
+# Osmina pizzy: špička v počátku, okraj ve vzdálenosti 0,76 směrem k ose +X, tloušťka 0,1
+_u = 21
+def _vysec(r, z0, z1) = extrude2d([(0.03, 0)] + [(r * cos(pi * a / 180), r * sin(pi * a / 180)) for a in [-21, -14, -7, 0, 7, 14, 21]], z0, z1)
+testo = _vysec(0.7, 0.0, 0.055) | bevel(sharp, 0.012, segs=2) | mat("omitka_testo", color=(0.95, 0.70, 0.34), roughness=0.9)
+okraj = koncetina([(0.7 * cos(pi * 19 / 180), -0.7 * sin(pi * 19 / 180), 0.07), (0.745, 0, 0.075), (0.7 * cos(pi * 19 / 180), 0.7 * sin(pi * 19 / 180), 0.07)], 0.066, 0.066) | mat("omitka_kurka", color=(0.86, 0.50, 0.18), roughness=0.9)
+rajcata = _vysec(0.66, 0.05, 0.07) | mat("lak_rajcata", color=(0.86, 0.16, 0.08), roughness=0.4)
+syr = union([_vysec(0.62, 0.065, 0.088) | scale(1, 0.88, 1), oblo(0.42, 0.15, 0.07, 0.08, 0.05, 0.02, 20), oblo(0.3, -0.12, 0.07, 0.08, 0.04, 0.02, 20)]) | bevel(sharp, 0.008, segs=2) | mat("lak_syr", color=(1.0, 0.80, 0.26), roughness=0.35)
+salam = union([cyl(0.085, 0.03, segs=28, at=(x, y, 0.098)) | bevel(all, 0.01, segs=2) for (x, y) in [(0.5, 0.08), (0.36, -0.045), (0.55, -0.12)]]) | mat("lak_salam", color=(0.78, 0.14, 0.12), roughness=0.4)
+bazalka = union([oblo(0.24, 0.03, 0.1, 0.05, 0.024, 0.012, 18), oblo(0.42, 0.13, 0.1, 0.045, 0.022, 0.012, 18) | rot(0, 0, 10)]) | mat("list_bazalka", color=(0.20, 0.56, 0.16), roughness=0.6)
