@@ -1,7 +1,7 @@
 extends SceneTree
 ## Vyfotí mapu, figurky a kostky bez hraní.
-## godot --path . -s testy/ukazka.gd -- --snimky=slozka [--mapa=sidliste|kopec] [--delka=45] [--jen=celek,stanek]
-## S --nahled-mapy uloží obrázky obou map do ui/obrazky pro výběr v nastavení.
+## godot --path . -s testy/ukazka.gd -- --snimky=slozka [--mapa=sidliste|kopec|valhala] [--delka=45] [--jen=celek,stanek]
+## S --nahled-mapy uloží obrázky map (nebo jen --mapa) do ui/obrazky pro výběr v nastavení.
 
 const HILL_SHOTS := {
 	"celek": [Vector3(19, 11.5, 9), Vector3(0, 3.0, 0)],
@@ -25,6 +25,18 @@ const ESTATE_SHOTS := {
 	"hra_start": 0.0, "hra_dvur": 0.32, "hra_pasaz": 0.5, "hra_leseni": 0.71, "hra_veze": 0.79,
 	"hra_patro2": 0.86, "hra_strecha": 1.0,
 }
+const VALHALLA_SHOTS := {
+	"celek": [Valhalla.OVERVIEW_EYE, Valhalla.OVERVIEW_AIM],
+	"molo": [Vector3(-10.5, 3.6, 16.5), Vector3(-9.0, 0.6, 5.5)],
+	"zatacka": [Vector3(8.5, 6.4, 13.5), Vector3(9.5, 2.2, 3.0)],
+	"stena": [Vector3(-1.0, 6.4, 13.0), Vector3(-0.5, 3.4, 1.0)],
+	"socha": [Vector3(-11.6, 6.4, 7.4), Vector3(-12.6, 5.0, 0.0)],
+	"schody_k_brane": [Vector3(3.6, 14.4, 1.0), Vector3(0.0, 12.6, -13.0)],
+	"stanek": [], "aktivita": [], "figurka": [],
+	"hra_start": 0.0, "hra_rameno": 0.12, "hra_zatacka": 0.25, "hra_stred": 0.5, "hra_vys": 0.72, "hra_podesta": 0.9,
+	"hra_brana": 1.0, "hra_otevreno": 1.0, "celek_otevreno": [Valhalla.OVERVIEW_EYE, Valhalla.OVERVIEW_AIM],
+}
+const SHOTS := {"kopec": HILL_SHOTS, "sidliste": ESTATE_SHOTS, "valhala": VALHALLA_SHOTS}
 
 var _cam: Camera3D
 
@@ -46,13 +58,13 @@ func _run() -> void:
 	var only := Main.option(args, "jen", "")
 	var board := _board(int(Main.option(args, "delka", "45")))
 	var map := await _stage(id, board, [4, 5] if id == "kopec" else [2, 3])
-	var shots: Dictionary = HILL_SHOTS if id == "kopec" else ESTATE_SHOTS
+	var shots: Dictionary = SHOTS[id]
 	for name: String in shots:
 		if only != "" and not only.split(",").has(name):
 			continue
 		await _shoot(map, board, name, shots[name])
 		await _photo(dir, name)
-		if name in ["celek", "hra_leseni", "hra_strecha"]:
+		if name in ["celek", "hra_leseni", "hra_strecha", "hra_stred", "hra_otevreno"]:
 			await _measure(name)
 	if only != "":
 		quit()
@@ -79,12 +91,14 @@ func _stage(id: String, board: Board, at: Array) -> BoardMap:
 
 
 func _shoot(map: BoardMap, board: Board, name: String, shot: Variant) -> void:
-	var estate := map is Estate
-	var points := EstateGeometry.points(board.top()) if estate else HillGeometry.points(board.top())
+	var front := not map is Hill
+	var points := map._points
 	if shot is float:
 		var field := roundi(board.top() * shot)
 		_place(map, field, mini(field + 1, board.top()))
-		shot = Estate.follow_view(map.pawn(0).position)
+		if map is Valhalla and name != "hra_brana" and field == board.top():
+			await (map as Valhalla).open_gates()
+		shot = map.follow_view(map.pawn(0).position)
 	elif name == "stanek":
 		var p := points[board.stands[0]]
 		var out := map._outward(p)
@@ -94,9 +108,9 @@ func _shoot(map: BoardMap, board: Board, name: String, shot: Variant) -> void:
 		shot = [p + map._outward(p) * 5.4 + Vector3(0.4, 2.6, 0), p + Vector3(0, 0.75, 0)]
 	elif name == "figurka":
 		var p := points[4]
-		if estate:
+		if front:
 			_place(map, 4, 4)
-		shot = [p + (Vector3(1.0, 1.35, 2.9) if estate else Vector3(2.6, 1.3, 1.6)), p + Vector3(0, 0.6, 0.0 if estate else 0.4)]
+		shot = [p + (Vector3(1.0, 1.35, 2.9) if front else Vector3(2.6, 1.3, 1.6)), p + Vector3(0, 0.6, 0.0 if front else 0.4)]
 	for tip in map.find_children("*", "MeshInstance3D", true, false):
 		if tip.get_parent() is Pawn and tip.has_meta("glow"):
 			tip.visible = name.begins_with("celek")
@@ -143,10 +157,13 @@ func _figures(dir: String) -> void:
 func _previews() -> void:
 	DirAccess.make_dir_recursive_absolute("res://ui/obrazky")
 	root.size = Vector2i(1280, 720)
-	for id: String in ["kopec", "sidliste"]:
+	var only := Main.option(OS.get_cmdline_user_args(), "mapa", "")
+	for id: String in SHOTS:
+		if only != "" and id != only:
+			continue
 		var board := _board(45)
 		var map := await _stage(id, board, [9, 10] if id == "kopec" else [15, 17])
-		var shot: Array = [Vector3(17, 9.8, 9.5), Vector3(0, 3.6, 0)] if id == "kopec" else ESTATE_SHOTS.celek
+		var shot: Array = [Vector3(17, 9.8, 9.5), Vector3(0, 3.6, 0)] if id == "kopec" else SHOTS[id].celek
 		_cam.look_at_from_position(shot[0], shot[1])
 		_cam.fov = 44
 		for i in 40:

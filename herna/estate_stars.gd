@@ -6,11 +6,11 @@ const HEIGHT := 1.08
 const SIZE := 0.34
 
 var _pawns: Array[Pawn]
-var _stars: Array[MeshInstance3D] = []
+var _stars: Array[Node3D] = []
 var _homes: PackedVector3Array = []
 var _shown: PackedFloat32Array = []
 var _time := 0.0
-var _mesh := _star_mesh()
+var _mesh: ArrayMesh
 
 
 ## Pole figurek patří mapě, hvězdy se do něj jen dívají.
@@ -27,15 +27,23 @@ func add_star(field: Vector3, stands: Array[Vector3]) -> void:
 				and field.z - s.z < 2.0 and absf(s.y - field.y) < 1.5):
 			home.x = x
 			break
-	var star := MeshInstance3D.new()
-	star.mesh = _mesh
+	var star := _make()
 	star.position = home
-	star.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	star.set_meta("decor", "hvezda")
 	add_child(star)
 	_stars.append(star)
 	_homes.append(home)
 	_shown.append(1.0)
+
+
+## Čím se políčko označí. Jiná mapa má vlastní znamení.
+func _make() -> Node3D:
+	if _mesh == null:
+		_mesh = _star_mesh()
+	var star := MeshInstance3D.new()
+	star.mesh = _mesh
+	star.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	star.set_meta("decor", "hvezda")
+	return star
 
 
 func _process(delta: float) -> void:

@@ -39,6 +39,13 @@ static func add(parent: Node3D, name: String, pos := Vector3.ZERO, turn := 0.0, 
 	return node
 
 
+## Věc bez stínu. Ploché, svítící a vzdálené věci ho nepotřebují a stíny stojí nejvíc času.
+static func shadowless(node: Node3D) -> Node3D:
+	for m: GeometryInstance3D in node.find_children("*", "GeometryInstance3D", true, false):
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
+
+
 static func texture(name: String, map: String) -> Texture2D:
 	return load("res://assets/textury/%s_%s.webp" % [name, map])
 

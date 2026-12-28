@@ -19,7 +19,10 @@ var _decor := RandomNumberGenerator.new()
 
 ## Neznámá mapa se otevře jako kopec.
 static func create(id: String, board: Board) -> BoardMap:
-	return Estate.new(board) if id == "sidliste" else Hill.new(board)
+	match id:
+		"sidliste": return Estate.new(board)
+		"valhala": return Valhalla.new(board)
+	return Hill.new(board)
 
 
 func _init(board: Board) -> void:
@@ -125,6 +128,11 @@ func walk(player: int, from: int, to: int) -> void:
 		t.tween_property(_pawns[player], "position", goal, 0.24)
 		await t.finished
 	_settle()
+
+
+## Figurka došla do cíle.
+func arrive(player: int) -> void:
+	_pawns[player].celebrate()
 
 
 func _settle() -> void:

@@ -103,7 +103,7 @@ func _ram(p: int) -> void:
 
 func _blow(p: int) -> void:
 	var at := _at(Vector2(pawns[p].position.x, pawns[p].position.z), 1.4)
-	pop(at + Vector3(0, 0.6, 0), ["BODY!", "BUCH!", "MANTINEL!"].pick_random(), Ui.PLAYER[1 - p], 0.65)
+	pop(at + Vector3(0, 0.6, 0), ["BODY!", "BUCH!", "MANTINEL!"][_random.randi() % 3], Ui.PLAYER[1 - p], 0.65)
 	Look.burst(world, at, [Color.WHITE, Color("ffe9c2"), Color("ffd35e")] as Array[Color], 40, 4.6, 0.13, false, 1.0)
 	pawns[p].squash()
 	shake(0.55)

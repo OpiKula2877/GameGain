@@ -75,7 +75,7 @@ func _follow(p: int, view: Dictionary) -> void:
 
 func _blast(p: int) -> void:
 	var at := _tanks[p].position + Vector3(0, 0.6, 0)
-	pop(at + Vector3(0, 1.2, 0), ["BUM!", "PRÁSK!", "KŘACH!"].pick_random(), Ui.PLAYER[1 - p], 1.5)
+	pop(at + Vector3(0, 1.2, 0), ["BUM!", "PRÁSK!", "KŘACH!"][_random.randi() % 3], Ui.PLAYER[1 - p], 1.5)
 	Look.burst(world, at, [Color("fff1cf"), Color("ffb03a"), Color("ff5a2a"), Color("3a3038")] as Array[Color], 90, 7.0, 0.2, true, 0.9)
 	Look.burst(world, at, [Color("b8aecb"), Color("7d7396")] as Array[Color], 60, 5.0, 0.16, false, 1.2)
 	shake(1.0)

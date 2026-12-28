@@ -1,0 +1,10 @@
+# Stodola se zavřenými vraty a senem v okně, šířka 4,4, hloubka 3, výška 4,1, líc v y = 0
+steny = extrude2d([(-2.1, 0), (2.1, 0), (2.1, 2.1), (1.25, 3.35), (0, 3.95), (-1.25, 3.35), (-2.1, 2.1)], 0, 3.0, plane="xz") | mat("drevo_stena", color=(0.70, 0.15, 0.12), roughness=0.85)
+laty = union([box(0.03, 0.03, 2.0, at=(-1.96 + 0.28 * i, -0.005, 1.0)) for i in range(15)]) | mat("drevo_spara", color=(0.36, 0.07, 0.07), roughness=0.9)
+def _plech(x0, z0, x1, z1) = box(sqrt((x1 - x0) ** 2 + (z1 - z0) ** 2) + 0.12, 3.5, 0.12) | bevel(all, 0.03, segs=2) | rot(0, -atan2(z1 - z0, x1 - x0) * 180 / pi, 0) | move((x0 + x1) / 2, 1.45, (z0 + z1) / 2 + 0.05)
+strecha = union([_plech(-2.35, 1.8, -1.25, 3.4), _plech(-1.25, 3.4, 0, 4.0), _plech(0, 4.0, 1.25, 3.4), _plech(1.25, 3.4, 2.35, 1.8)]) | mat("kov_strecha", color=(0.42, 0.46, 0.58), metallic=0.6, roughness=0.6)
+vrata = union([box(0.86, 0.08, 1.7, at=(k * 0.45, -0.03, 0.86)) | bevel(all, 0.02, segs=2) for k in [-1, 1]]) | mat("drevo_vrata", color=(0.58, 0.11, 0.10), roughness=0.85)
+def _tyc(x0, z0, x1, z1) = box(sqrt((x1 - x0) ** 2 + (z1 - z0) ** 2), 0.06, 0.11) | bevel(all, 0.015, segs=2) | rot(0, -atan2(z1 - z0, x1 - x0) * 180 / pi, 0) | move((x0 + x1) / 2, -0.09, (z0 + z1) / 2)
+bile = union([_tyc(k * 0.45 - 0.4, 0.08, k * 0.45 + 0.4, 0.08) for k in [-1, 1]] + [_tyc(k * 0.45 - 0.4, 1.64, k * 0.45 + 0.4, 1.64) for k in [-1, 1]] + [_tyc(k * 0.45 - 0.36, 0.14, k * 0.45 + 0.36, 1.58) for k in [-1, 1]] + [_tyc(k * 0.45 + 0.36, 0.14, k * 0.45 - 0.36, 1.58) for k in [-1, 1]] + [_tyc(-0.5, 2.3, 0.5, 2.3), _tyc(-0.5, 3.15, 0.5, 3.15)] + [box(0.11, 0.06, 0.95, at=(k * 0.5, -0.09, 2.72)) | bevel(all, 0.015, segs=2) for k in [-1, 1]]) | mat("drevo_bile", color=(0.96, 0.92, 0.84), roughness=0.8)
+okno = box(0.92, 0.05, 0.8, at=(0, -0.02, 2.72)) | mat("okno_zar", color=(1.0, 0.72, 0.30), roughness=0.8, emissive=(1.0, 0.6, 0.2))
+seno = union([oblo(-0.3 + 0.2 * i, -0.08, 2.42 + 0.04 * (i % 2), 0.17, 0.1, 0.12, 18) for i in range(4)]) | mat("latka_seno", color=(0.95, 0.78, 0.34), roughness=1)

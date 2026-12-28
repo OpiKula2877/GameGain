@@ -4,9 +4,8 @@ extends TestCase
 
 ## Výběr mapy je z jednoho seznamu, třetí karta se musí vejít bez zásahu do obrazovky.
 func test_settings_have_room_for_a_third_map() -> void:
-	var three: Array = (SettingsScreen.MAPS as Array) + [{id = "valhala", name = "Schody do Valhaly", image = "mapa_valhala",
-			rule = "První na vrcholu vyhrává celou partii"}]
-	for list: Array in [SettingsScreen.MAPS, three]:
+	eq(SettingsScreen.MAPS.size(), 3)
+	for list: Array in [SettingsScreen.MAPS, SettingsScreen.MAPS.slice(0, 2)]:
 		var s := SettingsScreen.new(true, list)
 		tree.root.add_child(s)
 		s.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -137,18 +136,21 @@ func test_speaker_bubble_stays_on_screen() -> void:
 	hud.queue_free()
 
 
-func test_settings_offer_both_maps() -> void:
+func test_settings_offer_all_maps() -> void:
 	var s := SettingsScreen.new(false)
 	tree.root.add_child(s)
 	var chosen := {}
 	s.start.connect(func(v: Dictionary): chosen.merge(v, true))
-	eq(s.maps.keys(), ["sidliste", "kopec"])
+	eq(s.maps.keys(), ["sidliste", "kopec", "valhala"])
 	s.begin()
 	eq(chosen.get("map"), "sidliste", "výchozí mapa")
 	s.maps.kopec.button_pressed = true
 	s.begin()
 	eq(chosen.map, "kopec")
-	eq(SettingsScreen.MAPS.map(func(m: Dictionary) -> String: return m.id), ["sidliste", "kopec"])
+	s.maps.valhala.button_pressed = true
+	s.begin()
+	eq(chosen.map, "valhala")
+	ok(SettingsScreen.MAPS[2].rule.contains("První"), "na kartě je napsané jiné pravidlo pro výhru")
 	s.queue_free()
 
 
