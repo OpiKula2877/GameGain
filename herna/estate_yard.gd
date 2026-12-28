@@ -69,7 +69,7 @@ func _build_parking() -> void:
 func _build_playground() -> void:
 	var y := EstateGeometry.Y_YARD
 	_put("prolezacka", Vector3(5.0, y, 3.6), 0.3, 1.05)
-	_put("piskoviste", Vector3(2.4, y, 3.35), -0.1, 1.0)
+	_put("piskoviste", Vector3(2.6, y, 3.3), -0.1, 1.0)
 	_put("houpacka", Vector3(-1.1, y, 2.85), 0.05, 0.95)
 	_put("lavicka", Vector3(7.4, y, 4.3), 0.0)
 	_put("pradlo", Vector3(-3.4, y, 6.75), 0.06, 0.95)
@@ -122,20 +122,31 @@ func _build_lamps() -> void:
 		_lamp(Vector3(x, EstateGeometry.Y_ARCADE, 0.6), 1.25, false)
 
 
-## Nejbližší místo, kde lampa nestojí za políčkem ani u stánku.
+## Nejbližší místo, kde lampa nestojí za políčkem ani u stánku. Stánku se vyhne vždycky.
 func _free_x(x: float, y: float, z: float) -> float:
-	for k in 31:
+	var spare := x
+	var found := false
+	for k in 41:
 		var t := x + 0.1 * (k / 2) * (1 if k % 2 == 0 else -1)
 		var free := true
-		for p in _points:
-			if absf(p.y - y) < 1.0 and absf(p.z - z) < 3.4 and absf(p.x - t) < 0.62:
-				free = false
 		for s in _stands:
 			if absf(s.y - y) < 1.0 and absf(s.z - z) < 1.6 and absf(s.x - t) < 1.35:
 				free = false
-		if free:
+		if not free:
+			continue
+		if not found:
+			spare = t
+			found = true
+		if _beside_fields(t, y, z):
 			return t
-	return x
+	return spare
+
+
+func _beside_fields(x: float, y: float, z: float) -> bool:
+	for p in _points:
+		if absf(p.y - y) < 1.0 and absf(p.z - z) < 3.4 and absf(p.x - x) < 0.62:
+			return false
+	return true
 
 
 func _lamp(pos: Vector3, size: float, lit := true) -> void:

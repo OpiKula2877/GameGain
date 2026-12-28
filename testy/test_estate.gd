@@ -10,6 +10,20 @@ func _estate(length := 45, seed := 3) -> Estate:
 	return Estate.new(Board.generate(length, random))
 
 
+## Nejhorší případ: aktivita na každém políčku.
+func _busy_estate(length: int) -> Estate:
+	var random := RandomNumberGenerator.new()
+	random.seed = 3
+	var board := Board.generate(length, random)
+	for i in range(1, length):
+		board.fields[i] = "aktivita"
+	return Estate.new(board)
+
+
+func _decor(map: Estate, name: String) -> Array[Node]:
+	return map.find_children("*", "Node3D", true, false).filter(func(c: Node) -> bool: return c.get_meta("decor", "") == name)
+
+
 func test_map_belongs_to_the_game() -> void:
 	eq(GameState.create({}, 1).settings.map, "sidliste", "nová partie")
 	eq(GameState.from_dict(GameState.create({map = "kopec"}, 1).to_dict()).settings.map, "kopec", "zvolená mapa")
@@ -65,6 +79,70 @@ func test_stands_have_their_own_place() -> void:
 		map.free()
 
 
+func test_stands_touch_nothing_around() -> void:
+	for n: int in LENGTHS:
+		var map := _estate(n)
+		var things := map.find_children("*", "Node3D", true, false).filter(func(c: Node) -> bool:
+			return c.has_meta("decor") and not ["trubky", "palice", "leseni_podlaha", "panelak_velky"].has(c.get_meta("decor")))
+		for s: Node3D in things:
+			if s.get_meta("decor") != "stanek":
+				continue
+			var stand := SightCheck.bounds(s, map).grow(-0.05)
+			for other: Node3D in things:
+				if other.get_meta("decor") == "pole_neon":
+					# Políčko je kulaté, obal by rohy přeháněl.
+					var at := other.position
+					if at.y > stand.end.y + 0.15 or at.y < stand.position.y - 0.3:
+						continue
+					var near := at.clamp(stand.position, stand.end)
+					ok(Vector2(near.x - at.x, near.z - at.z).length() > 0.6, "%d: stánek %s stojí na políčku" % [n, s.position])
+				elif other != s:
+					ok(not stand.intersects(SightCheck.bounds(other, map)),
+							"%d: do stánku %s zasahuje %s" % [n, s.position, other.get_meta("decor")])
+		map.free()
+
+
+func test_activity_fields_have_a_star() -> void:
+	var random := RandomNumberGenerator.new()
+	var board := Board.generate(30, random)
+	eq(_decor(Estate.new(board), "hvezda").size(), 0, "bez aktivit žádná hvězda")
+	board.fields[4] = "aktivita"
+	board.fields[15] = "aktivita"
+	var map := Estate.new(board)
+	var stars := _decor(map, "hvezda")
+	eq(stars.size(), 2)
+	ok(EstateGeometry.points(30)[4].distance_to(stars[0].position) < 1.9, "hvězda je u svého políčka")
+	map.free()
+
+
+func test_star_makes_way_for_a_pawn() -> void:
+	var map := _busy_estate(30)
+	tree.root.add_child(map)
+	map.set_pawns(["pepa", "bob"] as Array[String], [4, 11] as Array[int])
+	for i in 60:
+		map._stars._process(1.0 / 30.0)
+	var stars := _decor(map, "hvezda")
+	ok(not stars[3].visible and not stars[10].visible, "nad figurkou hvězda není")
+	ok(stars[6].visible, "jinde svítí")
+	map.queue_free()
+
+
+func test_stars_do_not_cover_the_stands() -> void:
+	for n: int in LENGTHS:
+		var map := _busy_estate(n)
+		var stars := _decor(map, "hvezda")
+		var stands := _decor(map, "stanek")
+		for k in stands.size():
+			var prize: Vector3 = stands[k].position + Vector3(0, 0.75, 0.1)
+			var pawn := map._points[roundi((k + 1) * n / float(stands.size() + 1))]
+			for eye: Vector3 in [Estate.OVERVIEW_EYE, Estate.follow_view(pawn)[0]]:
+				for star: Node3D in stars:
+					var c := star.position
+					var gap := Geometry3D.get_closest_point_to_segment(c, eye, prize).distance_to(c)
+					ok(gap > 0.42, "%d: hvězda %s zakrývá Palici %s" % [n, c, prize])
+		map.free()
+
+
 func test_steps_carry_every_field() -> void:
 	for n: int in LENGTHS:
 		var spots := EstateGeometry.spots(n)
@@ -91,7 +169,7 @@ func test_sight_check_notices_obstacles() -> void:
 ## Kamera projede celou cestu tak jako při hře. Nesmí vletět do věci a musí vidět obličej.
 func test_camera_always_sees_the_pawn() -> void:
 	for n: int in LENGTHS:
-		var map := _estate(n)
+		var map := _busy_estate(n)
 		tree.root.add_child(map)
 		map.set_pawns(["pepa", "bob"] as Array[String], [0, 0] as Array[int])
 		map.follow(0)
@@ -106,9 +184,11 @@ func test_camera_always_sees_the_pawn() -> void:
 			for k in 8:
 				map.pawn(0).position = from.lerp(to, k / 7.0)
 				map._process(0.03)
+				map._stars._process(0.03)
 				_look(world, map, "%d políček, cesta na %d" % [n, i + 1], false)
 			for k in 12:
 				map._process(0.05)
+				map._stars._process(0.05)
 			_look(world, map, "%d políček, stojí na %d" % [n, i + 1], true)
 		map.queue_free()
 		await tree.process_frame

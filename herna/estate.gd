@@ -13,11 +13,20 @@ const SWAY := 0.17
 var _length: int
 var _time := 0.0
 var _markers: Array[Node3D] = []
+var _stars: EstateStars
 
 
 func _init(board: Board) -> void:
 	_length = board.top()
 	super(board)
+	_stars = EstateStars.new(_pawns)
+	add_child(_stars)
+	var stands: Array[Vector3] = []
+	for s in board.stands:
+		stands.append(_stand_place(_points[s]))
+	for i in board.fields.size():
+		if board.fields[i] == "aktivita":
+			_stars.add_star(_points[i], stands)
 
 
 func _path(length: int) -> PackedVector3Array:
@@ -48,17 +57,17 @@ func _field(p: Vector3, kind: String) -> void:
 	var node := Look.add(self, "pole_neon", p + Vector3(0, -0.055, 0))
 	var color: Color = FIELD_COLORS[kind]
 	if kind == "klid":
-		color = Color("7d63ee")
+		color = Color("3f78e6")
 	Look.paint(node, color, 0.55 if kind != "start" else 0.3)
-	Look.tint(node, "krouzek", color.lightened(0.15), 2.1)
+	Look.tint(node, "krouzek", Color("ffc21f") if kind == "aktivita" else color.lightened(0.15), 2.1)
 
 
 ## Za políčkem, a když tam vede cesta nebo stojí zeď, tak vedle něj.
 func _stand_place(p: Vector3) -> Vector3:
-	var best := p + Vector3(0, 0, -1.02)
+	var best := p + Vector3(0, 0, -1.12)
 	var most := -1.0
-	for offset: Vector3 in [Vector3(0, 0, -1.02), Vector3(1.3, 0, 0), Vector3(-1.3, 0, 0),
-			Vector3(1.05, 0, -0.75), Vector3(-1.05, 0, -0.75), Vector3(1.9, 0, -1.02), Vector3(-1.9, 0, -1.02)]:
+	for offset: Vector3 in [Vector3(0, 0, -1.12), Vector3(1.45, 0, 0), Vector3(-1.45, 0, 0),
+			Vector3(1.2, 0, -1.0), Vector3(-1.2, 0, -1.0), Vector3(1.9, 0, -1.3), Vector3(-1.9, 0, -1.3)]:
 		var place := _down_to_deck(p + offset)
 		var free := stand_room(place)
 		if free >= 0.66:
@@ -69,16 +78,18 @@ func _stand_place(p: Vector3) -> Vector3:
 	return best
 
 
-## Stánek u prvních schodů zůstane stát na podlaze lešení pod nimi.
+## Stánek u kraje schodů se postaví rovnou na podlahu lešení.
 static func _down_to_deck(p: Vector3) -> Vector3:
 	for y: float in [EstateGeometry.Y_DECK, EstateGeometry.Y_DECK2]:
-		if p.y > y and p.y < y + 0.6 and p.x > EstateGeometry.DECK_LEFT + 0.4 and p.x < EstateGeometry.DECK_RIGHT - 0.4:
+		if p.y > y - 0.3 and p.y < y + 0.6 and p.x > EstateGeometry.DECK_LEFT + 0.4 and p.x < EstateGeometry.DECK_RIGHT - 0.4:
 			return Vector3(p.x, y, p.z)
 	return p
 
 
-## Kolik místa zbývá mezi stánkem a cestou. Ve zdi paneláku není místo žádné.
+## Kolik místa zbývá mezi stánkem a cestou. Ve zdi paneláku a v plachtě na lešení není žádné.
 static func stand_room(p: Vector3) -> float:
+	if p.x < -6.2 and p.y > EstateGeometry.Y_DECK2 - 1.8 and p.y < EstateGeometry.Y_ROOF - 0.1 and p.z < EstateGeometry.Z_WALL + 0.9:
+		return 0.0
 	if p.y < EstateGeometry.Y_ROOF - 0.1 and p.y > EstateGeometry.Y_ARCADE + 0.1 and p.z - 0.27 < EstateGeometry.Z_WALL:
 		return 0.0
 	var best := 9.0

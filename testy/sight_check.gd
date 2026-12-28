@@ -11,7 +11,7 @@ func _init(scene: Node3D) -> void:
 			continue
 		var to_world := _place(m, scene)
 		_solid.append({box = (to_world * m.get_aabb()).grow(0.001), inverse = to_world.affine_inverse(),
-				mesh = m.mesh, name = _name(m, scene)})
+				mesh = m.mesh, node = m, name = _name(m, scene)})
 	for t: Tubes in scene.find_children("*", "Tubes", true, false):
 		var at := _place(t, scene)
 		for p in t.places():
@@ -26,7 +26,7 @@ func count() -> int:
 ## Co stojí mezi oběma body. Prázdný text znamená volný výhled.
 func between(from: Vector3, to: Vector3, with_tubes := true) -> String:
 	for s in _solid:
-		if not (s.box as AABB).intersects_segment(from, to):
+		if not (s.box as AABB).intersects_segment(from, to) or not (s.node as Node3D).visible:
 			continue
 		var inverse: Transform3D = s.inverse
 		if not _triangles(s.mesh).intersect_segment(inverse * from, inverse * to).is_empty():
@@ -48,6 +48,15 @@ func near(point: Vector3, reach: float) -> String:
 		if hit != "":
 			return hit
 	return ""
+
+
+## Obal pevných částí věci v souřadnicích scény.
+static func bounds(thing: Node3D, scene: Node3D) -> AABB:
+	var box := AABB(_place(thing, scene).origin, Vector3.ZERO)
+	for m: MeshInstance3D in thing.find_children("*", "MeshInstance3D", true, false):
+		if not m.has_meta("glow"):
+			box = box.merge(_place(m, scene) * m.get_aabb())
+	return box
 
 
 static var _cache := {}

@@ -6,7 +6,7 @@ extends SceneTree
 const HILL_SHOTS := {
 	"celek": [Vector3(19, 11.5, 9), Vector3(0, 3.0, 0)],
 	"cesta": [Vector3(13.0, 4.2, 5.0), Vector3(8.0, 1.2, -1.0)],
-	"stanek": [], "vrchol": [Vector3(3.8, 10.6, 3.2), Vector3(0, 8.4, 0)],
+	"stanek": [], "aktivita": [], "vrchol": [Vector3(3.8, 10.6, 3.2), Vector3(0, 8.4, 0)],
 	"vesnice": [Vector3(4, 9.5, 3), Vector3(17, 1.0, 9)],
 	"figurka": [],
 }
@@ -21,7 +21,7 @@ const ESTATE_SHOTS := {
 	"leseni": [Vector3(-1.5, 7.2, 6.4), Vector3(-1.0, 5.2, -5.0)],
 	"vez": [Vector3(9.5, 6.0, 6.5), Vector3(5.5, 4.8, -4.0)],
 	"strecha": [Vector3(1.4, 11.2, -2.2), Vector3(-1.4, 9.5, -10.5)],
-	"stanek": [], "figurka": [],
+	"stanek": [], "aktivita": [], "figurka": [],
 	"hra_start": 0.0, "hra_dvur": 0.32, "hra_pasaz": 0.5, "hra_leseni": 0.71, "hra_veze": 0.79,
 	"hra_patro2": 0.86, "hra_strecha": 1.0,
 }
@@ -89,6 +89,9 @@ func _shoot(map: BoardMap, board: Board, name: String, shot: Variant) -> void:
 		var p := points[board.stands[0]]
 		var out := map._outward(p)
 		shot = [p + out * 2.6 + Vector3(0, 1.6, 0), p - out + Vector3(0, 0.75, 0)]
+	elif name == "aktivita":
+		var p := points[board.fields.find("aktivita", 6)]
+		shot = [p + map._outward(p) * 5.4 + Vector3(0.4, 2.6, 0), p + Vector3(0, 0.75, 0)]
 	elif name == "figurka":
 		var p := points[4]
 		if estate:
@@ -168,4 +171,8 @@ func _photo(dir: String, name: String) -> void:
 func _board(length: int) -> Board:
 	var random := RandomNumberGenerator.new()
 	random.seed = 3
-	return Board.generate(length, random)
+	var board := Board.generate(length, random)
+	# Zhruba každé sedmé políčko, stejný podíl má i hra.
+	for i in range(5, length, 7):
+		board.fields[i] = "aktivita"
+	return board
