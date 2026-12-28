@@ -1,0 +1,13 @@
+# Krajní díl paneláku s lodžiemi, 6,3 široký, patra po 1,45, spodek prvního patra v z = 0
+_z = [0.725 + 1.45 * j for j in range(6)]
+telo = box(6.3, 1.6, 9.3, at=(0, 0.8, 4.05)) | cut(union([box(3.4, 1.9, 1.2, at=(-0.5, 0, z)) for z in _z])) | mat("beton_panel", color=(0.46, 0.53, 0.68), roughness=0.9)
+spary = union([box(6.32, 0.03, 0.045, at=(0, -0.004, 1.45 * j)) for j in range(7)]) | mat("beton_spary", color=(0.17, 0.21, 0.34), roughness=0.95)
+zadni = union([box(3.5, 0.05, 1.3, at=(-0.5, 0.93, z)) for z in _z]) | mat("omitka_lodzie", color=(0.34, 0.38, 0.56), roughness=0.9)
+dvere = union([box(0.7, 0.06, 1.06, at=(-1.5, 0.9, z - 0.06)) for z in _z] + [box(1.3, 0.06, 0.66, at=(0.1, 0.9, z + 0.12)) for z in _z]) | mat("lak_sklo", color=(0.05, 0.07, 0.17), roughness=0.1)
+zabradli = union([box(3.5, 0.1, 0.5, at=(-0.5, -0.04, z - 0.32)) for z in _z]) | bevel(sharp, 0.02, segs=2) | mat("omitka_zabradli", color=(0.18, 0.52, 0.60), roughness=0.8)
+madla = union([box(3.6, 0.14, 0.06, at=(-0.5, -0.04, z - 0.05)) for z in _z]) | mat("kov_parapet", color=(0.66, 0.72, 0.84), metallic=1, roughness=0.5)
+schodiste = union([box(0.62, 0.06, 1.1, at=(2.25, -0.02, z)) | cut(union([box(0.22, 1, 0.46, at=(2.25 + a * 0.14, 0, z + b * 0.26)) for a in [-1, 1] for b in [-1, 1]])) for z in _z]) | mat("omitka_ram", color=(0.92, 0.94, 0.98), roughness=0.5)
+skla = union([box(0.6, 0.03, 1.08, at=(2.25, 0.0, z)) for z in _z]) | mat("lak_luxfery", color=(0.16, 0.30, 0.46), roughness=0.15)
+satelity = union([oblo(x, -0.3, z, 0.25, 0.08, 0.25, 28) | cut(oblo(x, -0.38, z + 0.02, 0.23, 0.08, 0.23, 28)) for (x, z) in [(0.95, 3.5), (-1.7, 7.85)]] + [box(0.05, 0.3, 0.05, at=(x, -0.12, z)) for (x, z) in [(0.95, 3.5), (-1.7, 7.85)]]) | mat("omitka_ram", color=(0.92, 0.94, 0.98), roughness=0.5)
+krabicky = union([revolve([(0, 0), (0.1, 0), (0.14, 0.2), (0, 0.2)], segs=20) | move(x, -0.06, z) for (x, z) in [(-1.6, 2.15), (-1.2, 2.15), (0.6, 6.5)]]) | mat("hlina_kvetinac", color=(0.86, 0.40, 0.24), roughness=0.9)
+kyticky = union([icosphere(0.17, subdiv=3) | deform("noise", amount=0.07, scale=9, octaves=2, seed=k) | move(x, -0.06, z) for (x, z, k) in [(-1.6, 2.46, 1), (-1.2, 2.44, 2), (0.6, 6.8, 3)]]) | mat("list_kytka", color=(0.24, 0.66, 0.30), roughness=0.8)

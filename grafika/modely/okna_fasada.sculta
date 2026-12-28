@@ -1,0 +1,9 @@
+# Střední díl paneláku: 4 sloupce po 2,1 a 6 pater po 1,45. Čelo je v rovině y = 0, spodek prvního patra v z = 0. Okna jsou výklenky, vyplní je hra
+_x = [-3.15, -1.05, 1.05, 3.15]
+_z = [0.725 + 1.45 * j for j in range(6)]
+_ok = [(x, z) for x in _x for z in _z]
+telo = box(8.4, 1.2, 9.3, at=(0, 0.6, 4.05)) | cut(union([box(1.56, 1.5, 1.08, at=(x, 0, z)) for (x, z) in _ok])) | mat("beton_panel", color=(0.62, 0.68, 0.78), roughness=0.9)
+spary = union([box(8.42, 0.03, 0.045, at=(0, -0.004, 1.45 * j)) for j in range(7)] + [box(0.045, 0.03, 9.2, at=(x, -0.004, 4.05)) for x in [-2.1, 0, 2.1]]) | mat("beton_spary", color=(0.17, 0.21, 0.34), roughness=0.95)
+pasy = union([box(0.36, 0.05, 1.08, at=(x + k * 0.96, -0.01, z)) for (x, z) in _ok for k in [-1, 1] if abs(x + k * 0.96) < 4.0 and k > 0]) | mat("omitka_pas", color=(0.20, 0.62, 0.68), roughness=0.85)
+ramy = union([box(1.7, 0.14, 1.22, at=(x, -0.03, z)) | cut(box(1.5, 1, 1.02, at=(x, 0, z))) for (x, z) in _ok]) | bevel(sharp, 0.015, segs=2) | mat("omitka_ram", color=(0.92, 0.94, 0.98), roughness=0.5)
+parapety = union([box(1.8, 0.34, 0.07, at=(x, -0.13, z - 0.63)) for (x, z) in _ok]) | bevel(sharp, 0.02, segs=2) | mat("kov_parapet", color=(0.66, 0.72, 0.84), metallic=1, roughness=0.5)
