@@ -1,0 +1,7 @@
+# Kus stoupačky, který spadl ze stropu, i s ventilem a sutí. Půdorys 0,98
+trubka = sweep(circle2d(0.2, segs=28), bezier([(-0.3, 0.34, 0.24), (-0.3, -0.28, 0.24), (-0.1, -0.3, 0.26), (0.36, -0.1, 0.62)], segs=22), cap="flat") | mat("kov_rez", color=(0.72, 0.34, 0.16), metallic=0.4, roughness=0.8)
+priruba = cyl(0.28, 0.09, segs=36, axis=y, at=(-0.3, 0.34, 0.28)) | bevel(sharp, 0.015, segs=2) | mat("kov_priruba", color=(0.55, 0.57, 0.64), metallic=1, roughness=0.5)
+ventil = union([torus(0.19, 0.035, segs=36, rings=12), cyl(0.05, 0.12, segs=18)] + [box(0.36, 0.04, 0.035) | rot(0, 0, 60 * i) for i in range(3)]) | rot(-14, 10, 0) | move(-0.26, -0.12, 0.62) | mat("lak_ventil", color=(0.92, 0.16, 0.12), roughness=0.35)
+hridel = cyl(0.04, 0.3, segs=16, at=(-0.28, -0.12, 0.5)) | mat("kov_priruba", color=(0.55, 0.57, 0.64), metallic=1, roughness=0.5)
+sut = union([box(0.26 + 0.05 * (i % 3), 0.2 + 0.04 * (i % 2), 0.18 + 0.05 * (i % 4)) | bevel(all, 0.035, segs=2) | rot(17 * i, 29 * i, 41 * i) | move(0.33 * cos(i * 0.9 + 0.4), 0.33 * sin(i * 0.9 + 0.4), 0.13) for i in range(7)]) | mat("beton_sut", color=(0.60, 0.58, 0.64), roughness=1)
+cihla = union([box(0.32, 0.17, 0.13) | bevel(all, 0.02, segs=2) | rot(12, 20, 35) | move(0.26, 0.26, 0.24), box(0.2, 0.17, 0.13) | bevel(all, 0.02, segs=2) | rot(-20, 8, 80) | move(0.05, 0.36, 0.2)]) | mat("omitka_cihla", color=(0.74, 0.30, 0.20), roughness=0.95)

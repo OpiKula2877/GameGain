@@ -1,0 +1,7 @@
+# Svazek tří petard: jedna navíc do zásoby. Výška 0,6
+def _dilo(x, y, n) = cyl(0.115, 0.42, segs=36) | bevel(sharp, 0.02, segs=3) | rot(n, 0, 0) | move(x, y, 0.23)
+cervene = union([_dilo(-0.12, 0.05, 0), _dilo(0.12, 0.05, 0)]) | mat("papir_petarda", color=(0.90, 0.10, 0.10), roughness=0.7)
+predni = _dilo(0, -0.13, 0) | mat("papir_petarda2", color=(0.96, 0.22, 0.12), roughness=0.7)
+lemy = union([torus(0.112, 0.014, segs=36, rings=8, at=(x, y, z)) for (x, y) in [(-0.12, 0.05), (0.12, 0.05), (0, -0.13)] for z in [0.05, 0.41]]) | mat("kov_zlato", color=(1.0, 0.72, 0.22), metallic=1, roughness=0.3)
+provaz = union([torus(0.215, 0.022, segs=48, rings=10, at=(0, -0.01, z)) | scale(1.12, 1.0, 1) for z in [0.2, 0.245]]) | mat("latka_lano", color=(0.95, 0.85, 0.55), roughness=0.95)
+doutnaky = union([koncetina([(-0.12, 0.05, 0.42), (-0.12, 0.05, 0.52), (-0.05, 0.02, 0.56), (0, 0, 0.6)], 0.016, 0.014), koncetina([(0.12, 0.05, 0.42), (0.12, 0.05, 0.52), (0.05, 0.02, 0.56), (0, 0, 0.6)], 0.016, 0.014), koncetina([(0, -0.13, 0.42), (0, -0.13, 0.52), (0, -0.05, 0.56), (0, 0, 0.6)], 0.016, 0.014)]) | mat("latka_doutnak", color=(0.92, 0.84, 0.62), roughness=0.95)

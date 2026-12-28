@@ -1,0 +1,8 @@
+# Cihlový sloup s betonovou hlavicí, půdorys 0,98, výška 0,92
+jadro = box(0.86, 0.86, 0.8, at=(0, 0, 0.4)) | mat("beton_spara", color=(0.44, 0.40, 0.40), roughness=1)
+def _rada(z, k) = union([box(0.45, 0.225, 0.125) | bevel(all, 0.022, segs=2) | move(-0.23 + 0.46 * i + (0 if k == 0 else 0.0), y * 0.365, z) for i in range(2) for y in [-1, 1]] + [box(0.225, 0.46, 0.125) | bevel(all, 0.022, segs=2) | move(x * 0.365, 0, z) for x in [-1, 1]])
+def _rada2(z) = union([box(0.225, 0.45, 0.125) | bevel(all, 0.022, segs=2) | move(x * 0.365, -0.23 + 0.46 * i, z) for i in range(2) for x in [-1, 1]] + [box(0.46, 0.225, 0.125) | bevel(all, 0.022, segs=2) | move(0, y * 0.365, z) for y in [-1, 1]])
+cihly = union([_rada(0.075, 0), _rada(0.365, 0), _rada(0.655, 0)]) | mat("omitka_cihla", color=(0.70, 0.28, 0.20), roughness=0.95)
+cihly2 = union([_rada2(0.22), _rada2(0.51)]) | mat("omitka_cihla2", color=(0.60, 0.22, 0.17), roughness=0.95)
+hlavice = box(0.99, 0.99, 0.16, at=(0, 0, 0.8)) | bevel(all, 0.045, segs=3) | mat("beton_hlavice", color=(0.62, 0.60, 0.66), roughness=0.95)
+deska = box(0.66, 0.66, 0.06, at=(0, 0, 0.89)) | bevel(all, 0.025, segs=3) | mat("beton_deska", color=(0.50, 0.48, 0.55), roughness=0.95)
