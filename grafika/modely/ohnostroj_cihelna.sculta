@@ -1,0 +1,9 @@
+# Stará cihelna do pozadí: hala 12 široká, komín 11 vysoký. Čelo v rovině y = 0
+hala = extrude2d([(-6, 0), (6, 0), (6, 3.0), (0, 4.6), (-6, 3.0)], 0, 4, plane="xz") | cut(union([cyl(0.55, 1.0, segs=32, axis="y", at=(x, 0, 1.9)) for x in [-4.4, -2.2, 2.2, 4.4]] + [box(1.1, 1.0, 1.1, at=(x, 0, 1.35)) for x in [-4.4, -2.2, 2.2, 4.4]] + [box(1.9, 1.0, 2.0, at=(0, 0, 1.0)), cyl(0.95, 1.0, segs=40, axis="y", at=(0, 0, 2.0))])) | mat("cihly_hala", color=(0.80, 0.40, 0.26), roughness=0.9)
+rimsy = union([box(12.2, 0.2, 0.18, at=(0, 0, 0.1))] + [box(1.4, 0.16, 0.14, at=(x, -0.02, 0.74)) for x in [-4.4, -2.2, 2.2, 4.4]]) | mat("cihly_rimsa", color=(0.62, 0.30, 0.20), roughness=0.9)
+strecha = union([box(6.7, 4.6, 0.2) | rot(0, k * 14.93, 0) | move(k * 3.15, 1.9, 3.92) for k in [-1, 1]]) | mat("tasky_strecha", color=(0.46, 0.22, 0.18), roughness=0.9)
+okna = union([box(1.2, 0.06, 1.8, at=(x, 0.42, 1.7)) for x in [-4.4, -2.2, 4.4]]) | mat("okno_teple", color=(1.0, 0.70, 0.30), roughness=0.5, emissive=(0.9, 0.46, 0.12))
+tma = union([box(1.2, 0.06, 1.8, at=(2.2, 0.42, 1.7)), box(2.0, 0.06, 3.1, at=(0, 0.45, 1.5))]) | mat("lak_tma", color=(0.07, 0.06, 0.06), roughness=0.8)
+mrize = union([box(0.06, 0.06, 1.8, at=(x, 0.34, 1.7)) for x in [-4.4, -2.2, 2.2, 4.4]] + [box(1.2, 0.06, 0.06, at=(x, 0.34, z)) for x in [-4.4, -2.2, 2.2, 4.4] for z in [1.4, 1.95]]) | mat("kov_mriz", color=(0.20, 0.17, 0.16), metallic=0.6, roughness=0.6)
+komin = revolve([(0, 0), (1.05, 0), (1.05, 1.2), (0.9, 1.3), (0.6, 10.2), (0.74, 10.3), (0.74, 10.7), (0.62, 11), (0.42, 11), (0.42, 10), (0, 10)], segs=40) | move(8.0, 2.4, 0) | mat("cihly_komin", color=(0.74, 0.34, 0.24), roughness=0.9)
+pruhy = union([revolve([(r, z), (r + 0.09, z), (r + 0.07, z + 0.7), (r - 0.03, z + 0.7)], segs=40) | move(8.0, 2.4, 0) for (r, z) in [(0.60, 9.2), (0.655, 7.7)]]) | mat("omitka_pruh", color=(0.96, 0.92, 0.82), roughness=0.85)

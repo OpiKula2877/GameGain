@@ -1,0 +1,8 @@
+# Praporky na provázku, délka 8 podél osy X, konce v počátku výšky, uprostřed průvěs 0,9
+def _pruves(x) = -0.9 * (1 - (x / 4) * (x / 4))
+provaz = union([koncetina([(-4 + i, 0, _pruves(-4 + i)), (-3.67 + i, 0, _pruves(-3.67 + i)), (-3.33 + i, 0, _pruves(-3.33 + i)), (-3 + i, 0, _pruves(-3 + i))], 0.022, 0.022) for i in range(8)]) | mat("latka_provaz", color=(0.96, 0.92, 0.80), roughness=0.9)
+def _vlajka(i) = extrude2d(fillet2d([(-0.24, 0, 0.02), (0.24, 0, 0.02), (0, -0.56, 0.03)], segs=3), -0.012, 0.012, plane="xz") | rot(0, 0, -14 + 28 * (i % 2)) | move(-3.6 + 0.6 * i, 0, _pruves(-3.6 + 0.6 * i) - 0.01)
+cervene = union([_vlajka(i) for i in [0, 4, 8, 12]]) | mat("latka_cervena", color=(0.92, 0.24, 0.18), roughness=0.9)
+zlute = union([_vlajka(i) for i in [1, 5, 9]]) | mat("latka_zluta", color=(1.0, 0.78, 0.18), roughness=0.9)
+tyrkys = union([_vlajka(i) for i in [2, 6, 10]]) | mat("latka_tyrkys", color=(0.12, 0.66, 0.62), roughness=0.9)
+bile = union([_vlajka(i) for i in [3, 7, 11]]) | mat("latka_bila", color=(0.98, 0.95, 0.86), roughness=0.9)

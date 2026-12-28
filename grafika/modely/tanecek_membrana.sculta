@@ -1,0 +1,6 @@
+# Membrána reproduktoru, poloměr 0,8. Počátek je ve středu, kouká proti ose Y a hýbe se podél ní
+kuzel = revolve([(0.22, 0.24), (0.3, 0.2), (0.62, 0.0), (0.68, -0.03), (0.68, 0.02), (0.62, 0.05), (0.3, 0.26), (0.22, 0.29)], segs=64) | rot(-90, 0, 0) | mat("papir_membrana", color=(0.26, 0.20, 0.20), roughness=0.85)
+zaves = torus(0.735, 0.075, segs=64, rings=14) | rot(90, 0, 0) | mat("guma_zaves", color=(0.10, 0.08, 0.09), roughness=0.55)
+cepicka = oblo(0, 0.24, 0, 0.27, 0.16, 0.27, 40) | mat("lak_cepicka", color=(1.0, 0.76, 0.12), roughness=0.3)
+prouzky = union([torus(r, 0.012, segs=56, rings=8) | rot(90, 0, 0) | move(0, y, 0) for (r, y) in [(0.42, 0.125), (0.54, 0.04)]]) | mat("lak_prouzek", color=(0.55, 0.44, 0.40), roughness=0.6)
+zadek = cyl(0.8, 0.04, segs=48, axis="y", at=(0, 0.34, 0)) | mat("lak_cerna", color=(0.05, 0.04, 0.05), roughness=0.9)

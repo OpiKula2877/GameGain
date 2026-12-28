@@ -1,5 +1,6 @@
 extends SceneTree
-## Spouštěč testů: godot --headless --path . -s testy/run.gd -- [filtr]
+## Spouštěč testů: godot --headless --path . -s testy/run.gd -- [filtr] [--cast=1/3]
+## S --cast běží jen každý třetí test, od druhého v pořadí. Všechny části dohromady dají celý soubor.
 
 
 class ErrorCounter extends Logger:
@@ -21,6 +22,8 @@ func _run() -> void:
 	OS.add_logger(counter)
 	var args := OS.get_cmdline_user_args()
 	var filter := args[0] if args.size() > 0 and not args[0].begins_with("--") else ""
+	var part := Main.option(args, "cast", "0/1").split("/")
+	var seen := 0
 	var total := 0
 	var failed := 0
 	for file in DirAccess.get_files_at("res://testy"):
@@ -37,6 +40,9 @@ func _run() -> void:
 		for m in script.get_script_method_list():
 			var method: String = m.name
 			if not method.begins_with("test_"):
+				continue
+			seen += 1
+			if (seen - 1) % int(part[1]) != int(part[0]):
 				continue
 			total += 1
 			counter.errors.clear()
