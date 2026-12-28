@@ -1,0 +1,9 @@
+# Hodiny na náměstí, pod kterými se odjakživa čeká. Výška 2,5, ciferník proti ose Y i zezadu
+patka = cyl(0.34, 0.16, segs=8, at=(0, 0, 0.08)) | bevel(sharp, 0.03, segs=2) | mat("beton", color=(0.62, 0.60, 0.64), roughness=0.95)
+sloup = revolve([(0, 0.14), (0.24, 0.14), (0.24, 0.24), (0.16, 0.30), (0.14, 0.52), (0.18, 0.56), (0.18, 0.62), (0.09, 0.68), (0.07, 1.30), (0.12, 1.34), (0.12, 1.40), (0.07, 1.44), (0.08, 1.60), (0, 1.60)], segs=32) | mat("lak_sloup", color=(0.05, 0.36, 0.30), roughness=0.35)
+zlato = union([torus(0.18, 0.022, segs=32, rings=10, at=(0, 0, 0.59)), torus(0.125, 0.02, segs=28, rings=10, at=(0, 0, 1.37)), sphere(0.075, segs=24, rings=14, at=(0, 0, 2.53)), cone(0.05, 0.01, 0.14, segs=20, at=(0, 0, 2.64))]) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.3)
+bubinek = cyl(0.47, 0.26, segs=56, axis=y, at=(0, 0, 2.02)) | cut(cyl(0.40, 0.08, segs=56, axis=y, at=(0, -0.14, 2.02))) | cut(cyl(0.40, 0.08, segs=56, axis=y, at=(0, 0.14, 2.02))) | bevel(sharp, 0.02, segs=2) | mat("lak_sloup", color=(0.05, 0.36, 0.30), roughness=0.35)
+cifernik = union([cyl(0.40, 0.02, segs=48, axis=y, at=(0, k * 0.105, 2.02)) for k in [-1, 1]]) | mat("lampion_cifernik", color=(1.0, 0.95, 0.80), roughness=0.5, emissive=(0.60, 0.50, 0.32))
+def _carka(i, k) = box(0.03 if i % 3 else 0.05, 0.02, 0.05 if i % 3 else 0.09, at=(0, 0, 0.32)) | rot(0, i * 30, 0) | move(0, k * 0.122, 2.02)
+def _rucka(uhel, delka, sirka) = box(sirka, 0.02, delka, at=(0, 0, delka / 2 - 0.04)) | bevel(all, 0.007, segs=1) | rot(0, uhel, 0)
+rucky = union([_carka(i, k) for i in range(12) for k in [-1, 1]] + [_rucka(130, 0.22, 0.05) | move(0, -0.13, 2.02), _rucka(120, 0.33, 0.032) | move(0, -0.142, 2.02), _rucka(-130, 0.22, 0.05) | move(0, 0.13, 2.02), _rucka(-120, 0.33, 0.032) | move(0, 0.142, 2.02), cyl(0.035, 0.31, segs=20, axis=y, at=(0, 0, 2.02))]) | mat("tma", color=(0.10, 0.06, 0.12), roughness=0.6)

@@ -1,0 +1,8 @@
+# Kašna uprostřed náměstí, průměr 3,6. Na mísu se staví trpaslík, hladiny jsou zvlášť
+schod = cyl(1.95, 0.12, segs=64, at=(0, 0, 0.06)) | bevel(sharp, 0.03, segs=2) | mat("beton_schod", color=(0.66, 0.58, 0.62), roughness=0.95)
+obruba = union([pipe(1.62, 1.42, 0.5, at=(0, 0, 0.35)), pipe(1.76, 1.40, 0.14, at=(0, 0, 0.63)), pipe(1.72, 1.42, 0.12, at=(0, 0, 0.16))]) | bevel(sharp, 0.025, segs=2) | mat("beton_kasna", color=(0.86, 0.76, 0.72), roughness=0.85)
+dno = cyl(1.45, 0.06, segs=48, at=(0, 0, 0.14)) | mat("beton_dno", color=(0.24, 0.40, 0.50), roughness=0.9)
+sloup = revolve([(0, 0.12), (0.42, 0.12), (0.42, 0.30), (0.22, 0.42), (0.18, 0.70), (0.26, 0.82), (0.62, 0.98), (0.72, 1.06), (0.72, 1.14), (0.64, 1.14), (0.58, 1.08), (0.24, 1.00), (0.24, 1.20), (0, 1.20)], segs=48) | mat("beton_kasna", color=(0.86, 0.76, 0.72), roughness=0.85)
+voda = cyl(1.42, 0.03, segs=48, at=(0, 0, 0.56)) | mat("lak_voda", color=(0.22, 0.66, 0.80), roughness=0.08)
+voda_nahore = pipe(0.63, 0.22, 0.03) | move(0, 0, 1.11) | mat("lak_voda", color=(0.22, 0.66, 0.80), roughness=0.08)
+mince = union([cyl(0.05, 0.012, segs=18) | rot(8 * i, 5, 0) | move((0.7 + 0.1 * (i % 5)) * cos(i * 0.9), (0.7 + 0.1 * (i % 5)) * sin(i * 0.9), 0.582) for i in range(14)]) | mat("kov_mince", color=(1.0, 0.76, 0.24), metallic=1, roughness=0.3)

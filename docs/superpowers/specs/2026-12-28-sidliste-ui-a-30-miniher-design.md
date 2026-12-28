@@ -126,12 +126,16 @@ Volí se tajně a bez mluvení. PC ukáže obě volby najednou. Mluvení hra neh
 |---|---|---|---|---|---|
 | 1 | **Garáže** (`garaze`) | Každý zvolí jednu z 8 garáží podle obrázku na vratech. Zvolené se pak zavřou, takže výběr ubývá | Řada garáží, vrata se otevřou a v každé čeká jiný nesmysl | 2 shody ze 4 | Náhodné obrázky a na každém telefonu jiné pořadí |
 | 2 | **Půlnoční pizza** (`pizza`) | Každý vybere 3 z 8 přísad | Dvě pizzy se složí přes sebe | 4 společné přísady z 9 za 3 pizzy | Pokaždé jiných 8 přísad, jiné pořadí na telefonech |
-| 3 | **Kde se sejdem?** (`sraz`) | Každý píchne prstem do mapy sídliště s místy na obrázcích | Figurky vyrazí na svá místa a hledají se | 2 setkání ze 3 | Mapa se mění a každý telefon ji má jinak natočenou |
+| 3 | **Kde se sejdem?** (`sraz`) | Každý píchne prstem do mapy náměstí, na které je dokola 8 míst na obrázcích | Mlžné ráno na náměstí. Mlha se zvedne, figurky vyrazí na svá místa a hledají se | 3 body ze 3 srazů. Stejné místo jsou 2 body, sousední 1 (v mlze se aspoň uslyší) | Mapa se mění, místa jsou po obvodu pravidelně a každý telefon má mapu natočenou náhodně a nezávisle. PC ji před odhalením neukáže |
 | 4 | **Stejný taneček** (`tanecek`) | 10× švihni nahoru, dolů, vlevo nebo vpravo. Doba bliká na PC a telefon ji zavibruje | Figurky tančí na dvoře, po každé době je vidět, co kdo udělal | 6 shod z 10 | V každé době je jeden směr zakázaný a poslední pohyb se nesmí opakovat |
 | 5 | **Ohňostroj** (`ohnostroj`) | Podrž a pusť ve stejnou chvíli jako druhý, zhruba po zadaném čase 4 až 9 s | Doutnák a hodiny, které po 2 s zhasnou. Při shodě rakety vybuchnou spolu, jinak v kontejneru | 3 z 5, rozdíl do 0,4 s a nejvýš 2 s od zadání | Čas je pokaždé jiný, společné počítání v hlavě je podstata hry |
 | 6 | **Holubi na střeše** (`holubi`) | Hejno se ukáže na 2 s. Každý nastaví číslo otočným kolečkem. Důležitá je shoda, ne přesnost | Holubi odletí a zobrazí se obě čísla i skutečnost | 2 ze 3, rozdíl do 15 % | Hejno má 12 až 90 holubů a číslo mimo ±50 % skutečnosti neplatí |
 | 7 | **Cesta domů** (`cesta_domu`) | Každý nakreslí prstem trasu z hospody ke vchodu přes 2 zastávky z 5 podle vlastního výběru | Obě stopy na dvoře, společné kusy se rozsvítí | Aspoň 60 % společné trasy ve 2 kolech ze 3 | Zastávky i překážky jsou pokaždé jinde |
 | 8 | **Skvrny** (`skvrny`) | PC ukáže symetrickou skvrnu. Každý vybere, který ze 6 obrázků to je | Ordinace, skvrna se promění ve zvolené obrázky | 3 shody z 5 | Skvrna je křížencem 2 obrázků ze 6, takže není náhodná ani jednoznačná. Pořadí je na telefonech jiné |
+
+Prahy, které se od odhadu změnily podle simulace. Slušná dvojice v ní volí s šancí 55 % to nejnápadnější, jinak cokoli:
+
+- `sraz`: 2 setkání ze 3 by slušné dvojici vyšla asi v 34 %. S bodem za sousední místo je to 58 % a naslepo 21 %. Mapa tím navíc něco znamená, není to jen jiná mřížka obrázků.
 
 ### B) Proti sobě: 17 her
 
