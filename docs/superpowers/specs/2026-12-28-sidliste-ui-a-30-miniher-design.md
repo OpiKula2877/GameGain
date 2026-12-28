@@ -205,7 +205,7 @@ Všechny proti sobě, na všech mapách, telefon na šířku, na PC pohled shora
 
 | # | Hra (`id`) | Joystick a tlačítko | Co ukazuje PC | Výhra |
 |---|---|---|---|---|
-| 40 | **Tanky** (`tanky`) | Jízda, mírné vychýlení jen otáčí. Tlačítko střílí, nabíjí se asi 3 až 4 s | Velké 3D bludiště shora. Střely se prvních 25 s neodrážejí, pak 2×, 3× a nakonec hromadně. Barva střely ukazuje, kolik odrazů jí zbývá. Vlastní střela neublíží. Bez zmenšující se zóny | První na 3 zásahy, nebo víc zásahů za 75 s. Po zásahu se tank objeví jinde a chvíli je nezranitelný |
+| 40 | **Tanky** (`tanky`) | Jízda, mírné vychýlení jen otáčí. Tlačítko střílí, nabíjí se asi 3 až 4 s | Velké 3D bludiště shora. Střely se prvních 25 s neodrážejí, pak 2×, 3× a nakonec hromadně. Barva střely ukazuje, kolik odrazů jí zbývá. Vlastní střela neublíží. Bez zmenšující se zóny | První na 5 zásahů, nebo víc zásahů za 75 s. Po zásahu se tank objeví jinde a chvíli je nezranitelný |
 | 41 | **Petardy** (`petardy`) | Chůze po sklepním bludišti. Tlačítko položí petardu | Sklepní kóje s bednami. Petarda za 2 s bouchne do kříže a bedny rozbije. V bednách je delší dosah, víc petard a rychlejší boty | Soupeř přijde o 3 životy. Od 45. sekundy padají ze stropu trubky a prostor ubývá, strop 75 s |
 | 42 | **UFO a krávy** (`ufo`) | Let se setrvačností. Podržené tlačítko zapne paprsek a zvedá krávu | Noční pastvina, dva talíře, sedlák s vidlemi. Náraz do soupeře mu krávu vyklepne | Víc krav ve své lodi za 45 s |
 | 43 | **Hokejbal** (`hokejbal`) | Běh. Podržené tlačítko napřahuje, puštění střílí, bez míčku je to ráz | Plácek mezi garážemi, branky z popelnic, diváci v oknech | První na 3 góly, nebo víc gólů za 60 s |
