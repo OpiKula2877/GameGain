@@ -1,0 +1,6 @@
+# Truhlík s muškáty, šířka 1,1
+truhlik = extrude2d(fillet2d([(-0.46, 0, 0.04), (0.46, 0, 0.04), (0.55, 0.42, 0.04), (-0.55, 0.42, 0.04)], segs=4), -0.2, 0.2, plane="xz") | mat("omitka_truhlik", color=(0.82, 0.38, 0.20), roughness=0.8)
+lem = box(1.18, 0.48, 0.08, at=(0, 0, 0.42)) | bevel(all, 0.025, segs=3) | mat("omitka_truhlik", color=(0.88, 0.44, 0.24), roughness=0.8)
+hlina = box(1.02, 0.34, 0.06, at=(0, 0, 0.45)) | mat("hlina", color=(0.22, 0.13, 0.09), roughness=1)
+listy = union([oblo(-0.42 + 0.14 * i, -0.08 + 0.16 * (i % 2), 0.56 + 0.05 * (i % 3), 0.13, 0.12, 0.1, 22) for i in range(7)]) | mat("list_muskat", color=(0.20, 0.58, 0.22), roughness=0.8)
+kvety = union([oblo(-0.4 + 0.2 * i, -0.06 + 0.12 * (i % 2), 0.78 + 0.07 * (i % 2), 0.12, 0.12, 0.1, 24) for i in range(5)]) | mat("latka_kvet", color=(0.95, 0.16, 0.30), roughness=0.8)

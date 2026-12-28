@@ -1,0 +1,14 @@
+# Stěna obýváku s tapetou ze sedmdesátých let, 26 x 10, okno vlevo
+_okno = box(4.4, 1, 4.2, at=(-6.6, 0, 6.0))
+stena = box(26, 0.3, 10.4, at=(0, 0.15, 5.2)) | cut(_okno) | mat("papir_tapeta", color=(0.55, 0.42, 0.34), roughness=0.95)
+def _kruh(r0, r1, d) = pipe(r0, r1, d, segs=36) | rot(90, 0, 0)
+_mista = [(-12 + 2 * i, 1.7 + 2 * j) for i in range(13) for j in range(5) if not (i > 1 and i < 5 and j > 0 and j < 4)]
+vzor_a = union([_kruh(0.86, 0.6, 0.04) | move(x, 0, z) for (x, z) in _mista]) | mat("papir_vzor", color=(0.40, 0.24, 0.24), roughness=0.95)
+vzor_b = union([cyl(0.42, 0.05, segs=32, axis=y, at=(x, 0, z)) for (x, z) in _mista]) | mat("papir_vzor", color=(0.68, 0.54, 0.40), roughness=0.95)
+vzor_c = union([cyl(0.17, 0.08, segs=24, axis=y, at=(x, 0, z)) for (x, z) in _mista]) | mat("papir_vzor", color=(0.40, 0.24, 0.24), roughness=0.95)
+lista = box(26, 0.35, 0.6, at=(0, 0, 0.3)) | bevel(sharp, 0.06, segs=2) | mat("drevo_lista", color=(0.36, 0.18, 0.10), roughness=0.5)
+ram = box(4.9, 0.5, 4.7, at=(-6.6, 0, 6.0)) | cut(box(4.1, 1, 3.9, at=(-6.6, 0, 6.0))) | bevel(sharp, 0.05, segs=2) | mat("drevo_okno", color=(0.95, 0.90, 0.80), roughness=0.6)
+pricky = union([box(0.16, 0.2, 4.0, at=(-6.6, 0.05, 6.0)), box(4.2, 0.2, 0.16, at=(-6.6, 0.05, 6.7))]) | mat("drevo_okno", color=(0.95, 0.90, 0.80), roughness=0.6)
+parapet = box(5.4, 0.9, 0.2, at=(-6.6, -0.3, 3.6)) | bevel(all, 0.05, segs=3) | mat("drevo_okno", color=(0.95, 0.90, 0.80), roughness=0.6)
+kytka = revolve([(0, 3.7), (0.26, 3.7), (0.34, 4.15), (0.38, 4.15), (0.38, 4.28), (0.3, 4.28), (0, 4.22)], segs=32) | move(-7.6, -0.35, 0) | mat("hlina_kvetinac", color=(0.76, 0.34, 0.18), roughness=0.9)
+listy = union([oblo(0, 0, 0.42, 0.1, 0.045, 0.46, 24) | rot(18 + 14 * (i % 3), 0, 45 * i) | move(-7.6, -0.35, 4.2) for i in range(8)]) | mat("list_tchynin", color=(0.24, 0.55, 0.24), roughness=0.5)

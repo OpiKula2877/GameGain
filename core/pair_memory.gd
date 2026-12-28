@@ -4,8 +4,10 @@ class_name PairMemory
 
 const PATH := "user://dvojice.sav"
 
+static var default_path := PATH
 
-static func write(s: GameState, path := PATH) -> Error:
+
+static func write(s: GameState, path := default_path) -> Error:
 	var all := SaveFile.fetch(path)
 	all[_key(s.tokens)] = {
 		used = Array(s.used_minigames),
@@ -15,7 +17,7 @@ static func write(s: GameState, path := PATH) -> Error:
 
 
 ## Doplní do nové partie, na čem dvojice minule skončila.
-static func recall(s: GameState, path := PATH) -> void:
+static func recall(s: GameState, path := default_path) -> void:
 	var saved: Variant = SaveFile.fetch(path).get(_key(s.tokens))
 	if saved is Dictionary and saved.get("used") is Array and saved.get("memory") is Dictionary:
 		s.used_minigames.assign(saved.used)

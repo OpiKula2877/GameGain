@@ -54,7 +54,9 @@ bash testy/vse.sh                                          # všechny testy
 "$LOCALAPPDATA/Programs/Inno Setup 6/ISCC.exe" instalator/huliva.iss  # build/Huliva-Setup-0.1.0.exe
 ```
 
-Skript `testy/vse.sh` hledá Godot v proměnné `GODOT`. S parametrem `--bot` hraje robot sám.
+Jak se přidává minihra, popisuje `docs/minihry.md`.
+
+Skript `testy/vse.sh` hledá Godot v proměnné `GODOT`. S parametrem `--bot` hraje robot sám, `bash testy/partie.sh` odehraje celou partii robotů přes síť.
 
 ### Grafika
 

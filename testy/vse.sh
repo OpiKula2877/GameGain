@@ -10,7 +10,7 @@ for f in testy/test_*.gd; do
 	name=${f#testy/test_}
 	case "$name" in
 		case.gd) ;;
-		fuzz.gd|registry.gd) for i in $(seq 0 $((PARTS - 1))); do echo "$name --dil=$i/$PARTS"; done ;;
+		fuzz.gd|registry.gd|scena.gd) for i in $(seq 0 $((PARTS - 1))); do echo "$name --dil=$i/$PARTS"; done ;;
 		*) echo "$name" ;;
 	esac
 done | G="$G" OUT="$out" xargs -P "${JOBS:-8}" -I{} sh -c \

@@ -2,10 +2,12 @@ extends TestCase
 ## Každá minihra musí přežít nesmyslné vstupy, pauzy i výpadky a včas skončit.
 
 const RUNS := 60
-const KEYS := ["round", "cue", "ms", "side", "mine", "cell", "stop", "choice", "word", "guess",
-		"points", "start", "clear"]
+## Klíče vstupů, které hry znají. Doplní se samy z toho, co posílá vzorek hry.
+const KEYS := ["round", "cue", "ms", "side", "mine", "cell", "stop", "choice", "points", "start", "clear",
+		"x", "y", "live", "pick"]
 
 var _rng := RandomNumberGenerator.new()
+var _keys: Array = KEYS.duplicate()
 
 
 func _value() -> Variant:
@@ -29,7 +31,7 @@ func _value() -> Variant:
 func _data() -> Dictionary:
 	var d := {}
 	for i in _rng.randi() % 4:
-		d[KEYS[_rng.randi() % KEYS.size()]] = _value()
+		d[_keys[_rng.randi() % _keys.size()]] = _value()
 	return d
 
 
@@ -55,6 +57,9 @@ func _run(id: String, seed: int) -> void:
 			var p := _rng.randi() % 2
 			# Napůl nesmysly, napůl uvěřitelná hra.
 			var data := _data() if _rng.randf() < 0.5 else sample.input(_rng, f.minigame.view_for(p))
+			for key: Variant in data:
+				if not _keys.has(key):
+					_keys.append(key)
 			f.act(p, {a = "vstup", data = data, step = f.step})
 			if f.phase != "minihra":
 				break

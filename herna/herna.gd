@@ -47,11 +47,11 @@ func _ready() -> void:
 	net.player_left.connect(_on_left)
 	net.action_received.connect(_on_action)
 	if net.host() != OK:
-		_connect.set_error("Port %d je obsazený. Neběží už jedna Huliva?" % Net.GAME_PORT)
+		_connect.set_error("Port %d je obsazený. Neběží už jedna Huliva?" % Net.game_port)
 		return
 	_discovery = Discovery.new()
 	add_child(_discovery)
-	_discovery.start_host(Net.GAME_PORT)
+	_discovery.start_host(Net.game_port)
 
 
 func _process(delta: float) -> void:
@@ -64,7 +64,6 @@ func _process(delta: float) -> void:
 		_screen.show_view(flow.minigame.view_for(Minigame.PC))
 		_next_views -= delta
 		if _next_views <= 0.0:
-			_next_views = VIEW_INTERVAL
 			_send_views()
 
 
@@ -104,6 +103,8 @@ func _on_action(player: int, action: Dictionary) -> void:
 	if events.is_empty():
 		return
 	var kind: String = events[0].e
+	if kind == "vstup" and events.size() == 1 and _is_live(action):
+		return
 	if kind == "pauza" or (kind == "vstup" and events.size() == 1):
 		_update_pause()
 		_send_views()
@@ -115,7 +116,15 @@ func _on_action(player: int, action: Dictionary) -> void:
 		_play(events)
 
 
+## Průběžný vstup, třeba joystick, chodí až 20× za sekundu od každého. Pohled po něm neodchází hned,
+## počká na pravidelné odeslání. Telefon takový vstup označí {live = true} přímo v datech minihry.
+static func _is_live(action: Dictionary) -> bool:
+	var live: Variant = action.data.get("live")
+	return live is bool and live
+
+
 func _send_views() -> void:
+	_next_views = VIEW_INTERVAL
 	for p in 2:
 		net.send_view(p, _view_for(p))
 

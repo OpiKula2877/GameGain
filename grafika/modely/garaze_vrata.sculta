@@ -1,0 +1,6 @@
+# Výklopná vrata 2,26 x 1,96, závěs nahoře v počátku. Uprostřed cedule na obrázek 1,5 x 1,5
+plech = extrude2d([(-1.12 + 0.07 * i, -0.05 if i % 4 < 2 else -0.015) for i in range(33)] + [(1.12, 0.03), (-1.12, 0.03)], -1.95, -0.01, plane="xy") | mat("pole", color=(0.3, 0.5, 0.4), roughness=0.7)
+obruba = box(2.26, 0.1, 1.96, at=(0, 0, -0.98)) | cut(box(2.12, 1, 1.82, at=(0, 0, -0.98))) | bevel(sharp, 0.012, segs=2) | mat("kov_obruba", color=(0.45, 0.47, 0.50), metallic=1, roughness=0.5)
+cedule = box(1.58, 0.04, 1.58) | bevel(all, 0.018, segs=2) | move(0, -0.085, -0.93) | mat("omitka_cedule", color=(0.20, 0.19, 0.27), roughness=0.8)
+srouby = union([oblo(k * 0.7, -0.11, -0.93 + j * 0.7, 0.035, 0.015, 0.035, 14) for k in [-1, 1] for j in [-1, 1]]) | mat("kov_sroub", color=(0.6, 0.6, 0.62), metallic=1, roughness=0.4)
+klika = box(0.34, 0.09, 0.07, at=(0, -0.09, -1.83)) | bevel(all, 0.02, segs=3) | mat("kov_sroub", color=(0.75, 0.75, 0.78), metallic=1, roughness=0.3)
