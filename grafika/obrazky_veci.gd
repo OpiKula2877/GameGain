@@ -13,6 +13,7 @@ const THINGS := {
 	"gauc": ["gauc", 0.45, 0.3], "kachna": ["kachna", 0.75, 0.2], "sud": ["sud", 0.2, 0.3], "cednik": ["cednik", 0.4, 0.25],
 	"paleta": ["paleta", 0.3, 0.3], "konopi": ["konopi", 0.0, 0.1], "mince": ["mince", 0.4, 0.2], "trpaslik": ["trpaslik", 0.35, 0.1],
 	"krava": ["krava", 0.75, 0.15], "pracka": ["pracka", 0.45, 0.2], "raketa": ["raketa", 0.35, 0.1], "zachod": ["zachod_misa", 0.6, 0.3],
+	"soused": ["okna_soused", 0.0, 0.05],
 	"petarda": ["petardy_svazek", 0.3, 0.2], "kanystr": ["petardy_kanystr", 0.35, 0.15], "bota": ["petardy_bota", 0.25, 0.3],
 }
 
