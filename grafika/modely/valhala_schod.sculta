@@ -1,0 +1,6 @@
+# Létající kamenný schod 1,5 x 0,95, povrch ve výšce 0. Hrana s materiálem pole se ve hře obarví
+deska = box(1.5, 0.95, 0.2, at=(0, 0, -0.1)) | bevel(all, 0.05, segs=3) | mat("skala_schod", color=(0.66, 0.72, 0.82), roughness=0.9)
+spodek = icosphere(0.5, subdiv=4) | scale(1.32, 0.82, 0.9) | deform("noise", amount=0.20, scale=2.4, octaves=4, seed=9) | cut(box(4, 4, 2, at=(0, 0, 0.88))) | move(0, 0, -0.03) | smooth(38) | mat("skala_spodek", color=(0.40, 0.44, 0.56), roughness=0.95)
+hrana = box(1.42, 0.06, 0.09, at=(0, -0.47, -0.07)) | bevel(all, 0.02, segs=2) | mat("pole", color=(1, 1, 1), roughness=0.6)
+snih = union([oblo(-0.58, 0.32, 0.0, 0.2, 0.15, 0.055, 24), oblo(-0.36, 0.38, 0.0, 0.15, 0.1, 0.045, 24), oblo(0.6, 0.36, 0.0, 0.17, 0.12, 0.05, 24)]) | mat("vlna_snih", color=(0.90, 0.95, 1.0), roughness=0.9)
+rampouchy = union([cone(0.045, 0.004, 0.22 + 0.1 * (i % 3), segs=10) | rot(180, 0, 0) | move(-0.6 + 0.24 * i, -0.4, -0.24 - 0.05 * (i % 3)) for i in range(6)]) | mat("sklo_led", color=(0.70, 0.92, 1.0, 0.75), roughness=0.08, alpha=0.75)
