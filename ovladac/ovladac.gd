@@ -50,7 +50,7 @@ func _ready() -> void:
 	net.view_received.connect(_on_view)
 	net.refused.connect(_on_refused)
 	net.disconnected.connect(func(): _offline.visible = _screen_name != "pripojeni")
-	net.connected.connect(func(): _offline.visible = false)
+	net.connected.connect(_on_connected)
 	_discovery = Discovery.new()
 	_discovery.found.connect(_on_found)
 	add_child(_discovery)
@@ -242,6 +242,14 @@ func _on_found(address: String, pc_name: String) -> void:
 	# Návrat po zavření appky: na známé PC se připojí samo.
 	if address == _config.get_value("hrac", "adresa", "") and not net.is_joining():
 		_join(address)
+
+
+## Po výpadku se obrazovka postaví znovu. Co hráč pustil bez spojení, to k PC nedorazilo,
+## a teprve nové ovládání ohlásí, že nic nedrží.
+func _on_connected() -> void:
+	_offline.visible = false
+	if _screen_name != "pripojeni":
+		_screen_name = ""
 
 
 func _on_view(view: Dictionary) -> void:

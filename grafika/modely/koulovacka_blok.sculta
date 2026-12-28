@@ -1,0 +1,5 @@
+# Díl barikády 0,6 × 0,7 × 0,95 z udusaných sněhových cihel, navrchu čepice sněhu
+def cihla(x, y, z, a, b, c) = box(a, b, c, at=(x, y, z)) | bevel(sharp, 0.045, segs=3)
+cihly = union([cihla(-0.005, 0.175 * k, 0.15, 0.59, 0.34, 0.29) for k in [-1, 1]] + [cihla(0.15 * k, 0.0, 0.445, 0.285, 0.69, 0.28) for k in [-1, 1]] + [cihla(0.0, 0.18 * k, 0.735, 0.57, 0.33, 0.28) for k in [-1, 1]]) | mat("snih_cihla", color=(0.50, 0.70, 0.98), roughness=0.9)
+cepice = union([oblo(-0.1, -0.18, 0.86, 0.2, 0.17, 0.1, 24), oblo(0.11, 0.0, 0.87, 0.2, 0.2, 0.11, 24), oblo(-0.08, 0.2, 0.86, 0.21, 0.15, 0.1, 24)]) | mat("snih", color=(0.90, 0.94, 1.0), roughness=0.95)
+pata = union([oblo(-0.29, -0.2, 0.0, 0.12, 0.17, 0.09, 20), oblo(0.3, 0.1, 0.0, 0.11, 0.2, 0.1, 20), oblo(0.0, -0.35, 0.0, 0.22, 0.08, 0.08, 20), oblo(-0.28, 0.22, 0.0, 0.1, 0.12, 0.07, 20)]) | mat("snih", color=(0.90, 0.94, 1.0), roughness=0.95)

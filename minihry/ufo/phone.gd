@@ -20,7 +20,10 @@ func _update(view: Dictionary) -> void:
 	button.charge = 1.0 if loaded else (view.lift[me] if view.lift[me] > 0.0 else -1.0)
 	if news("loaded", view.loaded[me]):
 		TouchControl.buzz(90)
-	if news("lost", view.lost[me]) or news("stabbed", view.stabbed[me]):
+	# Obojí se musí zapamatovat hned, jinak by telefon zabručel dvakrát.
+	var lost := news("lost", view.lost[me])
+	var stabbed := news("stabbed", view.stabbed[me])
+	if lost or stabbed:
 		TouchControl.buzz(300)
 	if news("scores", view.scores[me]):
 		TouchControl.buzz(60)

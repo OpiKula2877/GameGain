@@ -95,7 +95,7 @@ func _update(view: Dictionary) -> void:
 		var middle := (_ships[0].position + _ships[1].position) / 2.0 + Vector3(0, Ship.HEIGHT + 0.3, 0)
 		Look.burst(world, middle, [Color("fff0a0"), Color("ffffff"), Color("ffb040")] as Array[Color], 34, 5.5, 0.09, false, 0.7)
 		if view.stun.has(true):
-			pop(middle, ["PRÁSK!", "BUM!", "KŘACH!"].pick_random(), Ui.GOLD, 0.7)
+			pop(middle, ["PRÁSK!", "BUM!", "KŘACH!"][_random.randi() % 3], Ui.GOLD, 0.7)
 		shake(0.6)
 	note("Kráva je za 1, vykrmená za 2" if view.phase == "pripravit" or (view.phase == "hra" and view.total - view.left < 4.0) else "", Ui.GOLD)
 	_fill_pens(view.scores)

@@ -1,0 +1,11 @@
+# Stánek se svařákem, šířka 4,2, vpředu okno s pultem, střecha pod sněhem. Kouká proti ose Y
+steny = box(3.8, 1.8, 2.1, at=(0, 0.9, 1.05)) | cut(box(2.6, 1.0, 1.0, at=(0, 0.2, 1.5))) | mat("drevo_stena", color=(0.60, 0.32, 0.24), roughness=1)
+vnitrek = box(2.6, 0.03, 1.0, at=(0, 0.69, 1.5)) | mat("okno_vnitrek", color=(1.0, 0.70, 0.34), roughness=0.8, emissive=(0.62, 0.32, 0.10))
+pult = box(3.0, 0.5, 0.09, at=(0, -0.14, 0.98)) | bevel(sharp, 0.02, segs=2) | mat("drevo_pult", color=(0.88, 0.60, 0.38), roughness=0.8)
+sloupky = union([box(0.13, 0.13, 2.1, at=(k * 1.84, -0.04, 1.05)) for k in [-1, 1]]) | mat("drevo_sloup", color=(0.42, 0.24, 0.20), roughness=1)
+strecha = box(4.3, 2.5, 0.12, at=(0, 0.75, 0)) | rot(9, 0, 0) | move(0, 0, 2.15) | mat("drevo_strecha", color=(0.42, 0.24, 0.20), roughness=1)
+snih = union([box(4.2, 2.35, 0.2, at=(0, 0.75, 0.15)) | bevel(sharp, 0.09, segs=4)] + [oblo(-1.8 + 0.6 * i, -0.42, 0.1, 0.34, 0.16, 0.13 + 0.03 * (i % 2), 20) for i in range(7)]) | rot(9, 0, 0) | move(0, 0, 2.15) | mat("snih", color=(0.90, 0.94, 1.0), roughness=0.95)
+rampouchy = union([cone(0.035, 0.004, 0.16 + 0.07 * (i % 3), at=(0, 0, 0), segs=10) | rot(180, 0, 0) | move(-1.95 + 0.3 * i, -0.47, 1.96 - 0.035 * (i % 3)) for i in range(14)]) | mat("led_rampouch", color=(0.72, 0.90, 1.0), roughness=0.1)
+hrnec = cylinder(0.27, 0.34, at=(-0.75, -0.1, 1.2), segs=32) | mat("kov_hrnec", color=(0.72, 0.74, 0.80), roughness=0.3, metallic=0.9)
+hrnky = union([cylinder(0.075, 0.15, at=(x, y, 1.1), segs=20) for (x, y) in [(0.35, -0.2), (0.62, -0.08), (0.88, -0.24)]]) | mat("lak_hrnek", color=(0.92, 0.18, 0.22), roughness=0.3)
+zarovky = union([sphere(0.06, segs=14, rings=8, at=(-1.95 + 0.39 * i, -0.52, 1.83 - 0.07 * (1 - ((i % 5) - 2) * ((i % 5) - 2) / 4.0))) for i in range(11)]) | mat("lampion_zarovka", color=(1.0, 0.78, 0.36), roughness=0.4, emissive=(1.0, 0.62, 0.22))

@@ -98,7 +98,7 @@ func _ram(p: int) -> void:
 
 func _blow(p: int) -> void:
 	var at := pawns[p].global_position + Vector3(0, 1.0, 0)
-	pop(at + Vector3(0, 0.6, 0), ["PRÁSK!", "BUM!", "ŽUCH!"].pick_random(), Ui.PLAYER[1 - p], 0.7)
+	pop(at + Vector3(0, 0.6, 0), ["PRÁSK!", "BUM!", "ŽUCH!"][_random.randi() % 3], Ui.PLAYER[1 - p], 0.7)
 	Look.burst(world, at, [Color.WHITE, Color("ffe9f2"), Color("ffd35e")] as Array[Color], 46, 5.0, 0.13, false, 1.1)
 	pawns[p].squash()
 	shake(0.6)

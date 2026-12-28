@@ -179,7 +179,9 @@ func _new_game(settings: Dictionary, pawns: Array) -> void:
 	if pawns.size() == 2:
 		for p in 2:
 			flow.act(p, {a = "figurka", id = pawns[p], step = flow.step})
-		_place_pawns()
+		# Když u odvety jeden telefon chybí, hra stojí a postavy si hráči vyberou po jeho návratu.
+		if not flow.is_halted():
+			_place_pawns()
 		_sync()
 
 
