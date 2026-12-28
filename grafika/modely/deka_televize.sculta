@@ -1,0 +1,8 @@
+# Stará televize s anténou, šířka 1,1, počátek uprostřed dole
+skrin = box(1.1, 0.75, 0.82, at=(0, 0.02, 0.51)) | bevel(all, 0.07, segs=4) | mat("drevo_skrin", color=(0.60, 0.33, 0.16), roughness=0.4)
+celo = box(0.98, 0.06, 0.7, at=(0, -0.36, 0.51)) | bevel(all, 0.025, segs=3) | mat("lak_celo", color=(0.16, 0.13, 0.15), roughness=0.35)
+obraz = oblo(-0.14, -0.375, 0.52, 0.32, 0.05, 0.27, 40) | mat("okno_obraz", color=(0.55, 0.85, 1.0), roughness=0.05, emissive=(0.25, 0.5, 0.7))
+knofliky = union([cyl(0.055, 0.07, segs=24, axis=y, at=(0.33, -0.4, z)) for z in [0.7, 0.54]]) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.3)
+mrizka = union([box(0.2, 0.03, 0.022, at=(0.33, -0.395, 0.26 + 0.05 * i)) for i in range(4)]) | mat("lak_mrizka", color=(0.75, 0.68, 0.56), roughness=0.4)
+nohy = union([cone(0.03, 0.05, 0.14, segs=16, at=(x, y, 0.07)) for x in [-0.42, 0.42] for y in [-0.22, 0.26]]) | mat("drevo_nohy", color=(0.36, 0.20, 0.10), roughness=0.5)
+antena = union([koncetina([(0, 0.05, 0.9), (k * 0.12, 0.05, 1.08), (k * 0.26, 0.05, 1.26), (k * 0.4, 0.05, 1.42)], 0.018, 0.014) for k in [-1, 1]] + [sphere(0.045, segs=18, rings=10, at=(k * 0.4, 0.05, 1.43)) for k in [-1, 1]] + [oblo(0, 0.05, 0.92, 0.13, 0.1, 0.06, 24)]) | mat("kov_antena", color=(0.8, 0.82, 0.86), metallic=1, roughness=0.25)

@@ -1,6 +1,7 @@
 extends SceneTree
 ## Vyfotí scény a telefony miniher v typických chvílích ze vzorků testy/hry/<id>.gd, bez sítě.
-## godot --path . -s testy/ukazka_miniher.gd -- --snimky=slozka [--jen=serif,sumo] [--obsazeni=zdenda,kapr] [--co=pc|telefon]
+## godot --path . -s testy/ukazka_miniher.gd -- --snimky=slozka [--jen=serif,sumo] [--obsazeni=zdenda,kapr] [--co=pc|telefon] [--od=5]
+## --od postaví scénu až v dané chvíli, takže je vidět, jak vypadá po výpadku uprostřed hry.
 ## Vznikne <id>_<chvíle>.jpg (PC), <id>_telefon_<chvíle>.jpg (oba telefony na nejmenším displeji)
 ## a <id>_telefon_vysoky.jpg (první herní chvíle na dlouhém displeji).
 
@@ -8,6 +9,7 @@ const SMALL := Vector2(405, 720)
 const TALL := Vector2(412, 915)
 
 var _dir := ""
+var _from := 0
 
 
 func _initialize() -> void:
@@ -17,6 +19,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	_dir = Main.option(args, "snimky", "build/ukazka")
+	_from = int(Main.option(args, "od", "0"))
 	DirAccess.make_dir_recursive_absolute(_dir)
 	# Velikost okna platí až po prvním snímku.
 	await process_frame
@@ -45,9 +48,9 @@ func _scene(id: String, cast: Array[String]) -> void:
 	scene.set_cast(cast, ["Hráč Jedna", "Hráč Dva"] as Array[String])
 	root.add_child(scene)
 	print("%s: stavba %d ms" % [id, Time.get_ticks_msec() - started])
-	var i := 0
+	var i := _from
 	var rates: Array[int] = []
-	for m: Dictionary in GameSample.of(id).moments():
+	for m: Dictionary in GameSample.of(id).moments().slice(_from):
 		var end := Time.get_ticks_msec() + int(m.wait * 1000)
 		var from := Time.get_ticks_msec()
 		var frames := 0
@@ -56,7 +59,7 @@ func _scene(id: String, cast: Array[String]) -> void:
 			scene.show_view(m.pc)
 			await process_frame
 			frames += 1
-		if i > 0:
+		if i > _from:
 			rates.append(frames * 1000 / maxi(1, Time.get_ticks_msec() - from))
 		await _shot("%s_%d" % [id, i])
 		i += 1
