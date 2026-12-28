@@ -1,0 +1,10 @@
+# Tovární hodiny na deset vteřin, střed ciferníku ve výšce 3,3 a poloměr 1,2. Ručička je zvlášť
+_z = 3.3
+nohy = union([koncetina([(k * 0.95, 0.12, 0.0), (k * 0.85, 0.12, 0.9), (k * 0.7, 0.12, 1.7), (k * 0.55, 0.12, 2.6)], 0.1, 0.09) for k in [-1, 1]] + [koncetina([(-0.88, 0.12, 0.8), (-0.3, 0.12, 0.8), (0.3, 0.12, 0.8), (0.88, 0.12, 0.8)], 0.06, 0.06)]) | mat("kov_noha", color=(0.36, 0.30, 0.26), metallic=0.7, roughness=0.55)
+pouzdro = cyl(1.34, 0.3, segs=80, axis="y", at=(0, 0.1, _z)) | bevel(sharp, 0.06, segs=4) | mat("lak_pouzdro", color=(0.10, 0.34, 0.24), roughness=0.4)
+kruh = torus(1.27, 0.1, segs=88, rings=16) | rot(90, 0, 0) | move(0, -0.06, _z) | mat("kov_kruh", color=(0.92, 0.70, 0.34), metallic=1, roughness=0.3)
+cifernik = cyl(1.2, 0.05, segs=80, axis="y", at=(0, -0.06, _z)) | mat("okno_cifernik", color=(1.0, 0.93, 0.74), roughness=0.5, emissive=(0.5, 0.42, 0.26))
+_uhly = [36 * i for i in range(10)]
+rysky = union([box(0.09 if i % 5 == 0 else 0.06, 0.04, 0.24 if i % 5 == 0 else 0.17) | move(0, -0.1, 1.0) | rot(0, 36 * i, 0) | move(0, 0, _z) for i in range(10)]) | mat("lak_ryska", color=(0.16, 0.11, 0.10), roughness=0.5)
+body = union([sphere(0.028, segs=12, rings=8) | move(0, -0.09, 1.06) | rot(0, 7.2 * i, 0) | move(0, 0, _z) for i in range(50) if i % 5 != 0]) | mat("lak_ryska", color=(0.16, 0.11, 0.10), roughness=0.5)
+zvonky = union([oblo(k * 0.62, 0.1, _z + 1.36, 0.26, 0.24, 0.2, 36) for k in [-1, 1]]) | mat("kov_kruh", color=(0.92, 0.70, 0.34), metallic=1, roughness=0.3)

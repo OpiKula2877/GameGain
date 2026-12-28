@@ -137,6 +137,7 @@ Prahy, které se od odhadu změnily podle simulace. Slušná dvojice v ní volí
 
 - `sraz`: 2 setkání ze 3 by slušné dvojici vyšla asi v 34 %. S bodem za sousední místo je to 58 % a naslepo 21 %. Mapa tím navíc něco znamená, není to jen jiná mřížka obrázků.
 - `tanecek`: zakázaný směr je společný a ukazuje ho PC, navíc má každý v polovině dob tajnou křeč, tedy ještě jeden zákaz jen pro sebe. Práh 6 z 10 zůstal. Slušná dvojice (v 70 % dob si všimne, co minule udělal druhý) uspěje asi v 63 %, naslepo v 19 % a dohoda na pořadí směrů v 75 %. S tajným zákazem pro každého by slušné dvojici vyšlo 6 shod jen v 10 %.
+- `ohnostroj`: zadání je 4 až 7,5 s místo 9 s, aby se partie vešla do minuty. Doutnák chytne, až drží oba, a čekání na druhého se odečte. Délku stisku měří telefon a cesta stisku po síti se odečítá podle doby, za kterou přišla odpověď. Pauza uprostřed držení kolo zapálí znovu. V simulaci uspěje slušná dvojice (chyba tempa 10 %, náhodná chyba 8 %) v 55 %, sehraná v 90 % a naslepo ve 3 %.
 
 ### B) Proti sobě: 17 her
 
@@ -241,7 +242,7 @@ Na střední mapě je při současném nastavení asi 5 rvaček za partii. Vých
 - **Obrázky pro telefon:** nástroj vyrenderuje modely do malých obrázků mimo `assets/`, aby je telefon mohl načíst.
 - **Síť:** dnes každý vstup okamžitě odešle oběma telefonům nový pohled. U joysticku by to síť zahltilo, takže průběžné vstupy (nejvýš 20 za sekundu) počkají na pravidelné odeslání, které je dnes 15× za sekundu.
 - **Verze:** změní se číslo síťového protokolu, takže starý telefon s novým PC slušně odmítne spojení a řekne proč.
-- **Odezva:** kde rozhoduje rychlost jednotlivce, měří čas telefon od vykreslení jako v Šerifovi. U Ohňostroje rozhoduje čas příchodu do Herny, limit 0,4 s zpoždění domácí Wi-Fi unese.
+- **Odezva:** kde rozhoduje rychlost jednotlivce, měří čas telefon od vykreslení jako v Šerifovi. U Ohňostroje rozhoduje délka stisku změřená telefonem, takže na zpoždění Wi-Fi nezáleží.
 - **Čtyři staré minihry** přejdou na nové UI. Pravidla se mění jen Telepatii, která má místo otázek obrázky.
 
 ## 8. Postup

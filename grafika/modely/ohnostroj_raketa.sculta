@@ -1,0 +1,10 @@
+# Silvestrovská raketa na špejli, výška 2,8. Počátek je na konci špejle, tělo dostane barvu hráče
+spejle = cyl(0.045, 1.9, segs=16, at=(0, 0.02, 0.95)) | mat("drevo_spejle", color=(0.86, 0.68, 0.40), roughness=0.8)
+telo = revolve([(0, 1.14), (0.27, 1.14), (0.3, 1.18), (0.3, 2.2), (0.27, 2.24), (0, 2.24)], segs=56) | mat("pole", color=(0.95, 0.90, 0.80), roughness=0.5)
+pruhy = union([revolve([(0.28, z), (0.318, z), (0.318, z + 0.1), (0.28, z + 0.1)], segs=56) for z in [1.24, 2.05]]) | mat("papir_pruh", color=(1.0, 0.95, 0.80), roughness=0.7)
+spicka = revolve([(0, 2.2), (0.37, 2.2), (0.36, 2.25), (0.2, 2.55), (0.05, 2.78), (0, 2.8)], segs=56) | mat("lak_spicka", color=(1.0, 0.76, 0.16), roughness=0.3)
+def _hvezda() = union([extrude2d([(0, -0.03), (0.062, 0.07), (0, 0.18), (-0.062, 0.07)], -0.02, 0.02, plane="xz") | rot(0, 72 * i, 0) for i in range(5)])
+hvezdy = union([_hvezda() | move(0, -0.305, 1.7) | rot(0, 0, 90 * i) for i in range(4)]) | mat("papir_hvezda", color=(1.0, 0.95, 0.80), roughness=0.7)
+tryska = revolve([(0.1, 1.02), (0.17, 1.0), (0.13, 1.15), (0.08, 1.15)], segs=36) | mat("papir_tryska", color=(0.36, 0.26, 0.20), roughness=0.9)
+knot = koncetina([(0.08, -0.06, 1.1), (0.14, -0.16, 0.98), (0.26, -0.2, 0.96), (0.32, -0.24, 0.84)], 0.022, 0.018) | mat("latka_knot", color=(0.70, 0.80, 0.42), roughness=0.95)
+paska = union([box(0.13, 0.12, 0.09, at=(0, 0.02, z)) for z in [0.95]]) | bevel(sharp, 0.015, segs=2) | mat("papir_paska", color=(0.84, 0.76, 0.52), roughness=0.85)

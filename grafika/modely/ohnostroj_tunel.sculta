@@ -1,0 +1,5 @@
+# Cihlový domeček, ve kterém zmizí doutnák. Vjezd míří proti ose Y, 1,0 široký, 0,75 vysoký
+zed = box(1.0, 1.1, 0.62, at=(0, 0, 0.31)) | cut(union([cyl(0.24, 3, segs=32, axis="y", at=(0, 0, 0.24)), box(0.48, 3, 0.26, at=(0, 0, 0.11))])) | bevel(sharp, 0.02, segs=2) | mat("cihly_tunel", color=(0.86, 0.42, 0.28), roughness=0.9)
+tma = box(0.46, 0.7, 0.44, at=(0, 0.05, 0.24)) | mat("lak_tma", color=(0.03, 0.02, 0.02), roughness=0.9)
+strecha = union([box(0.62, 1.24, 0.09) | rot(0, k * 24, 0) | move(k * 0.27, 0, 0.72) for k in [-1, 1]]) | bevel(sharp, 0.02, segs=2) | mat("drevo_strecha", color=(0.46, 0.27, 0.16), roughness=0.9)
+stit = extrude2d([(-0.48, 0.58), (0.48, 0.58), (0, 0.82)], -0.5, 0.5, plane="xz") | mat("cihly_tunel", color=(0.86, 0.42, 0.28), roughness=0.9)
