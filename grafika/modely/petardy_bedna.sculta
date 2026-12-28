@@ -1,0 +1,7 @@
+# Laťková bedna s bramborami, půdorys 0,88 x 0,88, výška 0,72
+def _lat(w, d, h, x, y, z) = box(w, d, h) | bevel(all, 0.014, segs=2) | move(x, y, z)
+laty = union([_lat(0.86, 0.05, 0.17, 0, k * 0.4, 0.13 + 0.215 * i) for k in [-1, 1] for i in range(3)] + [_lat(0.05, 0.78, 0.17, k * 0.41, 0, 0.13 + 0.215 * i) for k in [-1, 1] for i in range(3)]) | mat("drevo_lat", color=(0.80, 0.52, 0.26), roughness=0.8)
+rohy = union([_lat(0.11, 0.11, 0.7, x * 0.375, y * 0.375, 0.36) for x in [-1, 1] for y in [-1, 1]]) | mat("drevo_roh", color=(0.56, 0.32, 0.15), roughness=0.8)
+hreby = union([sphere(0.02, segs=10, rings=6, at=(x * 0.375, k * 0.432, 0.13 + 0.215 * i)) for x in [-1, 1] for k in [-1, 1] for i in range(3)]) | mat("kov_hreb", color=(0.7, 0.7, 0.75), metallic=1, roughness=0.4)
+dno = box(0.76, 0.76, 0.42, at=(0, 0, 0.25)) | mat("latka_pytlovina", color=(0.52, 0.40, 0.24), roughness=1)
+brambory = union([oblo(-0.26 + 0.17 * (i % 4) + 0.03 * ((i * 7) % 3 - 1), -0.26 + 0.17 * (i // 4) + 0.03 * ((i * 5) % 3 - 1), 0.5 + 0.045 * ((i * 11) % 3), 0.115, 0.09 + 0.01 * (i % 3), 0.085, 20) | deform("noise", amount=0.012, scale=8, octaves=2, seed=3) for i in range(16)]) | mat("omitka_brambora", color=(0.88, 0.68, 0.36), roughness=0.9)

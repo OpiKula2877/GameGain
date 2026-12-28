@@ -1,0 +1,10 @@
+# Zamčená kóje z latí plná harampádí, půdorys 0,98, výška 0,86
+def _lat(w, d, h, x, y, z) = box(w, d, h) | bevel(all, 0.012, segs=2) | move(x, y, z)
+laty = union([_lat(0.12, 0.045, 0.78, -0.36 + 0.18 * i, k * 0.45, 0.41) for k in [-1, 1] for i in range(5)] + [_lat(0.045, 0.12, 0.78, k * 0.45, -0.27 + 0.18 * i, 0.41) for k in [-1, 1] for i in range(4)]) | mat("drevo_lat", color=(0.34, 0.55, 0.50), roughness=0.85)
+ram = union([_lat(0.98, 0.09, 0.09, 0, k * 0.445, 0.81) for k in [-1, 1]] + [_lat(0.09, 0.98, 0.09, k * 0.445, 0, 0.812) for k in [-1, 1]]) | mat("drevo_ram", color=(0.24, 0.40, 0.38), roughness=0.85)
+vnitrek = box(0.84, 0.84, 0.4, at=(0, 0, 0.2)) | mat("latka_tma", color=(0.10, 0.08, 0.12), roughness=1)
+kufr = box(0.5, 0.3, 0.26) | bevel(all, 0.05, segs=3) | rot(0, 0, 24) | move(-0.14, 0.14, 0.55) | mat("kuze_kufr", color=(0.62, 0.30, 0.16), roughness=0.6)
+kolo = torus(0.24, 0.035, segs=40, rings=12) | rot(24, 18, 0) | move(0.16, -0.12, 0.66) | mat("guma_pneu", color=(0.08, 0.08, 0.1), roughness=0.8)
+draty = union([cyl(0.009, 0.47, segs=8, axis=x) | rot(0, 0, 30 * i) for i in range(6)] + [cyl(0.035, 0.07, segs=16)]) | rot(24, 18, 0) | move(0.16, -0.12, 0.66) | mat("kov_draty", color=(0.8, 0.82, 0.88), metallic=1, roughness=0.3)
+mic = sphere(0.13, segs=32, rings=18, at=(0.25, 0.25, 0.6)) | mat("lak_mic", color=(0.95, 0.48, 0.10), roughness=0.5)
+zamek = union([box(0.13, 0.06, 0.12, at=(0, -0.5, 0.44)) | bevel(all, 0.02, segs=3), torus(0.045, 0.014, segs=24, rings=8) | rot(90, 0, 0) | move(0, -0.5, 0.51)]) | mat("kov_zlato", color=(1.0, 0.72, 0.22), metallic=1, roughness=0.3)

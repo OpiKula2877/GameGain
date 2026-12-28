@@ -1,0 +1,4 @@
+# Kulatý balík slámy naležato, poloměr 0,5, šířka 0,8, osa podél X
+balik = cyl(0.5, 0.8, segs=48, axis=x, at=(0, 0, 0.5)) | bevel(sharp, 0.07, segs=4) | mat("latka_slama", color=(0.96, 0.78, 0.34), roughness=1)
+spirala = union([torus(r, 0.022, segs=44, rings=8) | rot(0, 90, 0) | move(k * 0.4, 0, 0.5) for r in [0.12, 0.24, 0.36] for k in [-1, 1]]) | mat("latka_stin", color=(0.72, 0.52, 0.18), roughness=1)
+provaz = union([torus(0.503, 0.014, segs=48, rings=8) | rot(0, 90, 0) | move(x, 0, 0.5) for x in [-0.2, 0, 0.2]]) | mat("latka_provaz", color=(0.36, 0.50, 0.80), roughness=0.9)

@@ -1,0 +1,6 @@
+# Teniska: rychlejší nohy. Délka 0,62, špička míří doprava dopředu
+podrazka = extrude2d([(0.31 * cos(2 * pi * i / 60), (0.12 + 0.018 * cos(2 * pi * i / 60)) * sin(2 * pi * i / 60)) for i in range(60)], 0, 0.09) | bevel(sharp, 0.02, segs=3) | mat("guma_podrazka", color=(0.97, 0.96, 0.92), roughness=0.6)
+svrsek = oblo(0.05, 0, 0.13, 0.245, 0.115, 0.13, 40) | smooth_add(oblo(-0.12, 0, 0.23, 0.145, 0.105, 0.19, 40), 0.07, voxel_size=0.012) | cut(box(1, 1, 0.3, at=(0, 0, -0.08))) | cut(cyl(0.07, 0.4, segs=28, at=(-0.13, 0, 0.45))) | mat("latka_bota", color=(0.10, 0.72, 0.42), roughness=0.9)
+spicka = oblo(0.2, 0, 0.09, 0.115, 0.115, 0.085, 32) | cut(box(1, 1, 0.3, at=(0, 0, -0.08))) | mat("guma_spicka", color=(0.97, 0.96, 0.92), roughness=0.6)
+tkanicky = union([cyl(0.014, 0.15, segs=10, axis=y, at=(0.09 - 0.052 * i, 0, 0.25 + 0.028 * i)) for i in range(4)]) | mat("lak_tkanicky", color=(1, 1, 1), roughness=0.5)
+kridlo = union([oblo(-0.2 - 0.05 * i, k * (0.105 + 0.006 * i), 0.2 + 0.075 * i, 0.15 - 0.02 * i, 0.025, 0.038, 24) | move(0, 0, 0.0) for i in range(3) for k in [-1, 1]]) | mat("lak_kridlo", color=(1.0, 0.86, 0.20), roughness=0.4)

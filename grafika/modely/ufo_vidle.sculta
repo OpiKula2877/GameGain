@@ -1,0 +1,4 @@
+# Vidle držené oběma rukama, počátek v místě úchopu, hroty dopředu proti ose Y
+nasada = cyl(0.026, 1.1, segs=18, axis=y, at=(0, 0.0, 0)) | mat("drevo_nasada", color=(0.62, 0.40, 0.20), roughness=0.8)
+pricka = cyl(0.026, 0.34, segs=16, axis=x, at=(0, -0.56, 0)) | mat("kov_vidle", color=(0.75, 0.78, 0.86), metallic=1, roughness=0.3)
+hroty = union([cone(0.024, 0.006, 0.4, segs=14) | rot(90, 0, 0) | move(x, -0.76, 0) for x in [-0.155, -0.052, 0.052, 0.155]]) | mat("kov_vidle", color=(0.75, 0.78, 0.86), metallic=1, roughness=0.3)

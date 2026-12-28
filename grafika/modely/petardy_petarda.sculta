@@ -1,0 +1,8 @@
+# Tlustá petarda s doutnákem, výška 0,62. Pás s materiálem pole má barvu toho, kdo ji položil
+_vlna = extrude2d([(0.25 * cos(2 * pi * i / 96), 0.25 * sin(2 * pi * i / 96)) for i in range(96)], 0.0, 0.44)
+telo = _vlna | bevel(sharp, 0.035, segs=4) | move(0, 0, 0.02) | mat("papir_petarda", color=(0.86, 0.10, 0.10), roughness=0.7)
+pas = pipe(0.262, 0.2, 0.17, segs=64, at=(0, 0, 0.24)) | bevel(sharp, 0.012, segs=2) | mat("pole", color=(0.9, 0.9, 0.9), roughness=0.6)
+lemy = union([torus(0.243, 0.026, segs=64, rings=12, at=(0, 0, z)) for z in [0.06, 0.42]]) | mat("kov_zlato", color=(1.0, 0.72, 0.22), metallic=1, roughness=0.3)
+vicko = cyl(0.19, 0.03, segs=48, at=(0, 0, 0.465)) | bevel(sharp, 0.01, segs=2) | mat("papir_vicko", color=(0.98, 0.86, 0.60), roughness=0.8)
+hvezda = extrude2d([((0.13 if i % 2 == 0 else 0.06) * cos(pi * i / 5 + pi / 2), (0.13 if i % 2 == 0 else 0.06) * sin(pi * i / 5 + pi / 2)) for i in range(10)], 0.0, 0.02) | move(0, 0, 0.478) | mat("lak_hvezda", color=(0.86, 0.10, 0.10), roughness=0.5)
+doutnak = koncetina([(0, 0, 0.47), (0, 0, 0.6), (0.06, 0, 0.66), (0.13, 0, 0.64)], 0.024, 0.02) | mat("latka_lano", color=(0.92, 0.84, 0.62), roughness=0.95)
