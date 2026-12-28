@@ -31,6 +31,8 @@ const THINGS := {
 	"automat": ["automat", 0.4, 0.15], "michacka": ["michacka", 0.45, 0.2], "chata": ["chata", 0.4, 0.25], "bar": ["bar", 0.35, 0.25],
 	"hodiny": ["sraz_hodiny", 0.35, 0.1], "pomnik": ["sraz_pomnik", 0.3, 0.12],
 	"palka_0": ["pinec_palka", 0.35, 0.1, 0], "palka_1": ["pinec_palka", -0.35, 0.1, 1],
+	"kr_rizek": ["rizky_rizek", 0.1, 0.05], "kr_klobasa": ["rizky_klobasa", 0.15, 0.1], "kr_cibule": ["rizky_cibule", 0.2, 0.15],
+	"kr_buchta": ["rizky_buchta", 0.2, 0.3], "kr_budik": ["rizky_budik", 0.15, 0.05],
 }
 
 
