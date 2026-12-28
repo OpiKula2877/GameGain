@@ -133,12 +133,32 @@ func test_stand_refused() -> void:
 	eq(f.state.current, 1)
 
 
-func test_cannot_afford_stand_passes() -> void:
+func test_stand_stops_even_without_money() -> void:
+	var f := _ready_to_roll([6])
+	f.state.players[0].pos = 5
+	eq(_kinds(_roll(f)), ["hod", "posun", "stanek"])
+	eq(f.phase, "stanek")
+	eq(f.state.players[0].pos, 9)
+	eq(f.view_for(0).missing, 10, "chybí 10 z 20 prachů")
+
+
+func test_stand_without_money_sells_nothing() -> void:
 	var f := _ready_to_roll([6])
 	f.state.players[0].pos = 5
 	_roll(f)
-	eq(f.state.players[0].pos, 11)
-	eq(f.phase, "hod")
+	var ev := f.act(0, {a = "koupit", ano = true, step = f.step})
+	eq(ev[0], {e = "bez_nakupu", player = 0, missing = 10})
+	eq(f.state.players[0].clubs, 0)
+	eq(f.state.players[0].pos, 11, "zbytek hodu se dojde")
+	eq(f.state.current, 1)
+
+
+func test_stand_with_money_misses_nothing() -> void:
+	var f := _ready_to_roll([6])
+	f.state.players[0].pos = 5
+	f.state.players[0].money = 25
+	_roll(f)
+	eq(f.view_for(0).missing, 0)
 
 
 func test_toll_moves_actual_amount() -> void:

@@ -218,7 +218,7 @@ func _sync() -> void:
 			_hill.follow(flow.state.current)
 			_hud.show_title("Hraje %s" % _name(flow.state.current), Ui.PLAYER[flow.state.current])
 		"stanek":
-			_hud.show_title("%s u stánku" % _name(flow.state.current), Ui.PLAYER[flow.state.current])
+			_hud.show_title(flow.stand_text(), Ui.PLAYER[flow.state.current])
 		"huliva":
 			_show(null)
 			var who := flow.huliva_player()
@@ -317,7 +317,7 @@ func _handlers() -> Dictionary:
 			await _pause_for(2.0),
 		"bez_nakupu": func(e):
 			_hud.show_title("")
-			_say("bez_nakupu", e.player)
+			_say("bez_nakupu" if e.missing == 0 else "bez_penez", e.player)
 			await _pause_for(1.2),
 		"mytne": func(e):
 			_refresh_hud()

@@ -131,7 +131,7 @@ func _phase_view(who: int) -> Dictionary:
 		"stanek":
 			if who == state.current:
 				return {screen = "stanek", price = Economy.stand_price(state, _stand),
-						money = me.money}
+						money = me.money, missing = Economy.missing(state, who, _stand)}
 			return _wait("Koukej na PC", "%s smlouvá u stánku." % player_name(state.current))
 		"huliva":
 			if who == _pending[0]:
@@ -179,6 +179,13 @@ func huliva_player() -> int:
 
 func huliva_rolled() -> bool:
 	return not _huliva.is_empty()
+
+
+## Nadpis u stánku. Kdo na Palici nemá, uvidí, kolik mu chybí.
+func stand_text() -> String:
+	var missing := Economy.missing(state, state.current, _stand)
+	var who := player_name(state.current)
+	return "%s u stánku" % who if missing == 0 else "%s u stánku: do Palice chybí %d" % [who, missing]
 
 
 ## Kolik má hráč na řadě potáhnout, nebo jaký má suchý trest.
@@ -251,7 +258,8 @@ func _move() -> Array[Dictionary]:
 	var from := p.pos
 	var to := mini(from + _left, state.board.top())
 	for stand in state.board.stands_between(from, to):
-		if not Economy.can_buy(state, me, stand):
+		# U stánku se zastaví každý, i když na Palici nemá.
+		if state.stand_bought[stand].has(me):
 			continue
 		p.pos = state.board.stands[stand]
 		_left -= p.pos - from
@@ -271,7 +279,8 @@ func _answer_stand(yes: bool) -> Array[Dictionary]:
 	if yes and Economy.buy(state, state.current, _stand):
 		out.append({e = "nakup", player = state.current, stand = _stand})
 	else:
-		out.append({e = "bez_nakupu", player = state.current})
+		out.append({e = "bez_nakupu", player = state.current,
+				missing = Economy.missing(state, state.current, _stand)})
 	_stand = -1
 	return out + _move()
 

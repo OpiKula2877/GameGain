@@ -20,9 +20,14 @@ static func stand_price(s: GameState, stand: int) -> int:
 	return FIRST_PRICE if s.stand_bought[stand].is_empty() else SECOND_PRICE
 
 
+## Kolik prachů hráči chybí do ceny Palice.
+static func missing(s: GameState, player: int, stand: int) -> int:
+	return maxi(0, stand_price(s, stand) - s.players[player].money)
+
+
 static func can_buy(s: GameState, player: int, stand: int) -> bool:
 	return not s.stand_bought[stand].has(player) \
-			and s.players[player].money >= stand_price(s, stand)
+			and missing(s, player, stand) == 0
 
 
 static func buy(s: GameState, player: int, stand: int) -> bool:
