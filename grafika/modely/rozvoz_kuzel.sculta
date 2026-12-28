@@ -1,0 +1,4 @@
+# Dopravní kužel, výška 0,95, počátek dole
+pata = box(0.56, 0.56, 0.07, at=(0, 0, 0.035)) | bevel(all, 0.025, segs=3) | mat("guma_pata", color=(0.14, 0.12, 0.16), roughness=0.7)
+kuzel = cone(0.22, 0.055, 0.86, segs=40, at=(0, 0, 0.49)) | mat("lak_kuzel", color=(1.0, 0.34, 0.06), roughness=0.4)
+pruhy = union([cone(0.191, 0.153, 0.16, segs=40, at=(0, 0, 0.4)), cone(0.13, 0.1, 0.13, segs=40, at=(0, 0, 0.68))]) | mat("lampion_pruh", color=(1.0, 0.97, 0.92), roughness=0.3, emissive=(0.35, 0.34, 0.32))

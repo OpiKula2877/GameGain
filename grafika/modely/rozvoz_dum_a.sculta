@@ -1,0 +1,23 @@
+# Činžák s balkonem, šířka 5,6, výška 7,6, hloubka 3, čelo v rovině y = 0
+_ok = [(x, z) for z in [3.3, 5.4] for x in [-1.8, 0, 1.8]]
+_sviti = [0, 2, 4]
+telo = box(5.6, 3.0, 7.0, at=(0, 1.5, 3.5)) | cut(union([box(1.0, 0.4, 1.4, at=(x, 0, z)) for (x, z) in _ok])) | cut(box(1.3, 0.6, 2.2, at=(1.5, 0, 1.1))) | cut(box(2.3, 0.6, 1.4, at=(-1.2, 0, 1.4))) | mat("omitka_dum", color=(0.94, 0.52, 0.34), roughness=0.9)
+sokl = union([box(3.5, 0.14, 0.62, at=(-1.05, -0.04, 0.31)), box(0.7, 0.14, 0.62, at=(2.45, -0.04, 0.31))]) | bevel(sharp, 0.02, segs=2) | mat("cihly_sokl", color=(0.62, 0.34, 0.32), roughness=0.9)
+rimsy = union([box(5.8, 0.3, 0.18, at=(0, -0.06, z)) for z in [2.4, 6.9]] + [box(5.9, 3.2, 0.14, at=(0, 1.5, 7.02))]) | bevel(sharp, 0.03, segs=2) | mat("omitka_rimsa", color=(0.99, 0.92, 0.78), roughness=0.8)
+sambrany = union([box(1.24, 0.12, 1.64, at=(x, -0.02, z)) | cut(box(1.0, 1, 1.4, at=(x, 0, z))) for (x, z) in _ok] + [box(1.4, 0.26, 0.1, at=(x, -0.08, z - 0.8)) for (x, z) in _ok] + [box(2.54, 0.12, 1.64, at=(-1.2, -0.02, 1.4)) | cut(box(2.3, 1, 1.4, at=(-1.2, 0, 1.4)))]) | bevel(sharp, 0.02, segs=2) | mat("omitka_rimsa", color=(0.99, 0.92, 0.78), roughness=0.8)
+svetla = union([box(1.0, 0.04, 1.4, at=(_ok[i][0], 0.17, _ok[i][1])) for i in _sviti] + [box(2.3, 0.04, 1.4, at=(-1.2, 0.26, 1.4))]) | mat("okno_svit", color=(1.0, 0.76, 0.38), roughness=0.3, emissive=(0.72, 0.42, 0.14))
+tma = union([box(1.0, 0.04, 1.4, at=(_ok[i][0], 0.17, _ok[i][1])) for i in [1, 3, 5]]) | mat("okno_tma", color=(0.10, 0.13, 0.26), roughness=0.1, metallic=0.3)
+krize = union([box(0.06, 0.06, 1.4, at=(x, 0.12, z)) for (x, z) in _ok] + [box(1.0, 0.06, 0.06, at=(x, 0.12, z + 0.25)) for (x, z) in _ok] + [box(0.06, 0.06, 1.4, at=(x, 0.18, 1.4)) for x in [-1.95, -1.2, -0.45]]) | mat("lak_ram", color=(0.97, 0.94, 0.88), roughness=0.5)
+dvere = box(1.2, 0.1, 2.1, at=(1.5, 0.2, 1.05)) | cut(union([box(0.38, 0.3, 0.7, at=(1.5 + k * 0.28, 0.15, 1.4)) for k in [-1, 1]])) | mat("drevo_dvere", color=(0.36, 0.20, 0.42), roughness=0.7)
+dsklo = box(1.0, 0.03, 0.75, at=(1.5, 0.24, 1.4)) | mat("okno_svit", color=(1.0, 0.76, 0.38), roughness=0.3, emissive=(0.72, 0.42, 0.14))
+def _pruh(i) = extrude2d([(-0.95, 2.02), (0.0, 2.4), (0.0, 2.46), (-0.95, 2.08)], -2.5 + 0.325 * i, -2.175 + 0.325 * i, plane="yz")
+mark_a = union([_pruh(i) for i in range(0, 8, 2)]) | mat("latka_mark", color=(0.90, 0.20, 0.30), roughness=0.85)
+mark_b = union([_pruh(i) for i in range(1, 8, 2)]) | mat("latka_bila", color=(0.99, 0.95, 0.86), roughness=0.85)
+balkon = union([box(1.7, 0.8, 0.12, at=(0, -0.4, 4.44))] + [cyl(0.025, 0.7, segs=10, at=(-0.8 + 0.2 * i, -0.76, 4.84)) for i in range(9)] + [box(1.7, 0.06, 0.06, at=(0, -0.76, 5.2))]) | mat("kov_balkon", color=(0.30, 0.28, 0.40), metallic=0.6, roughness=0.5)
+kytky = union([oblo(-0.6 + 0.24 * i, -0.8, 5.24, 0.13, 0.11, 0.13, 16) for i in range(6)]) | mat("listi_kytky", color=(0.34, 0.66, 0.26), roughness=0.9)
+strecha = extrude2d([(-0.1, 7.05), (1.2, 7.95), (3.1, 7.95), (3.1, 7.05)], -2.8, 2.8, plane="yz") | mat("tasky_strecha", color=(0.82, 0.32, 0.26), roughness=0.9)
+komin = box(0.5, 0.5, 1.1, at=(-1.6, 1.8, 8.2)) | mat("cihly_komin", color=(0.66, 0.34, 0.30), roughness=0.9)
+_stit = [(k, y, z) for k in [-1, 1] for y in [0.95, 2.1] for z in [3.3, 5.4]]
+bok_ramy = union([box(0.08, 0.86, 1.26, at=(k * 2.8, y, z)) for (k, y, z) in _stit]) | mat("omitka_rimsa", color=(0.99, 0.92, 0.78), roughness=0.8)
+bok_svit = union([box(0.1, 0.66, 1.06, at=(k * 2.8, y, z)) for (k, y, z) in _stit if k * (y - 1.5) * (z - 4.4) > 0]) | mat("okno_svit", color=(1.0, 0.76, 0.38), roughness=0.3, emissive=(0.72, 0.42, 0.14))
+bok_tma = union([box(0.1, 0.66, 1.06, at=(k * 2.8, y, z)) for (k, y, z) in _stit if k * (y - 1.5) * (z - 4.4) <= 0]) | mat("okno_tma", color=(0.10, 0.13, 0.26), roughness=0.1, metallic=0.3)

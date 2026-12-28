@@ -1,0 +1,7 @@
+# Světelná brána přes ulici, vnitřní šířka 8,4, výška 4,7. Tabule je „pole“, nápis přidá scéna z obou stran
+sloupy = union([cyl(0.11, 4.3, segs=26, at=(k * 4.3, 0, 2.15)) for k in [-1, 1]]) | mat("lak_sloup", color=(0.30, 0.22, 0.50), roughness=0.4)
+paty = union([cyl(0.3, 0.3, segs=30, at=(k * 4.3, 0, 0.15)) | bevel(sharp, 0.05, segs=3) for k in [-1, 1]]) | mat("beton_pata", color=(0.80, 0.76, 0.80), roughness=0.9)
+pruhy = union([cyl(0.118, 0.22, segs=26, at=(k * 4.3, 0, 0.7 + 0.5 * i)) for k in [-1, 1] for i in range(7)]) | mat("lak_zluty", color=(1.0, 0.80, 0.20), roughness=0.4)
+nosnik = union([box(8.8, 0.12, 0.12, at=(0, 0, z)) for z in [3.35, 4.45]] + [box(0.08, 0.1, 1.1, at=(-4.0 + 1.0 * i, 0, 3.9)) for i in range(9)]) | mat("lak_sloup", color=(0.30, 0.22, 0.50), roughness=0.4)
+tabule = box(6.2, 0.24, 1.1, at=(0, 0, 3.9)) | bevel(all, 0.08, segs=4) | mat("pole", color=(0.16, 0.10, 0.30), roughness=0.6)
+zarovky = union([sphere(0.085, segs=16, rings=10, at=(-3.2 + 0.4 * i, k * 0.1, z)) for i in range(17) for z in [3.24, 4.56] for k in [-1, 1]] + [sphere(0.085, segs=16, rings=10, at=(j * 3.24, k * 0.1, 3.5 + 0.26 * i)) for i in range(4) for j in [-1, 1] for k in [-1, 1]]) | mat("lampion_zarovka", color=(1.0, 0.86, 0.46), roughness=0.3, emissive=(1.0, 0.66, 0.2))
