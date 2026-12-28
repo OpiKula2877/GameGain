@@ -417,7 +417,44 @@ def kov():
          0.26 + 0.24 * brush + 0.12 * (scratch > 0), 1.0, ao=0.2)
 
 
-ALL = [trava, cesta, pisek, blato, skala, listi, jehlici, kura, drevo, latka, vlna, srst, kuze, supiny, omitka, beton, tasky,
+def asfalt():
+    n = 1024
+    d1, d2, cid = cells(n, 60, 181, 1, 0.01)
+    r = np.random.default_rng(182).random(3600)[cid]
+    grit = smooth(0.5, 0.1, d1) * (r > 0.3)
+    fine = noise(n, 183, 40, 0.6)
+    stain = noise(n, 184, 2, 1.8)
+    c1, c2, _ = cells(n, 3, 185, 1, 0.22)
+    crack = smooth(0.014, 0.0, c2 - c1) * smooth(0.45, 0.6, noise(n, 186, 3, 1.8))
+    a1, a2, patch = cells(n, 2, 187, 0.6, 0.02, 1.3)
+    tone = np.random.default_rng(188).uniform(0.86, 1.08, 4)[patch]
+    v = (0.66 + 0.17 * grit * r + 0.16 * (fine - 0.5) + 0.34 * (stain - 0.5)) * tone - 0.34 * crack
+    h = 0.5 + 0.3 * grit * (0.5 + 0.5 * r) + 0.12 * fine - 0.45 * crack
+    save("asfalt", np.stack([v * 0.98, v * 0.98, v * 1.04], -1), h, 3.2, 0.86 - 0.1 * grit, ao=0.9, ao_size=4)
+
+
+def dlazba():
+    n = 1024
+    x, y = grid(n)
+    k = 5
+    row, col = np.floor(y * k).astype(int), np.floor(x * k).astype(int)
+    u, v = x * k - col, y * k - row
+    rnd = np.random.default_rng(191)
+    tone = rnd.uniform(0.8, 1.05, (k, k))[row, col]
+    tilt = ((u - 0.5) * rnd.uniform(-0.1, 0.1, (k, k))[row, col] + (v - 0.5) * rnd.uniform(-0.1, 0.1, (k, k))[row, col])
+    wobble = (noise(n, 192, 12, 1.0) - 0.5) * 0.03
+    e = np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)) + wobble
+    slab = smooth(0.018, 0.05, e)
+    fine = noise(n, 193, 40, 0.7)
+    stain = noise(n, 194, 2, 1.8)
+    chip = smooth(0.62, 0.72, noise(n, 195, 9, 1.0)) * smooth(0.16, 0.04, e)
+    val = (tone * (0.86 + 0.14 * fine) + 0.26 * (stain - 0.5)) * (0.34 + 0.66 * slab) - 0.16 * chip
+    c = np.stack([val, val * 0.985, val * 0.97], -1)
+    c = mix(c, np.array([0.30, 0.40, 0.24]), (1 - slab) * smooth(0.45, 0.65, noise(n, 196, 5, 1.6)) * 0.8)
+    save("dlazba", c, 0.7 * slab + tilt + 0.1 * fine - 0.3 * chip * slab, 5, 0.82, ao=1.1)
+
+
+ALL = [asfalt, dlazba, trava, cesta, pisek, blato, skala, listi, jehlici, kura, drevo, latka, vlna, srst, kuze, supiny, omitka, beton, tasky,
        cihly, papir, kov]
 OUT.mkdir(parents=True, exist_ok=True)
 wanted = sys.argv[1:]

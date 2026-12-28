@@ -1,0 +1,4 @@
+# Soused za oknem: plochá silueta, spodek v nule, čelo proti ose Y
+_t = fillet2d([(-0.2, 0), (0.2, 0), (0.19, 0.16), (0.07, 0.23), (0.07, 0.27), (0.1, 0.36), (0.06, 0.46), (-0.05, 0.46), (-0.1, 0.36), (-0.07, 0.27), (-0.07, 0.23), (-0.19, 0.16)], r=0.03, segs=4)
+postava = extrude2d(_t, -0.006, 0.006, plane="xz") | mat("tma", color=(0.10, 0.04, 0.10), roughness=1)
+natacky = union([cyl(0.03, 0.012, segs=16, axis="y", at=(x, 0, z)) for (x, z) in [(-0.09, 0.42), (-0.05, 0.47), (0.0, 0.485), (0.05, 0.47), (0.09, 0.42)]]) | mat("tma", color=(0.10, 0.04, 0.10), roughness=1)

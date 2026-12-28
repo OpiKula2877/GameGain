@@ -1,0 +1,4 @@
+# Políčko sídliště: betonový terč s barevnou svítící plochou a neonovým kroužkem; barvu dostane ve hře
+obruba = revolve([(0, 0), (0.6, 0), (0.63, 0.03), (0.63, 0.12), (0.6, 0.155), (0.575, 0.16), (0.565, 0.14), (0.52, 0.14), (0.51, 0.16), (0, 0.16)], segs=56) | mat("beton_terc", color=(0.36, 0.32, 0.44), roughness=0.85)
+plocha = revolve([(0, 0.1), (0.49, 0.1), (0.49, 0.155), (0.47, 0.172), (0, 0.18)], segs=56) | mat("pole", color=(1, 1, 1), roughness=0.45)
+trubice = torus(0.542, 0.022, segs=56, rings=12, at=(0, 0, 0.155)) | mat("krouzek", color=(1, 1, 1), roughness=0.4)

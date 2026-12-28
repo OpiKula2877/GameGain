@@ -1,0 +1,12 @@
+# Automat na pití, čelo proti ose Y
+telo = box(0.86, 0.66, 1.62, at=(0, 0, 0.83)) | bevel(all, 0.04, segs=3) | mat("lak_automat", color=(0.70, 0.10, 0.34), roughness=0.35)
+celo = box(0.54, 0.03, 1.08, at=(-0.1, -0.33, 0.98)) | bevel(all, 0.012, segs=2) | mat("okno_automat", color=(0.75, 1.0, 1.0), roughness=0.3, emissive=(0.30, 0.78, 0.86))
+def _rada(c0, k) = [cyl(0.042, 0.17, segs=18, at=(-0.29 + 0.125 * i, -0.36, 0.56 + 0.24 * j)) for i in range(4) for j in range(4) if (i + 2 * j) % 3 == k]
+plechovky_a = union(_rada(0, 0)) | mat("lak_plech_a", color=(0.92, 0.18, 0.16), roughness=0.3)
+plechovky_b = union(_rada(0, 1)) | mat("lak_plech_b", color=(0.98, 0.72, 0.14), roughness=0.3)
+plechovky_c = union(_rada(0, 2)) | mat("lak_plech_c", color=(0.22, 0.60, 0.24), roughness=0.3)
+napis = box(0.72, 0.03, 0.1, at=(0, -0.335, 1.58)) | bevel(all, 0.01, segs=1) | mat("neon_ruzova", color=(1.0, 0.4, 0.75), roughness=0.4, emissive=(1.0, 0.22, 0.6))
+panel = box(0.15, 0.03, 0.42, at=(0.29, -0.335, 1.05)) | bevel(all, 0.01, segs=1) | mat("lak_pristroj", color=(0.16, 0.16, 0.24), roughness=0.4)
+tlacitka = union([cyl(0.018, 0.02, segs=14, axis="y", at=(0.25 + 0.04 * i, -0.355, 0.94 + 0.05 * j)) for i in range(3) for j in range(4)]) | mat("lampion_tlacitko", color=(1, 0.9, 0.5), roughness=0.4, emissive=(1.0, 0.8, 0.3))
+vydej = box(0.6, 0.03, 0.18, at=(-0.05, -0.335, 0.26)) | bevel(all, 0.01, segs=1) | mat("tma", color=(0.03, 0.02, 0.04), roughness=0.6)
+nohy = union([box(0.1, 0.1, 0.06, at=(x, y, 0.03)) for x in [-0.32, 0.32] for y in [-0.22, 0.22]]) | mat("guma_kolo", color=(0.06, 0.06, 0.07), roughness=0.8)

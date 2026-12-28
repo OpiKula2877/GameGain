@@ -1,0 +1,9 @@
+# Trafačka: cihlová budka s výstrahou, čelo proti ose Y
+telo = box(2.2, 1.8, 2.2, at=(0, 0, 1.1)) | mat("cihly_trafo", color=(0.60, 0.34, 0.28), roughness=0.9)
+sokl = box(2.26, 1.86, 0.24, at=(0, 0, 0.12)) | mat("beton_sokl", color=(0.42, 0.40, 0.46), roughness=0.95)
+strecha = box(2.5, 2.1, 0.14, at=(0, 0, 2.26)) | bevel(all, 0.03, segs=2) | mat("beton_strecha", color=(0.36, 0.33, 0.40), roughness=0.95)
+dvere = union([box(0.5, 0.06, 1.35, at=(k * 0.26, -0.91, 0.92)) | bevel(all, 0.012, segs=1) for k in [-1, 1]]) | mat("lak_dvere_trafo", color=(0.28, 0.42, 0.40), roughness=0.5)
+zaluzie = union([box(0.36, 0.04, 0.035, at=(k * 0.26, -0.95, 1.2 + 0.07 * i)) for k in [-1, 1] for i in range(4)]) | mat("kov_ocel", color=(0.4, 0.4, 0.46), metallic=1, roughness=0.5)
+cedule = extrude2d(fillet2d([(-0.17, 0), (0.17, 0), (0, 0.3)], r=0.025, segs=3), -0.012, 0.012, plane="xz") | move(-0.26, -0.95, 0.62) | mat("lampion_cedule", color=(1.0, 0.84, 0.10), roughness=0.5, emissive=(0.5, 0.38, 0.02))
+blesk = extrude2d([(0.01, 0.23), (-0.045, 0.12), (-0.005, 0.12), (-0.03, 0.03), (0.045, 0.145), (0.005, 0.145), (0.03, 0.23)], -0.012, 0.012, plane="xz") | move(-0.26, -0.965, 0.62) | mat("tma", color=(0.05, 0.03, 0.05), roughness=0.6)
+srdce = extrude2d(union2d(union2d(circle2d(0.16, at=(-0.13, 0.13)), circle2d(0.16, at=(0.13, 0.13))), [(-0.275, 0.06), (0, -0.3), (0.275, 0.06), (0, 0.2)]), -0.01, 0.01, plane="yz") | move(1.105, 0.3, 1.2) | mat("lak_sprej", color=(0.95, 0.24, 0.56), roughness=0.6)

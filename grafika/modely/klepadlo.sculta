@@ -1,0 +1,6 @@
+# Klepadlo na koberce s přehozeným kobercem
+konstrukce = union([tube([(x, 0, -0.05), (x, 0, 1.2)], r=0.04) for x in [-0.8, 0.8]] + [tube([(-0.95, 0, 1.2), (0.95, 0, 1.2)], r=0.04), tube([(-0.8, 0, 0.62), (0.8, 0, 0.62)], r=0.03)] + [tube([(x, -0.3, -0.03), (x, 0, 0.42)], r=0.028) for x in [-0.8, 0.8]]) | mat("lak_klepadlo", color=(0.30, 0.52, 0.34), roughness=0.55)
+patky = union([cyl(0.12, 0.06, segs=20, at=(x, 0, 0.02)) for x in [-0.8, 0.8]]) | mat("beton_patka", color=(0.6, 0.58, 0.58), roughness=0.95)
+koberec = sheet([[(-0.42, y, z), (-0.14, y * 1.12, z), (0.14, y, z), (0.42, y * 1.12, z)] for (y, z) in [(-0.13, 0.34), (-0.11, 0.6), (-0.085, 0.9), (-0.06, 1.13), (-0.035, 1.235), (0.0, 1.262), (0.035, 1.235), (0.06, 1.1), (0.08, 0.8), (0.1, 0.52)]], t=0.03) | mat("vlna_koberec", color=(0.62, 0.12, 0.18), roughness=1)
+vzor = union([box(0.6, 0.02, 0.04, at=(0, -0.146, 0.46)) | rot(0, 0, 0), box(0.6, 0.02, 0.04, at=(0, -0.09, 1.02)), box(0.04, 0.02, 0.6) | rot(-5, 0, 0) | move(-0.3, -0.112, 0.72), box(0.04, 0.02, 0.6) | rot(-5, 0, 0) | move(0.3, -0.112, 0.72), box(0.2, 0.02, 0.2) | rot(0, 45, 0) | rot(-5, 0, 0) | move(0, -0.118, 0.72)]) | mat("vlna_vzor", color=(0.95, 0.72, 0.30), roughness=1)
+trasne = union([box(0.022, 0.012, 0.09, at=(-0.4 + 0.05 * i, -0.135, 0.31)) for i in range(17)]) | mat("vlna_trasne", color=(0.93, 0.86, 0.70), roughness=1)

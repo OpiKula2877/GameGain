@@ -2,7 +2,7 @@ class_name GameState
 ## Celý stav partie, který jde uložit a načíst.
 
 const VERSION := 1
-const DEFAULTS := {length = 45, interval = 2, cap = 10, handicap = true}
+const DEFAULTS := {length = 45, interval = 2, cap = 10, handicap = true, map = "sidliste"}
 
 var settings := {}
 var players: Array[PlayerState] = []
@@ -50,6 +50,9 @@ static func from_dict(d: Dictionary) -> GameState:
 		return null
 	var s := GameState.new()
 	s.settings = d.settings
+	# Starší uložené partie vznikly, když byl jedinou mapou kopec.
+	if not s.settings.has("map"):
+		s.settings.map = "kopec"
 	for p in d.players:
 		s.players.append(PlayerState.from_dict(p))
 	s.board = Board.new()

@@ -1,0 +1,6 @@
+# Dopravní zábrana s výstražným světlem
+nohy = union([tube([(x, -0.22, 0.0), (x, 0, 0.72), (x, 0.22, 0.0)], r=0.022) for x in [-0.46, 0.46]]) | mat("kov_stojan", color=(0.55, 0.55, 0.62), metallic=1, roughness=0.4)
+deska = box(1.2, 0.04, 0.2, at=(0, -0.04, 0.6)) | bevel(all, 0.012, segs=1) | mat("lak_bila", color=(0.95, 0.93, 0.90), roughness=0.5)
+pruhy = union([extrude2d([(-0.06, -0.098), (0.06, -0.098), (0.16, 0.098), (0.04, 0.098)], -0.008, 0.008, plane="xz") | move(-0.5 + 0.24 * i, -0.065, 0.6) for i in range(5)]) | mat("lak_cervena", color=(0.90, 0.14, 0.12), roughness=0.5)
+svetlo = oblo(-0.46, 0, 0.82, 0.075, 0.075, 0.09, 24) | mat("lampion_vystraha", color=(1.0, 0.65, 0.15), roughness=0.3, emissive=(1.0, 0.48, 0.05))
+drzak = cyl(0.05, 0.06, segs=20, at=(-0.46, 0, 0.73)) | mat("guma_kolo", color=(0.06, 0.06, 0.07), roughness=0.8)

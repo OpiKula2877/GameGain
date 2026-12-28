@@ -1,0 +1,14 @@
+# Hlavní panelák mapy: čelo v rovině y = 0, šířka 20,4, výška 6,6, okna vyplní hra
+_x = [-9 + 1.5 * i for i in range(13)]
+_z = [2.8 + 1.1 * j for j in range(4)]
+_by = [1.6, 3.7, 5.8]
+telo = box(20.4, 7.5, 6.6, at=(0, 3.75, 3.3)) | cut(union([box(0.7, 0.3, 0.74, at=(x, 0, z)) for x in _x for z in _z])) | cut(union([box(0.3, 0.7, 0.74, at=(k * 10.2, y, z)) for k in [-1, 1] for y in _by for z in _z + [0.95]])) | mat("beton_panel", color=(0.66, 0.60, 0.70), roughness=0.9)
+spary = union([box(20.44, 7.54, 0.03, at=(0, 3.75, 2.2 + 1.1 * j)) for j in range(4)] + [box(0.03, 0.03, 6.6, at=(-9.75 + 1.5 * i, -0.002, 3.3)) for i in range(14)]) | mat("beton_spary", color=(0.34, 0.30, 0.40), roughness=0.95)
+vyplne_a = union([box(0.72, 0.03, 0.26, at=(_x[i], -0.008, z - 0.51)) for i in range(13) for z in _z if i % 2 == 0]) | mat("omitka_vypln", color=(0.95, 0.52, 0.24), roughness=0.85)
+vyplne_b = union([box(0.72, 0.03, 0.26, at=(_x[i], -0.008, z - 0.51)) for i in range(13) for z in _z if i % 2 == 1]) | mat("omitka_vypln_b", color=(0.24, 0.62, 0.64), roughness=0.85)
+ramy = union([box(0.78, 0.07, 0.05, at=(x, -0.01, z + d)) for x in _x for z in _z for d in [-0.37, 0.37]] + [box(0.05, 0.07, 0.74, at=(x + d, -0.01, z)) for x in _x for z in _z for d in [-0.36, 0.36]]) | mat("omitka_ramy", color=(0.93, 0.90, 0.86), roughness=0.6)
+pricky = union([box(0.035, 0.05, 0.72, at=(x + 0.12, 0.05, z)) for x in _x for z in _z] + [box(0.24, 0.05, 0.03, at=(x + 0.23, 0.05, z + 0.12)) for x in _x for z in _z]) | mat("omitka_ramy", color=(0.93, 0.90, 0.86), roughness=0.6)
+bocni = union([box(0.07, 0.78, 0.05, at=(k * 10.19, y, z + d)) for k in [-1, 1] for y in _by for z in _z + [0.95] for d in [-0.37, 0.37]] + [box(0.07, 0.05, 0.74, at=(k * 10.19, y + d, z)) for k in [-1, 1] for y in _by for z in _z + [0.95] for d in [-0.36, 0, 0.36]]) | mat("omitka_ramy", color=(0.93, 0.90, 0.86), roughness=0.6)
+atika = box(20.6, 7.7, 0.42, at=(0, 3.75, 6.7)) | cut(box(20.1, 7.2, 1, at=(0, 3.75, 7.1))) | cut(box(2.6, 1.0, 1, at=(3.0, 0.1, 7.1))) | mat("beton_atika", color=(0.48, 0.43, 0.54), roughness=0.95)
+oplechovani = union([box(11.95, 0.34, 0.04, at=(-4.32, 0.02, 6.93)), box(6.05, 0.34, 0.04, at=(7.32, 0.02, 6.93)), box(20.7, 0.34, 0.04, at=(0, 7.48, 6.93))] + [box(0.34, 7.7, 0.04, at=(k * 10.18, 3.75, 6.93)) for k in [-1, 1]]) | mat("kov_plech", color=(0.60, 0.56, 0.70), metallic=1, roughness=0.5)
+svod = union([cyl(0.055, 6.5, segs=18, at=(x, -0.09, 3.25)) for x in [-10.05, 10.05]] + [box(0.16, 0.1, 0.05, at=(x, -0.05, z)) for x in [-10.05, 10.05] for z in [1, 2.8, 4.6, 6.2]]) | mat("kov_plech", color=(0.60, 0.56, 0.70), metallic=1, roughness=0.5)

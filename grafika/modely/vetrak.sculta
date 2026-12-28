@@ -1,0 +1,3 @@
+# Komínek větrání s otáčivou hlavicí
+trubka = cyl(0.12, 0.5, segs=28, at=(0, 0, 0.25)) | add(cyl(0.2, 0.05, segs=28, at=(0, 0, 0.025))) | mat("kov_vetrak", color=(0.62, 0.62, 0.68), metallic=1, roughness=0.45)
+hlavice = union([oblo(0.13, 0, 0.62, 0.075, 0.03, 0.15, 14) | rot(0, 0, 30 * k) for k in range(12)] + [cyl(0.12, 0.03, segs=28, at=(0, 0, 0.76)), cyl(0.1, 0.26, segs=24, at=(0, 0, 0.62))]) | mat("kov_vetrak", color=(0.70, 0.70, 0.76), metallic=1, roughness=0.35)
