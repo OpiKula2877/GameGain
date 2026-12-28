@@ -156,7 +156,10 @@ func _show_settings() -> void:
 
 func _new_game(settings: Dictionary, pawns: Array) -> void:
 	SaveFile.clear()
-	_begin(GameState.create(settings, randi()))
+	var state := GameState.create(settings, randi())
+	state.tokens = net.seats.tokens()
+	PairMemory.recall(state)
+	_begin(state)
 	if pawns.size() == 2:
 		for p in 2:
 			flow.act(p, {a = "figurka", id = pawns[p], step = flow.step})
@@ -215,6 +218,7 @@ func _sync() -> void:
 		"hod":
 			_show(null)
 			SaveFile.write(flow.state)
+			PairMemory.write(flow.state)
 			_hill.follow(flow.state.current)
 			_hud.show_title("Hraje %s" % _name(flow.state.current), Ui.PLAYER[flow.state.current])
 		"stanek":
@@ -241,6 +245,7 @@ func _sync() -> void:
 				_show(FinaleScreen.new(_names()))
 		"statistiky":
 			SaveFile.clear()
+			PairMemory.write(flow.state)
 			_hill.follow(-1)
 			_hud.visible = false
 			_show(StatsScreen.new(flow.state, flow.finale.winner))

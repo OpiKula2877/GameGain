@@ -28,7 +28,7 @@ Projekt je v Godotu 4.8 (GDScript). Jeden projekt má dvě role: na PC se spust�
 
 | Složka | Obsah |
 | --- | --- |
-| `core/` | pravidla hry bez grafiky |
+| `core/` | pravidla hry bez grafiky, uložená partie a paměť dvojice |
 | `net/` | spojení a hledání PC v síti |
 | `herna/` | obrazovka PC a 3D kopec |
 | `ovladac/` | obrazovky telefonu |

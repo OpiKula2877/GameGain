@@ -2,7 +2,7 @@ class_name GameState
 ## Celý stav partie, který jde uložit a načíst.
 
 const VERSION := 1
-const DEFAULTS := {length = 45, interval = 2, cap = 10, handicap = true}
+const DEFAULTS := {length = 45, interval = 1, cap = 10, handicap = true}
 
 var settings := {}
 var players: Array[PlayerState] = []

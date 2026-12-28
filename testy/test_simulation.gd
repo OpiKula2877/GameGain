@@ -54,6 +54,9 @@ func _play(length: int, interval: int, seed: int, sum: Dictionary) -> void:
 				takes[e.player] += e.take
 			elif e.e == "rvacka":
 				sum.brawls += 1
+			elif e.e == "stanek":
+				sum.stands += 1
+				sum.rich += 1 if f.view_for(e.player).missing == 0 else 0
 		if s.players[0].money < 0 or s.players[1].money < 0:
 			ok(false, "záporné peníze, seed %d" % seed)
 			return
@@ -67,12 +70,16 @@ func _play(length: int, interval: int, seed: int, sum: Dictionary) -> void:
 
 func _batch(length: int) -> void:
 	for interval in [1, 2, 3]:
-		var sum := {rounds = 0, brawls = 0, puffs = 0, first = 0}
+		var sum := {rounds = 0, brawls = 0, puffs = 0, first = 0, stands = 0, rich = 0}
 		for i in GAMES:
 			_play(length, interval, i * 7 + length + interval, sum)
 		var n := float(GAMES)
-		print("mapa %d, rvačka po %d: kol %.1f, rvaček %.1f, potahů %.1f" % [length, interval,
-				sum.rounds / n, sum.brawls / n, sum.puffs / n])
+		var rich: float = sum.rich / float(sum.stands)
+		print("mapa %d, rvačka po %d: kol %.1f, rvaček %.1f, potahů %.1f, na Palici má %.0f %%" % [length,
+				interval, sum.rounds / n, sum.brawls / n, sum.puffs / n, rich * 100.0])
+		if length == 45 and interval == 1:
+			ok(sum.puffs / n <= 16.0, "potahů nejvýš 16")
+			ok(rich >= 0.40 and rich <= 0.55, "Palice není ani zadarmo, ani nedostupná")
 		if length == 45 and interval == 2:
 			ok(sum.rounds / n > 11.0 and sum.rounds / n < 14.0, "délka střední hry")
 

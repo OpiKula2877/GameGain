@@ -22,17 +22,23 @@ static func store(path: String, d: Dictionary) -> Error:
 
 ## Vrátí null, když partie chybí, je poškozená nebo z jiné verze.
 static func read(path := PATH) -> GameState:
+	var d := fetch(path)
+	return null if d.is_empty() else GameState.from_dict(d)
+
+
+## Uložený slovník, nebo prázdný, když soubor chybí či je poškozený.
+static func fetch(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
-		return null
+		return {}
 	var all := FileAccess.get_file_as_bytes(path)
 	var head := MAGIC.length()
 	if all.size() <= head + 32 or all.slice(0, head) != MAGIC.to_ascii_buffer():
-		return null
+		return {}
 	var data := all.slice(head + 32)
 	if _hash(data) != all.slice(head, head + 32):
-		return null
+		return {}
 	var d: Variant = bytes_to_var(data)
-	return GameState.from_dict(d) if d is Dictionary else null
+	return d if d is Dictionary else {}
 
 
 static func clear(path := PATH) -> void:

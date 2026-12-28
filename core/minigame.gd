@@ -5,7 +5,8 @@ extends RefCounted
 const PC := -1
 
 var rng: RandomNumberGenerator
-## Trvalá paměť minihry mezi koly.
+## Trvalá paměť minihry mezi koly i partiemi. Číslo hráče ukládej pod klíč last_*,
+## při prohození telefonů se přečísluje.
 var memory := {}
 var handicap: Array[float] = [0.0, 0.0]
 
