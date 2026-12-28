@@ -8,6 +8,7 @@ extends SceneTree
 ##   --port=47900     vlastní port, ať se zkoušky neperou mezi sebou ani se skutečnou hrou
 ##   --jen=sumo,deka  po připojení obou telefonů odehraje jen tyhle minihry a skončí
 ##   --do-konce       odehraje celou partii, Herna vypisuje kola a po statistikách všichni skončí
+##   --mapa=valhala  robot vybere tuhle mapu, jinak náhodnou
 ##   --obsazeni=zdenda,kapr  figurky pro --jen
 
 const NOT_FOR_BOTS := ["II", "Konec", "Odveta", "Pokračovat v rozehrané", "Připojit na adresu"]
@@ -74,6 +75,10 @@ func _bot() -> void:
 
 
 func _press_something() -> void:
+	for s: SettingsScreen in root.find_children("*", "SettingsScreen", true, false):
+		var map := Main.option(_args, "mapa", "")
+		if s.maps.has(map):
+			s.maps[map].button_pressed = true
 	var buttons: Array = root.find_children("*", "Button", true, false).filter(func(b: Button) -> bool:
 		return b.is_visible_in_tree() and not b.disabled and b.text not in NOT_FOR_BOTS)
 	if _args.has("--pokracovat"):
