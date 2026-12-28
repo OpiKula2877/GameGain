@@ -1,0 +1,8 @@
+# Věž z hrnce s okapovou rourou místo hlavně. Počátek je v ose otáčení na korbě, hlaveň míří proti ose Y.
+hrnec = revolve([(0.17, 0.03), (0.25, 0.03), (0.285, 0.07), (0.285, 0.22), (0.31, 0.235), (0.31, 0.26), (0.245, 0.26), (0.245, 0.08), (0.17, 0.06)], segs=48) | mat("pole", color=(0.9, 0.5, 0.2), roughness=0.5)
+dno = cyl(0.25, 0.03, segs=36, at=(0, 0, 0.075)) | mat("latka_dno", color=(0.12, 0.10, 0.14), roughness=1)
+krk = cyl(0.21, 0.06, segs=36, at=(0, 0, 0.02)) | mat("kov_krk", color=(0.36, 0.35, 0.38), metallic=1, roughness=0.5)
+hlaven = union([cyl(0.058, 0.56, segs=28, axis="y", at=(0, -0.5, 0.15)), cyl(0.085, 0.1, segs=28, axis="y", at=(0, -0.29, 0.15)) | bevel(all, 0.015, segs=2), cyl(0.082, 0.13, segs=28, axis="y", at=(0, -0.78, 0.15)) | bevel(all, 0.018, segs=2)]) | cut(cyl(0.045, 0.3, segs=20, axis="y", at=(0, -0.8, 0.15))) | mat("kov_hlaven", color=(0.62, 0.62, 0.68), metallic=1, roughness=0.4)
+ucha = union([torus(0.055, 0.017, segs=22, rings=9) | move(k * 0.325, 0.02, 0.19) for k in [-1, 1]]) | mat("kov_hlaven", color=(0.62, 0.62, 0.68), metallic=1, roughness=0.4)
+antena = tube([(0.17, 0.22, 0.2), (0.19, 0.27, 0.5), (0.23, 0.33, 0.78)], r=0.009) | mat("kov_krk", color=(0.36, 0.35, 0.38), metallic=1, roughness=0.5)
+vlajka = extrude2d([(0, 0), (0.17, 0.045), (0, 0.1)], -0.006, 0.006, plane="xz") | rot(0, 0, 60) | move(0.226, 0.325, 0.67) | mat("latka_vlajka", color=(0.95, 0.90, 0.80), roughness=0.9)

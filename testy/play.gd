@@ -36,7 +36,7 @@ func _initialize() -> void:
 		_phone = role
 		_phone.net.view_received.connect(func(view: Dictionary) -> void: _view = view)
 		if not only.is_empty():
-			_phone.net.disconnected.connect(quit)
+			_quit_with_host()
 	elif not only.is_empty():
 		_only(role, only)
 	if _args.has("--do-konce"):
@@ -138,11 +138,17 @@ func _only(herna: Herna, ids: PackedStringArray) -> void:
 	quit()
 
 
+## Telefon skončí s Hernou. Dokud se nepřipojí, zkouší to dál, Herna může startovat později.
+func _quit_with_host() -> void:
+	await _phone.net.connected
+	_phone.net.disconnected.connect(quit)
+
+
 # --- Celá partie ---
 
 func _to_the_end(role: Node) -> void:
 	if role is Ovladac:
-		_phone.net.disconnected.connect(quit)
+		_quit_with_host()
 		return
 	var last := -1
 	while true:

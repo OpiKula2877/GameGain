@@ -1,0 +1,12 @@
+# Podvozek tanku z hracího písku, předek proti ose Y. Nátěr má barvu hráče.
+_pas = fillet2d([(-0.6, 0.2, 0.1), (-0.44, 0.02, 0.1), (0.44, 0.02, 0.1), (0.6, 0.2, 0.1), (0.5, 0.34, 0.08), (-0.5, 0.34, 0.08)], segs=5)
+pasy = union([extrude2d(_pas, k * 0.42 - 0.12, k * 0.42 + 0.12, plane="yz") | bevel(sharp, 0.02, segs=2) for k in [-1, 1]]) | mat("guma_pas", color=(0.09, 0.09, 0.11), roughness=0.75)
+clanky = union([box(0.27, 0.05, 0.03, at=(k * 0.42, -0.45 + 0.1 * i, 0.345)) | bevel(all, 0.008, segs=1) for k in [-1, 1] for i in range(10)]) | mat("kov_clanek", color=(0.40, 0.38, 0.40), metallic=1, roughness=0.5)
+kola = union([cyl(0.095, 0.03, segs=22, axis="x", at=(k * 0.545, y, 0.16)) | bevel(all, 0.01, segs=2) for k in [-1, 1] for y in [-0.4, -0.13, 0.14, 0.41]]) | mat("kov_kolo", color=(0.66, 0.64, 0.66), metallic=1, roughness=0.4)
+_t = fillet2d([(-0.54, 0.2, 0.04), (0.52, 0.2, 0.04), (0.54, 0.4, 0.06), (0.3, 0.46, 0.05), (-0.3, 0.46, 0.06), (-0.56, 0.32, 0.05)], segs=4)
+trup = extrude2d(_t, -0.31, 0.31, plane="yz") | bevel(sharp, 0.025, segs=2) | mat("pole", color=(0.9, 0.5, 0.2), roughness=0.6)
+blatniky = union([box(0.27, 1.02, 0.035, at=(k * 0.43, 0, 0.385)) | bevel(all, 0.014, segs=2) for k in [-1, 1]]) | cut(union([box(0.4, 0.05, 0.2, at=(k * 0.43, y, 0.385)) for k in [-1, 1] for y in [-0.2, 0.2]])) | mat("pole", color=(0.9, 0.5, 0.2), roughness=0.6)
+nyty = union([sphere(0.017, segs=10, rings=6, at=(k * 0.27, y, 0.45)) for k in [-1, 1] for y in [-0.26, -0.13, 0, 0.13, 0.26]]) | mat("kov_kolo", color=(0.66, 0.64, 0.66), metallic=1, roughness=0.4)
+vyfuk = union([koncetina([(k * 0.17, 0.5, 0.36), (k * 0.17, 0.62, 0.4), (k * 0.17, 0.62, 0.56)], 0.045, 0.05) for k in [-1, 1]]) | mat("kov_vyfuk", color=(0.34, 0.24, 0.20), metallic=1, roughness=0.7)
+svetla = union([cyl(0.05, 0.05, segs=20, axis="y", at=(k * 0.2, -0.55, 0.34)) for k in [-1, 1]]) | mat("lampion_tank", color=(1.0, 0.93, 0.70), roughness=0.3, emissive=(1.0, 0.86, 0.5))
+kanystr = box(0.18, 0.09, 0.15, at=(0, 0.55, 0.37)) | bevel(all, 0.02, segs=2) | mat("lak_kanystr", color=(0.24, 0.40, 0.22), roughness=0.5)

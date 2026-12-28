@@ -1,10 +1,12 @@
 class_name SceneHud
 extends Control
 ## Popisky nad 3D scénou minihry: titulek, čas, jmenovky, skóre a výsledek.
-## Střed obrazovky patří scéně, přes něj jde jen verdict.
+## Střed obrazovky patří scéně, velký nápis je nad ním.
 
 ## Do kolika bodů se skóre kreslí okny, výš už jen číslem.
 const MOST_PIPS := 5
+## Výška velkého nápisu na obrazovce. Je nad středem, aby nezakryl vítěze.
+const VERDICT_AT := 0.27
 
 var _title: Label
 var _title_box: PanelContainer
@@ -43,6 +45,8 @@ func _init() -> void:
 	_band.add_child(_verdict)
 	_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_band.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
+	_band.anchor_top = VERDICT_AT
+	_band.anchor_bottom = VERDICT_AT
 	_band.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_band.visible = false
 	add_child(_band)
@@ -100,6 +104,15 @@ func corner(player: int, player_name: String, text: String) -> void:
 	_states[player].text = text
 	_states[player].visible = text != ""
 	_plates[player].visible = true
+
+
+## Jména hráčů a název hry, pokud si je scéna nenapsala sama.
+func sign(names: Array[String], game_title: String) -> void:
+	for p in 2:
+		if not _plates[p].visible:
+			corner(p, names[p], "")
+	if _title.text == "":
+		title(game_title)
 
 
 ## Zbývající čas. Záporný ukazatel schová.

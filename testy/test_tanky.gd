@@ -38,7 +38,7 @@ func test_maze_is_fair_and_connected() -> void:
 		eq(m.distances(Vector2i.ZERO).size(), TankMaze.SIZE.x * TankMaze.SIZE.y, "všude se dá dojet")
 		for w: Vector3i in m.walls:
 			ok(m.walls.has(TankMaze.mirror(w)), "bludiště je souměrné podle středu")
-		ok(m.walls.size() > 45, "je to bludiště, zdí je %d" % m.walls.size())
+		ok(m.walls.size() > 38, "je to bludiště, zdí je %d" % m.walls.size())
 		var dead := 0
 		for x in TankMaze.SIZE.x:
 			for y in TankMaze.SIZE.y:
@@ -103,7 +103,7 @@ func test_own_shot_is_harmless() -> void:
 
 
 func test_bounces_grow_with_time() -> void:
-	_open_field(Vector2(1, 1), Vector2(14, 7))
+	_open_field(Vector2(1, 1), Vector2(12, 6))
 	var seen := []
 	for i in 74:
 		if seen.is_empty() or seen[-1] != _pc().bounce:

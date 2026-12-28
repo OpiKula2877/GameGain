@@ -3,11 +3,11 @@ extends RefCounted
 ## Bludiště pro tanky: políčka 1 × 1 a tenké zdi mezi nimi. Je souměrné podle středu, takže
 ## oba hráči mají stejné podmínky, a skoro nikde nejsou slepé uličky.
 
-const SIZE := Vector2i(15, 8)
+const SIZE := Vector2i(13, 7)
 ## Polovina tloušťky zdi.
 const THICK := 0.07
 ## Podíl zdí, které se po vytvoření bludiště ještě proboří.
-const OPEN_SHARE := 0.16
+const OPEN_SHARE := 0.07
 
 ## Zeď (x, y, 0) stojí vpravo od políčka, (x, y, 1) pod ním. Klíče slovníku, hodnota je vždy true.
 var walls := {}

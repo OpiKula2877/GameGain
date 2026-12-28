@@ -11,7 +11,7 @@ const NEED := 5
 const SECONDS := 75.0
 const SHOW_SECONDS := 3.0
 
-const RADIUS := 0.27
+const RADIUS := 0.32
 const SPEED := 2.5
 const TURN := 9.0
 ## Pod touhle výchylkou se tank jen otáčí, aby šlo přesně mířit.
@@ -19,7 +19,7 @@ const AIM_ZONE := 0.45
 
 const RELOAD := 3.2
 const SHOT_SPEED := 5.4
-const SHOT_RADIUS := 0.08
+const SHOT_RADIUS := 0.09
 const SHOT_LIFE := 7.0
 const SHOT_STEP := 0.05
 ## Od které sekundy kolik odrazů.
@@ -55,7 +55,7 @@ func info() -> Dictionary:
 func setup(ctx: Dictionary) -> void:
 	super(ctx)
 	_maze = TankMaze.new(rng)
-	_pos = [Vector2(0.5, 0.5), Vector2(TankMaze.SIZE) - Vector2(0.5, 0.5)]
+	_pos = [Vector2(0.5, TankMaze.SIZE.y * 0.5), Vector2(TankMaze.SIZE.x - 0.5, TankMaze.SIZE.y * 0.5)]
 
 
 func handle_input(player: int, data: Dictionary) -> void:
@@ -214,7 +214,7 @@ func view_for(who: int) -> Dictionary:
 	v.safe = _safe.map(func(s: float) -> bool: return s > 0.0)
 	if who != PC:
 		return v
-	v.walls = _maze.walls
+	v.walls = _maze.walls if _maze else {}
 	v.pos = _pos.duplicate()
 	v.facing = _facing.duplicate()
 	v.speed = _speed.duplicate()

@@ -26,6 +26,8 @@ var _token := ""
 var _port := game_port
 var _proto := PROTO
 var _retry_in := -1.0
+## Herna ohlásila, že bude chvíli mlčet.
+var _patient := false
 
 
 func _ready() -> void:
@@ -110,7 +112,13 @@ func c2s(msg: Dictionary) -> void:
 @rpc("authority", "call_remote", "reliable")
 func s2c(msg: Dictionary) -> void:
 	match msg.get("t"):
+		"strpeni":
+			_patient = true
+			_set_patience(1, 20000, 30000)
 		"pohled":
+			if _patient:
+				_patient = false
+				_set_patience(1, 6000, 9000)
 			view_received.emit(msg.view)
 		"odmitnuto":
 			close.call_deferred()
@@ -163,11 +171,12 @@ func _drop_peer() -> void:
 
 
 func _on_peer_connected(id: int) -> void:
-	# Ztracený telefon pozná Herna do 5 sekund. Telefon na Hernu čeká déle, občas staví mapu.
+	# Ztracený telefon pozná Herna do 5 sekund. Telefon na Hernu čeká déle, občas staví scénu.
+	_patient = false
 	if _hosting:
 		_set_patience(id, 2000, 4500)
 	elif id == 1:
-		_set_patience(id, 8000, 12000)
+		_set_patience(id, 6000, 9000)
 
 
 func _set_patience(id: int, shortest: int, longest: int) -> void:
@@ -176,10 +185,20 @@ func _set_patience(id: int, shortest: int, longest: int) -> void:
 		peer.get_peer(id).set_timeout(32, shortest, longest)
 
 
-## Herna se chystá na dlouhou práci bez obsluhy sítě. Telefony kvůli tomu neodpojí.
+## Herna se chystá na dlouhou práci bez obsluhy sítě. Telefony kvůli tomu neodpojí a předem jim to řekne.
 func expect_freeze() -> void:
+	var peer := multiplayer.multiplayer_peer as ENetMultiplayerPeer
+	if not _hosting or peer == null:
+		return
 	for id in multiplayer.get_peers():
 		_set_patience(id, 20000, 30000)
+		s2c.rpc_id(id, {t = "strpeni"})
+	# Zpráva musí odejít ještě před zamrznutím.
+	peer.host.flush()
+
+
+## Dlouhá práce skončila, za chvíli zase platí běžná trpělivost.
+func freeze_over() -> void:
 	# Dlouhý snímek by časovač přeskočil, proto se odpočítává až po něm.
 	await get_tree().process_frame
 	await get_tree().process_frame

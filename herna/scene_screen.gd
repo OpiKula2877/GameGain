@@ -28,6 +28,7 @@ var _age := 0.0
 var _seen := {}
 var _count_shown := -1
 var _outcome := {}
+var _signed := false
 var _fan_hop := 0.5
 var _cheering := 0.0
 
@@ -287,6 +288,9 @@ func countdown(ready_in: float, go := "TEĎ!") -> void:
 
 ## Body, čas a odpočet pro hry postavené na Rounds. Stačí předat pohled z Rounds.view().
 func show_rounds(view: Dictionary) -> void:
+	if not _signed:
+		_signed = true
+		hud.sign(_names, game.info().title if game else "")
 	for p in 2:
 		score(p, view.scores[p], view.need)
 	clock(view.left if view.phase == "hra" else -1.0, view.total)

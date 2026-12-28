@@ -217,7 +217,7 @@ Na co se zapomíná:
 
 - Soukromé proměnné potomka se nesmějí jmenovat jako v `SceneScreen` (`_age`, `_seen`, `_random`…), jinak se skript nenačte.
 - Náhoda ve scéně jen z `_random` a nesmí nic prozradit. Baterky v Garážích bloudí nezávisle na volbách a hlídá to test.
-- Velký nápis přijde doprostřed obrazovky. Hlavní dění proto nestav přesně tam.
+- Velký nápis (odpočet, výsledek) zabere pruh od 17 do 38 % výšky obrazovky. Vítěze proto ukazuj uprostřed nebo níž.
 - Modely načítej za běhu (`Look.add`, `load()`), nikdy `preload()`.
 
 ## Modely

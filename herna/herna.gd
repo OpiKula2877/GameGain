@@ -196,6 +196,7 @@ func _begin(state: GameState) -> void:
 	net.expect_freeze()
 	_hill = BoardMap.create(state.settings.map, state.board)
 	add_child(_hill)
+	net.freeze_over()
 	_dice = DiceStage.new()
 	_layer.add_child(_dice)
 	_hud = Hud.new()
