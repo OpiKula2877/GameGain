@@ -136,6 +136,7 @@ Volí se tajně a bez mluvení. PC ukáže obě volby najednou. Mluvení hra neh
 Prahy, které se od odhadu změnily podle simulace. Slušná dvojice v ní volí s šancí 55 % to nejnápadnější, jinak cokoli:
 
 - `sraz`: 2 setkání ze 3 by slušné dvojici vyšla asi v 34 %. S bodem za sousední místo je to 58 % a naslepo 21 %. Mapa tím navíc něco znamená, není to jen jiná mřížka obrázků.
+- `tanecek`: zakázaný směr je společný a ukazuje ho PC, navíc má každý v polovině dob tajnou křeč, tedy ještě jeden zákaz jen pro sebe. Práh 6 z 10 zůstal. Slušná dvojice (v 70 % dob si všimne, co minule udělal druhý) uspěje asi v 63 %, naslepo v 19 % a dohoda na pořadí směrů v 75 %. S tajným zákazem pro každého by slušné dvojici vyšlo 6 shod jen v 10 %.
 
 ### B) Proti sobě: 17 her
 

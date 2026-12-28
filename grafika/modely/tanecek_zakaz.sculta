@@ -1,0 +1,6 @@
+# Zákazová značka na stojanu, střed terče ve výšce 1,55. Šipka zákazu se přidává zvlášť před terč
+patka = union([cyl(0.42, 0.1, segs=40, at=(0, 0, 0.05)) | bevel(sharp, 0.03, segs=3), cyl(0.2, 0.12, segs=32, at=(0, 0, 0.13)) | bevel(sharp, 0.03, segs=3)]) | mat("guma_patka", color=(0.14, 0.11, 0.12), roughness=0.7)
+tyc = cyl(0.055, 1.2, segs=24, at=(0, 0.05, 0.7)) | mat("kov_tyc", color=(0.80, 0.80, 0.84), metallic=1, roughness=0.35)
+terc = cyl(0.62, 0.08, segs=64, axis="y", at=(0, 0, 1.55)) | bevel(sharp, 0.02, segs=2) | mat("lak_terc", color=(0.98, 0.96, 0.90), roughness=0.4)
+kruh = torus(0.6, 0.085, segs=72, rings=14) | rot(90, 0, 0) | move(0, -0.03, 1.55) | mat("lak_zakaz", color=(0.90, 0.10, 0.10), roughness=0.35)
+samolepka = cyl(0.09, 0.02, segs=24, axis="y", at=(0.05, -0.06, 0.95)) | mat("lak_terc", color=(0.98, 0.96, 0.90), roughness=0.4)
