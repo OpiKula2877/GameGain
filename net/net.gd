@@ -14,13 +14,16 @@ const GAME_PORT := 47810
 const PROTO := 2
 const RETRY_SECONDS := 1.0
 
+## Port, na kterém se hraje. Zkoušky přes testy/play.gd si ho mění, aby jich běželo víc naráz.
+static var game_port := GAME_PORT
+
 var seats := Seats.new()
 
 var _hosting := false
 var _joining := false
 var _address := ""
 var _token := ""
-var _port := GAME_PORT
+var _port := game_port
 var _proto := PROTO
 var _retry_in := -1.0
 
@@ -40,7 +43,7 @@ func _process(delta: float) -> void:
 			_connect_now()
 
 
-func host(port := GAME_PORT) -> Error:
+func host(port := game_port) -> Error:
 	close()
 	var peer := ENetMultiplayerPeer.new()
 	var err := peer.create_server(port, 8)
@@ -52,7 +55,7 @@ func host(port := GAME_PORT) -> Error:
 	return OK
 
 
-func join(address: String, token: String, port := GAME_PORT, proto := PROTO) -> Error:
+func join(address: String, token: String, port := game_port, proto := PROTO) -> Error:
 	close()
 	_address = address
 	_token = token

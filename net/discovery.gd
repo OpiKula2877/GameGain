@@ -7,14 +7,16 @@ signal found(address: String, name: String)
 const PORT := 47811
 const QUERY := "HULIVA?1"
 
+static var default_port := PORT
+
 var _udp: PacketPeerUDP
 var _searching := false
 var _game_port := 0
-var _search_port := PORT
+var _search_port := default_port
 var _next_query := 0.0
 
 
-func start_host(game_port: int, search_port := PORT) -> Error:
+func start_host(game_port: int, search_port := default_port) -> Error:
 	stop()
 	_game_port = game_port
 	_udp = PacketPeerUDP.new()
@@ -24,7 +26,7 @@ func start_host(game_port: int, search_port := PORT) -> Error:
 	return err
 
 
-func start_search(search_port := PORT) -> void:
+func start_search(search_port := default_port) -> void:
 	stop()
 	_search_port = search_port
 	_searching = true

@@ -4,8 +4,11 @@ class_name SaveFile
 const PATH := "user://hra.sav"
 const MAGIC := "HULIVA"
 
+## Zkoušky přes testy/play.gd ukládají jinam, aby nepřepsaly rozehranou partii.
+static var default_path := PATH
 
-static func write(s: GameState, path := PATH) -> Error:
+
+static func write(s: GameState, path := default_path) -> Error:
 	return store(path, s.to_dict())
 
 
@@ -21,7 +24,7 @@ static func store(path: String, d: Dictionary) -> Error:
 
 
 ## Vrátí null, když partie chybí, je poškozená nebo z jiné verze.
-static func read(path := PATH) -> GameState:
+static func read(path := default_path) -> GameState:
 	if not FileAccess.file_exists(path):
 		return null
 	var all := FileAccess.get_file_as_bytes(path)
@@ -35,7 +38,7 @@ static func read(path := PATH) -> GameState:
 	return GameState.from_dict(d) if d is Dictionary else null
 
 
-static func clear(path := PATH) -> void:
+static func clear(path := default_path) -> void:
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
 
