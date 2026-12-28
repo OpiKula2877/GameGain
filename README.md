@@ -47,8 +47,8 @@ Příkazy předpokládají Godot v proměnné `G`. Hotové soubory vznikají ve 
 ```bash
 bash testy/vse.sh                                          # všechny testy
 "$G" --headless --path . -s testy/run.gd -- serif          # jen jeden soubor
-python testy/skryte.py --path . -s testy/play.gd                             # Herna v okně
-python testy/skryte.py --path . -s testy/play.gd -- --ovladac --profil=A --adresa=127.0.0.1   # telefon v okně
+"$G" --path . -s testy/play.gd                             # Herna v okně
+"$G" --path . -s testy/play.gd -- --ovladac --profil=A --adresa=127.0.0.1   # telefon v okně
 "$G" --headless --path . --export-release "Windows Desktop" build/Huliva.exe
 "$G" --headless --path . --export-debug Android build/huliva.apk
 "$LOCALAPPDATA/Programs/Inno Setup 6/ISCC.exe" instalator/huliva.iss  # build/Huliva-Setup-0.1.0.exe
