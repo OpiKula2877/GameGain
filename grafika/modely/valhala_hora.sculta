@@ -1,0 +1,6 @@
+# Zasněžená hora nad fjordem, výška 1, ve hře se zvětší. Základna má poloměr 1
+_obrys = [(0, 0), (1.0, 0)] + [((1 - i / 18) ** 1.25 * 1.0, i / 18) for i in range(1, 18)] + [(0, 1)]
+_hora = revolve(_obrys, segs=72) | deform("noise", amount=0.2, scale=2.6, octaves=4, seed=12) | remesh(0.03)
+_mez = revolve([(0, -1)] + [(1.6 * i / 14, 0.44) for i in range(1, 15)] + [(1.6, -1)], segs=96) | deform("noise", amount=0.3, scale=6.5, octaves=3, seed=5)
+hora = _hora | cut(box(5, 5, 1, at=(0, 0, -0.55))) | smooth(32) | mat("skala_hora", color=(0.30, 0.38, 0.52), roughness=0.95)
+snih = _hora | scale(1.012) | cut(_mez) | smooth(32) | mat("omitka_snih", color=(0.86, 0.93, 1.0), roughness=0.9)

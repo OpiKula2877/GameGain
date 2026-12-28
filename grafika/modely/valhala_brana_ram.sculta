@@ -1,13 +1,13 @@
 # Rám zlaté brány do Valhaly. Otvor je široký 4,4 a vysoký 5,6, křídla se věší na x = -2,2 a 2,2
 _oblouk = [(cos(pi * i / 28), 3.4 + sin(pi * i / 28)) for i in range(29)]
 def _mezikruzi(r0, r1, y0, y1) = extrude2d([(cos(pi * i / 28) * r1, 3.4 + sin(pi * i / 28) * r1) for i in range(29)] + [(-cos(pi * i / 28) * r0, 3.4 + sin(pi * i / 28) * r0) for i in range(29)], y0, y1, plane="xz")
-paty = union([box(1.7, 1.7, 0.55, at=(k * 2.95, 0, 0.27)) | bevel(all, 0.09, segs=3) for k in [-1, 1]] + [box(1.45, 1.45, 0.3, at=(k * 2.95, 0, 0.68)) | bevel(all, 0.07, segs=3) for k in [-1, 1]]) | mat("skala_pata", color=(0.50, 0.56, 0.66), roughness=0.9)
-sloupy = union([cyl(0.56, 2.7, segs=40, at=(k * 2.95, 0, 2.1)) for k in [-1, 1]]) | mat("skala_sloup", color=(0.62, 0.68, 0.78), roughness=0.9)
+paty = union([box(1.7, 1.7, 0.55, at=(k * 2.95, 0, 0.27)) | bevel(all, 0.09, segs=3) for k in [-1, 1]] + [box(1.45, 1.45, 0.3, at=(k * 2.95, 0, 0.68)) | bevel(all, 0.07, segs=3) for k in [-1, 1]]) | mat("beton_pata", color=(0.50, 0.56, 0.66), roughness=0.9)
+sloupy = union([cyl(0.56, 2.7, segs=40, at=(k * 2.95, 0, 2.1)) for k in [-1, 1]]) | mat("beton_sloup", color=(0.62, 0.68, 0.78), roughness=0.9)
 spiraly = union([sweep(circle2d(0.085, segs=12), [(k * 2.95 + 0.57 * cos(a + i * 0.24 * k), 0.57 * sin(a + i * 0.24 * k), 0.95 + 2.35 * i / 44) for i in range(45)], cap="round") for k in [-1, 1] for a in [0, pi]]) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
 prstence = union([torus(0.6, 0.11, segs=44, rings=14, at=(k * 2.95, 0, z)) for k in [-1, 1] for z in [0.9, 3.4]]) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
 hlavice = union([box(1.5, 1.4, 0.42, at=(k * 2.95, 0, 3.68)) | bevel(all, 0.1, segs=4) for k in [-1, 1]]) | mat("kov_zlato_tmave", color=(0.86, 0.52, 0.13), metallic=1, roughness=0.4)
 oblouk = _mezikruzi(2.24, 3.1, -0.42, 0.42) | bevel(sharp, 0.05, segs=2) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.32)
-drazka = _mezikruzi(2.42, 2.92, -0.46, 0.46) | mat("skala_drazka", color=(0.26, 0.30, 0.42), roughness=0.9)
+drazka = _mezikruzi(2.42, 2.92, -0.46, 0.46) | mat("beton_drazka", color=(0.26, 0.30, 0.42), roughness=0.9)
 _runy = [[(-0.1, -0.16, -0.1, 0.16), (-0.1, 0.16, 0.1, 0.03), (0.1, 0.03, -0.1, -0.05)], [(-0.09, -0.16, -0.09, 0.16), (0.09, -0.16, 0.09, 0.16), (-0.09, 0.08, 0.09, -0.08)], [(0, -0.16, 0, 0.16), (0, 0.16, 0.12, 0.05), (0, 0.16, -0.12, 0.05)], [(-0.09, -0.16, -0.09, 0.16), (-0.09, 0.16, 0.1, 0.06), (-0.09, 0.04, 0.1, -0.06)], [(-0.11, -0.16, 0.11, 0.16), (0.11, -0.16, -0.11, 0.16)]]
 def _cara(p) = sweep(circle2d(0.026, segs=8), [(p[0], 0, p[1]), (p[2], 0, p[3])], cap="round")
 runy = union([_cara(p) | rot(0, 90 - 15 * i, 0) | move(2.67 * cos(rad(15 * i)), -0.46, 3.4 + 2.67 * sin(rad(15 * i))) for i in range(1, 12) if i != 6 for p in _runy[i % 5]]) | mat("neon_runy", color=(0.35, 1.0, 0.86), roughness=0.4, emissive=(0.25, 1.0, 0.82))

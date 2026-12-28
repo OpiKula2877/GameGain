@@ -5,11 +5,13 @@ extends PcScreen
 const ICONS := {zhulenec = "brko", prachova = "mince", rvackova = "fajfka", rozhazovacna = "mince"}
 
 var _players: Array[PlayerState]
+var _king: String
 
 
-func _init(players: Array[PlayerState]) -> void:
+func _init(players: Array[PlayerState], king := "Král kopce") -> void:
 	super(1040.0, 0.72)
 	_players = players
+	_king = king
 
 
 func run(data: Dictionary) -> void:
@@ -21,7 +23,7 @@ func run(data: Dictionary) -> void:
 	_page("Konečné skóre")
 	_table(data.after)
 	column.add_child(Ui.label("Naprostá shoda. Rozhodne Poslední šluk." if data.winner == -1
-			else "Kdo je Král kopce? Ťukněte na telefonu.", 30))
+			else "Kdo je %s? Ťukněte na telefonu." % _king, 30))
 
 
 ## Obě okna jsou zhasnutá, dokud se neví. Pak se vítězi rozsvítí.

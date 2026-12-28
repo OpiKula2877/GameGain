@@ -136,7 +136,10 @@ func _view_for(p: int) -> Dictionary:
 	if _events.busy and not flow.is_halted():
 		return {screen = "cekej", step = flow.step, player = p, can_pause = true,
 				title = "Koukej na PC", text = ""}
-	return flow.view_for(p)
+	var view := flow.view_for(p)
+	if view.screen == "statistiky":
+		view.king = MapKing.title(_map())
+	return view
 
 
 # --- Obrazovky ---
@@ -202,7 +205,7 @@ func _begin(state: GameState) -> void:
 	_layer.add_child(_hud)
 	if state.players[1].pawn != "" and state.players[0].pawn != "":
 		_place_pawns()
-	_hud.say(_bongo.line("start", "", ""))
+	_hud.say(_bongo.line("start", "", "", _map()))
 	_sync()
 
 
@@ -256,7 +259,7 @@ func _sync() -> void:
 			_screen.show_view(flow.minigame.view_for(Minigame.PC))
 		"finale":
 			if not _screen is FinaleScreen:
-				_show(FinaleScreen.new(flow.state.players))
+				_show(FinaleScreen.new(flow.state.players, MapKing.title(_map())))
 		"statistiky":
 			SaveFile.clear()
 			PairMemory.write(flow.state)
@@ -300,7 +303,18 @@ func _play(events: Array[Dictionary]) -> void:
 
 
 func _say(key: String, player := 0) -> void:
-	_hud.say(_bongo.line(key, _name(player), _name(1 - player)))
+	_hud.say(_bongo.line(key, _name(player), _name(1 - player), _map()))
+
+
+func _map() -> String:
+	return flow.state.settings.get("map", "")
+
+
+## Ve Valhale se na vrcholu otevírá brána a je po hře.
+func _top_text(first: bool) -> String:
+	if _map() in GameFlow.RACE_MAPS:
+		return "Brány se otevírají! +1 Palice"
+	return "Vrchol! +1 Palice" if first else "Vrchol. Pozdě, ale přece."
 
 
 func _pause_for(seconds: float) -> void:
@@ -355,11 +369,12 @@ func _handlers() -> Dictionary:
 		"pole": _on_field,
 		"vrchol": func(e):
 			_refresh_hud()
-			_hill.pawn(e.player).celebrate()
-			_hud.show_title("Vrchol! +1 Palice" if e.first else "Vrchol. Pozdě, ale přece.", Ui.GOLD)
+			_hud.show_title(_top_text(e.first), Ui.GOLD)
 			if e.first:
 				_say("vrchol", e.player)
-			await _pause_for(3.0),
+			var since := Time.get_ticks_msec()
+			await _hill.arrive(e.player)
+			await _pause_for(maxf(1.2, 3.0 - (Time.get_ticks_msec() - since) / 1000.0)),
 		"huliva": func(e):
 			_hud.show_title("")
 			await _dice.throw(TetraDie.new(), e.value, _puffs_text(e.value), 1.4)
@@ -402,7 +417,7 @@ func _handlers() -> Dictionary:
 			await _pause_for(3.0)
 			_hud.show_title("")
 			_hud.hush()
-			var s := FinaleScreen.new(flow.state.players)
+			var s := FinaleScreen.new(flow.state.players, MapKing.title(_map()))
 			_show(s)
 			await s.run(e.data),
 		"vitez": func(e):
@@ -411,7 +426,7 @@ func _handlers() -> Dictionary:
 			_refresh_hud()
 			_hill.follow(e.player)
 			_hill.pawn(e.player).celebrate()
-			_hud.show_title("Král kopce: %s" % _name(e.player), Ui.GOLD)
+			_hud.show_title("%s: %s" % [MapKing.title(_map()), _name(e.player)], Ui.GOLD)
 			_say("vitez", e.player)
 			await _pause_for(5.0),
 	}

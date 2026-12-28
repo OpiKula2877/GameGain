@@ -1,5 +1,5 @@
 # Vikingská pochodeň na kamenném podstavci, výška 2,1. Plamen je samostatný díl, ve hře se vlní
-podstavec = union([box(0.5, 0.5, 0.18, at=(0, 0, 0.09)) | bevel(all, 0.04, segs=2), box(0.36, 0.36, 0.2, at=(0, 0, 0.26)) | bevel(all, 0.04, segs=2)]) | mat("skala_pata", color=(0.52, 0.58, 0.68), roughness=0.9)
+podstavec = union([box(0.5, 0.5, 0.18, at=(0, 0, 0.09)) | bevel(all, 0.04, segs=2), box(0.36, 0.36, 0.2, at=(0, 0, 0.26)) | bevel(all, 0.04, segs=2)]) | mat("beton_pata", color=(0.52, 0.58, 0.68), roughness=0.9)
 drik = sweep(circle2d(0.07, segs=16), [(0, 0, 0.3), (0.01, 0, 0.8), (-0.01, 0, 1.4)], scales=[1.15, 1, 1.1], cap="flat") | mat("drevo_tmave", color=(0.40, 0.24, 0.14), roughness=0.85)
 objimky = union([torus(0.085, 0.026, segs=24, rings=10, at=(0, 0, z)) for z in [0.42, 0.9, 1.3]]) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
 kos = revolve([(0, 1.34), (0.11, 1.34), (0.24, 1.46), (0.29, 1.62), (0.25, 1.62), (0.2, 1.5), (0, 1.46)], segs=32) | mat("kov_kos", color=(0.34, 0.36, 0.44), metallic=1, roughness=0.5)

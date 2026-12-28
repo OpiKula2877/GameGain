@@ -26,7 +26,7 @@ func count() -> int:
 ## Co stojí mezi oběma body. Prázdný text znamená volný výhled.
 func between(from: Vector3, to: Vector3, with_tubes := true) -> String:
 	for s in _solid:
-		if not (s.box as AABB).intersects_segment(from, to) or not (s.node as Node3D).visible:
+		if not (s.box as AABB).intersects_segment(from, to) or not _shown(s.node):
 			continue
 		var inverse: Transform3D = s.inverse
 		if not _triangles(s.mesh).intersect_segment(inverse * from, inverse * to).is_empty():
@@ -76,6 +76,15 @@ static func _place(node: Node3D, scene: Node3D) -> Transform3D:
 			t = (up as Node3D).transform * t
 		up = up.get_parent()
 	return t
+
+
+## Schovaný může být i celý model, ne jen jeho díl.
+static func _shown(node: Node) -> bool:
+	while node is Node3D:
+		if not (node as Node3D).visible:
+			return false
+		node = node.get_parent()
+	return true
 
 
 static func _belongs(node: Node, kind: Variant) -> bool:

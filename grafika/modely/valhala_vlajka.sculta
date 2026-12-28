@@ -1,0 +1,10 @@
+# Dlouhá vikingská vlajka na žerdi, výška 4,2. Látka má materiál pole a barvu dostane ve hře
+zerd = cyl(0.06, 4.1, segs=18, at=(0, 0, 2.05)) | mat("drevo_tmave", color=(0.40, 0.25, 0.15), roughness=0.85)
+rahno = cyl(0.04, 1.36, segs=16, axis=x, at=(0, -0.09, 3.72)) | mat("drevo_tmave", color=(0.40, 0.25, 0.15), roughness=0.85)
+zlato = union([sphere(0.075, segs=20, rings=12, at=(k * 0.7, -0.09, 3.72)) for k in [-1, 1]] + [cone(0.1, 0.01, 0.34, segs=4, at=(0, 0, 4.25)), torus(0.075, 0.03, segs=22, rings=10, at=(0, 0, 4.06))]) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
+def _vlna(z) = 0.07 * sin(z * 3.1) - 0.13
+def _pas(x0, x1, d0, d1) = extrude2d([(_vlna(1.5 + 0.1 * i) + d1, 1.5 + 0.1 * i) for i in range(23)] + [(_vlna(3.7 - 0.1 * i) + d0, 3.7 - 0.1 * i) for i in range(23)], x0, x1, plane="yz")
+latka = union([_pas(-0.56, 0.56, -0.02, 0.02)] + [extrude2d([(k * 0.56, 1.62), (0, 1.62), (0, 1.42), (k * 0.56, 0.98)], _vlna(1.5) - 0.02, _vlna(1.5) + 0.02, plane="xz") for k in [-1, 1]]) | smooth(60) | mat("pole", color=(1, 1, 1), roughness=0.9)
+lem = union([_pas(k * 0.53 - 0.025, k * 0.53 + 0.025, -0.035, 0.03) for k in [-1, 1]]) | smooth(60) | mat("latka_lem", color=(1.0, 0.78, 0.28), roughness=0.8)
+def _prst(d) = extrude2d([(0, 0), (0.07 * d, 0.2 * d), (0.055 * d, 0.24 * d), (0.11 * d, 0.42 * d), (0.085 * d, 0.46 * d), (0.10 * d, 0.62 * d), (0.07 * d, 0.65 * d), (0, d), (-0.07 * d, 0.65 * d), (-0.10 * d, 0.62 * d), (-0.085 * d, 0.46 * d), (-0.11 * d, 0.42 * d), (-0.055 * d, 0.24 * d), (-0.07 * d, 0.2 * d)], -0.07, 0.07, plane="xz")
+znak = union([_prst(0.74 * (1 - 0.14 * abs(i))) | rot(0, 33 * i, 0) for i in range(-3, 4)] + [box(0.05, 0.14, 0.26, at=(0, 0, -0.12))]) | move(0, -0.13, 2.36) | mat("latka_znak", color=(1.0, 0.82, 0.34), roughness=0.8)
