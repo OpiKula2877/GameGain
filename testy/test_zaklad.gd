@@ -53,6 +53,13 @@ func test_every_game_names_its_controls_and_sample() -> void:
 				ok(m.has("pc") and m.phones.size() == 2 and m.wait > 0.0, id)
 
 
+func test_joystick_games_turn_the_phone() -> void:
+	for id in MinigameRegistry.ids():
+		var info := MinigameRegistry.create(id).info()
+		if info.controls.has("joystick"):
+			eq(info.get("landscape", false), true, id)
+
+
 func test_scene_hud() -> void:
 	var hud := SceneHud.new()
 	tree.root.add_child(hud)

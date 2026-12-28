@@ -14,8 +14,9 @@ const GAP := 0.05
 ## Barva prvku, obvykle barva hráče.
 var color := Ui.GOLD:
 	set(value):
-		color = value
-		queue_redraw()
+		if color != value:
+			color = value
+			queue_redraw()
 ## Vypnutý prvek zešedne a prst nevezme.
 var enabled := true:
 	set(value):

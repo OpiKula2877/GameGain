@@ -1,0 +1,5 @@
+# Velký polštář na zemi
+polstar = box(1.7, 1.7, 0.7) | bevel(all, 0.3, segs=6) | subsurf(1) | move(0, 0, 0.33) | mat("pole", color=(0.95, 0.68, 0.18), roughness=1)
+lem = sweep(circle2d(0.05, segs=10), [(0.66 * (abs(cos(a)) ** 0.35) * (1 if cos(a) >= 0 else -1) * 1.24, 0.66 * (abs(sin(a)) ** 0.35) * (1 if sin(a) >= 0 else -1) * 1.24, 0.33) for a in [2 * pi * i / 48 + 0.05 for i in range(48)]], closed=true) | mat("latka_bila", color=(0.97, 0.92, 0.82), roughness=1)
+knoflik = oblo(0, 0, 0.66, 0.12, 0.12, 0.06, 24) | mat("latka_bila", color=(0.97, 0.92, 0.82), roughness=0.6)
+trapce = union([oblo(x, y, 0.33, 0.13, 0.13, 0.13, 24) for x in [-0.74, 0.74] for y in [-0.74, 0.74]]) | mat("vlna_bila", color=(0.97, 0.92, 0.82), roughness=1)

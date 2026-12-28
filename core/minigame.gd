@@ -12,6 +12,8 @@ var handicap: Array[float] = [0.0, 0.0]
 
 ## controls říká, čím se hra ovládá: joystick, tlacitko, podrzeni, svih, tah, naklon, vyber,
 ## kolecko, posuvnik nebo klepani.
+## Nepovinné landscape = true otočí telefon na celou hru na šířku. Platí pro každou hru s joystickem,
+## hry na jeden palec a mřížky obrázků zůstávají na výšku.
 func info() -> Dictionary:
 	return {id = "", title = "", kind = "duel", controls = [], rules = ""}
 

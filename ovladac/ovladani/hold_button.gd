@@ -9,14 +9,16 @@ signal released(seconds: float)
 ## Nápis na tlačítku.
 var text := "":
 	set(value):
-		text = value
-		queue_redraw()
+		if text != value:
+			text = value
+			queue_redraw()
 ## Obrázek z ui/obrazky místo nápisu.
 var picture := "":
 	set(value):
-		picture = value
-		_texture = Ui.picture(value).texture if value != "" else null
-		queue_redraw()
+		if picture != value:
+			picture = value
+			_texture = Ui.picture(value).texture if value != "" else null
+			queue_redraw()
 ## Náplň kruhu kolem tlačítka 0 až 1, třeba nabíjení. Záporná ho schová.
 var charge := -1.0:
 	set(value):
@@ -61,7 +63,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var middle := size / 2.0
-	var r := minf(size.x, size.y) * 0.5 * 0.74
+	var r := minf(minf(size.x, size.y) * 0.395, 104.0)
 	var tint := _tint()
 	if _wave < 1.0:
 		draw_arc(middle, r * (1.0 + 0.32 * _wave), 0, TAU, 64, Color(tint, 1.0 - _wave), 7.0 * (1.0 - _wave) + 1.0, true)

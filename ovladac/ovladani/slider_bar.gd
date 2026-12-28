@@ -8,16 +8,19 @@ var vertical := false
 ## Hodnota 0 až 1. Zápis zvenku nic neposílá.
 var value := 0.5:
 	set(v):
-		value = clampf(v, 0.0, 1.0)
-		queue_redraw()
+		v = clampf(v, 0.0, 1.0)
+		if value != v:
+			value = v
+			queue_redraw()
 ## Kam se vrátí po puštění. NAN = zůstane, kde je.
 var home := NAN
 ## Obrázek z ui/obrazky v jezdci.
 var picture := "":
 	set(name):
-		picture = name
-		_texture = Ui.picture(name).texture if name != "" else null
-		queue_redraw()
+		if picture != name:
+			picture = name
+			_texture = Ui.picture(name).texture if name != "" else null
+			queue_redraw()
 
 var _texture: Texture2D
 var _sent := -1.0

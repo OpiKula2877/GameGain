@@ -19,7 +19,7 @@ func _init() -> void:
 
 
 func radius() -> float:
-	return minf(minf(size.x, size.y) * 0.36, 92.0)
+	return minf(minf(size.x, size.y) * 0.395, 100.0)
 
 
 func _rest() -> void:
