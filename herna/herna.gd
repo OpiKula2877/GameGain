@@ -45,11 +45,11 @@ func _ready() -> void:
 	net.player_left.connect(_on_left)
 	net.action_received.connect(_on_action)
 	if net.host() != OK:
-		_connect.set_error("Port %d je obsazený. Neběží už jedna Huliva?" % Net.GAME_PORT)
+		_connect.set_error("Port %d je obsazený. Neběží už jedna Huliva?" % Net.game_port)
 		return
 	_discovery = Discovery.new()
 	add_child(_discovery)
-	_discovery.start_host(Net.GAME_PORT)
+	_discovery.start_host(Net.game_port)
 
 
 func _process(delta: float) -> void:

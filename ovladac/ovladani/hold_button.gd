@@ -17,7 +17,7 @@ var picture := "":
 	set(value):
 		if picture != value:
 			picture = value
-			_texture = Ui.picture(value).texture if value != "" else null
+			_texture = picture_of(value)
 			queue_redraw()
 ## Náplň kruhu kolem tlačítka 0 až 1, třeba nabíjení. Záporná ho schová.
 var charge := -1.0:

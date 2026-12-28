@@ -175,6 +175,12 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+## Obrázek z ui/obrazky na kreslení, null když chybí. Ui.picture() by vytvořilo uzel, který nikdo neuvolní.
+static func picture_of(name: String) -> Texture2D:
+	var path := "res://ui/obrazky/%s.webp" % name
+	return load(path) if name != "" and ResourceLoader.exists(path) else null
+
+
 # --- Kreslení ve společném stylu ---
 
 static func buzz(ms: int) -> void:

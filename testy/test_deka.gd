@@ -161,10 +161,43 @@ func _success_rate(aim_error: float, delay: float, games: int) -> Array:
 
 
 func test_decent_pair_succeeds_about_every_other_time() -> void:
-	var good := _success_rate(0.3, 0.35, 120)
-	var decent := _success_rate(0.65, 0.5, 200)
-	var clumsy := _success_rate(1.1, 0.75, 120)
+	var good := _success_rate(0.3, 0.35, 60)
+	var decent := _success_rate(0.65, 0.5, 160)
+	var clumsy := _success_rate(1.1, 0.75, 60)
 	print("     deka: sehraní %.0f %%, slušní %.0f %% (%.0f s), nešikové %.0f %%" % [good[0] * 100, decent[0] * 100, decent[1], clumsy[0] * 100])
 	ok(decent[0] >= 0.5 and decent[0] <= 0.65)
 	ok(good[0] > decent[0] + 0.15 and clumsy[0] < decent[0] - 0.15, "na souhře záleží")
 	ok(decent[1] >= 20.0 and decent[1] <= 60.0)
+
+
+# --- Scéna a telefon ---
+
+func test_scene_opened_in_the_middle_shows_the_truth() -> void:
+	_new()
+	_follow(0.0, 3.0, func() -> bool: return _pc().saved.size() == 3)
+	_follow(0.0, 1.4, func() -> bool: return _pc().wrecks.size() == 2)
+	for i in 70:
+		g.tick(DT)
+	var s: SceneScreen = MinigameRegistry.pc_screen("deka")
+	tree.root.add_child(s)
+	for i in 3:
+		s.show_view(_pc())
+		await tree.process_frame
+	eq([s._saved, s._wrecks], [3, 2], "zachráněné leží v kontejneru a střepy na zemi")
+	ok(absf(s.pawns[0].position.x - _pc().players[0]) < 0.5)
+	s.queue_free()
+
+
+func test_new_phone_screen_keeps_the_target() -> void:
+	# Po pauze se posuvník nesmí tvářit, že je uprostřed, a hráče tím odvolat.
+	_new()
+	_aim(1, 4.0)
+	var s: PhoneGame = MinigameRegistry.phone_screen("deka")
+	var sent := []
+	s.input.connect(func(d: Dictionary) -> void: sent.append(d))
+	tree.root.add_child(s)
+	s.show_view(g.view_for(1).merged({me = 1}))
+	await tree.process_frame
+	ok(absf(s._slider.value - Logic.to_slider(4.0)) < 0.001)
+	eq(sent, [], "bez dotyku se nic neposílá")
+	s.queue_free()

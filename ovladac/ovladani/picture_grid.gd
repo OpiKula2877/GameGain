@@ -34,7 +34,7 @@ func set_items(items: Array, count: int) -> void:
 	for i: Dictionary in _items:
 		var name: String = i.get("picture", "")
 		if name != "" and not _textures.has(name):
-			_textures[name] = Ui.picture(name).texture
+			_textures[name] = TouchControl.picture_of(name)
 	queue_redraw()
 
 

@@ -343,3 +343,17 @@ func test_tilt_takes_rest_position_at_start() -> void:
 		t._process(0.05)
 	eq(log.back(), -1.0)
 	t.free()
+
+
+func test_controls_leave_no_orphans() -> void:
+	# Prvek s obrázkem se staví znovu po každé pauze, uzly navíc by v telefonu zůstávaly navždy.
+	var before := Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)
+	var grid := PictureGrid.new()
+	grid.set_items([{id = "a", picture = "vec_kaktus"}, {id = "b", picture = "vec_houba"}], 1)
+	var button := HoldButton.new("")
+	button.picture = "vec_kaktus"
+	var slider := SliderBar.new()
+	slider.picture = "vec_kaktus"
+	for c: Node in [grid, button, slider]:
+		c.free()
+	eq(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), before)

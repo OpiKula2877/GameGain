@@ -132,3 +132,41 @@ func test_decent_pair_succeeds_about_every_other_time() -> void:
 	print("     garáže: naslepo %.0f %%, slušná dvojice %.0f %%" % [blind * 100, decent * 100])
 	ok(blind < 0.3)
 	ok(decent > 0.5 and decent < 0.7)
+
+
+# --- Scéna a telefon ---
+
+func test_scene_opened_in_the_middle_shows_the_truth() -> void:
+	_new()
+	var first := _open()
+	_pick(first[2], first[5])
+	g.tick(Logic.SHOW_SECONDS + 0.1)
+	var s: SceneScreen = MinigameRegistry.pc_screen("garaze")
+	tree.root.add_child(s)
+	s.show_view(_pc())
+	eq(first.filter(func(id: String) -> bool: return s.garage(id).is_boarded), [first[2], first[5]])
+	ok(first.all(func(id: String) -> bool: return not s.garage(id).is_open), "nic se neotevře znovu")
+	_pick(first[0], first[1])
+	s.show_view(_pc())
+	ok(not s.garage(first[0]).is_open, "napřed napětí, pak vrata")
+	await tree.create_timer(1.2).timeout
+	ok(s.garage(first[0]).is_open and s.garage(first[1]).is_open and not s.garage(first[3]).is_open)
+	s.queue_free()
+
+
+func test_torches_do_not_give_the_choice_away() -> void:
+	# Baterky se před odhalením řídí jen náhodou scény, ne volbou.
+	_new()
+	var aims := []
+	for pick: String in ["", _open()[4]]:
+		_new()
+		if pick != "":
+			g.handle_input(0, {pick = [pick]})
+		var s: SceneScreen = MinigameRegistry.pc_screen("garaze")
+		tree.root.add_child(s)
+		for i in 60:
+			s.show_view(_pc())
+			s._process(0.05)
+		aims.append(s._goal[0])
+		s.free()
+	eq(aims[0], aims[1])

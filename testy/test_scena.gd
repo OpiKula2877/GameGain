@@ -54,6 +54,19 @@ func test_rounds_on_screen() -> void:
 	s.queue_free()
 
 
+func test_present_for_one_player() -> void:
+	var s := SceneScreen.new()
+	tree.root.add_child(s)
+	s.actor(1, Vector3.ZERO, 0.0, 1.0)
+	s.present({points = 2}, "Dva body")
+	ok(_texts(s.hud).has("Dva body"))
+	eq(s.pawns[0]._pose, "nahoru", "kdo něco získal, slaví")
+	s.present({})
+	s.present({points = 0})
+	ok(_texts(s.hud).has("Tak nic."))
+	s.queue_free()
+
+
 func test_present_happens_once_and_can_be_taken_back() -> void:
 	var s := _scene()
 	var sparks := func() -> int: return s.world.find_children("*", "GPUParticles3D", false, false).size()

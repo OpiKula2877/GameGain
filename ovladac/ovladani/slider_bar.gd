@@ -19,7 +19,7 @@ var picture := "":
 	set(name):
 		if picture != name:
 			picture = name
-			_texture = Ui.picture(name).texture if name != "" else null
+			_texture = picture_of(name)
 			queue_redraw()
 
 var _texture: Texture2D

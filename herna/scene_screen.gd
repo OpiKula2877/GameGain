@@ -293,7 +293,7 @@ func show_rounds(view: Dictionary) -> void:
 	countdown(view.ready_in)
 
 
-## Vyhlášení: nápis, konfety, vítěz slaví a poražený svěsí hlavu. result = {winner} nebo {success}.
+## Vyhlášení: nápis, konfety, vítěz slaví a poražený svěsí hlavu. result = {winner}, {success} nebo {points}.
 ## Smí se volat s každým pohledem, proběhne jednou. Prázdný slovník vyhlášení uklidí před dalším kolem.
 func present(result: Dictionary, text := "") -> void:
 	if result == _outcome:
@@ -304,7 +304,7 @@ func present(result: Dictionary, text := "") -> void:
 		for p in pawns:
 			p.slump(false)
 		return
-	var together: bool = result.get("success", false)
+	var together: bool = result.get("success", result.get("points", 0) > 0)
 	var winner: int = result.get("winner", -1)
 	if result.has("winner"):
 		verdict(text if text != "" else ("Vítěz: %s" % _names[winner] if winner >= 0 else "Remíza!"),
