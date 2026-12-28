@@ -101,6 +101,7 @@ PC, pravidla minihry                          TELEFON
 ### Pravidla společná pro všechny nové hry
 
 - Na telefonu se nic nepíše. Obrázky mají přednost před textem.
+- Hry s joystickem se celé hrají s telefonem na šířku: joystick pod levým palcem, tlačítko pod pravým. Telefon se otočí už na obrazovce s pravidly. Hry na jeden palec a s mřížkou obrázků zůstávají na výšku. **[zadání 28. 12.]**
 - Nikde nejsou kvízové ani jiné otázky, na které se odpovídá. **[zadání 28. 12.]**
 - Jedna minihra trvá 20 až 60 sekund a má pevný časový strop. Skončí i tehdy, když se nikdo ničeho nedotkne.
 - V soubojích hrají oba zároveň, nikdo nečeká, až druhý dohraje.
