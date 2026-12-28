@@ -23,3 +23,7 @@ func _ready() -> void:
 	var scene: Node = load("res://%s/%s.tscn" % [role, role]).instantiate()
 	scene.net = net
 	add_child(scene)
+	if role == "herna":
+		# Zkušební hra s roboty si volbu obrazu nepamatuje.
+		add_child(load("res://herna/fullscreen.gd").new(
+				"" if OS.get_cmdline_user_args().has("--bot") else "user://obraz.cfg"))

@@ -12,6 +12,10 @@ Potřebujete PC s Windows 10 nebo 11 (64 bitů) a dva telefony s Androidem 7 neb
 4. V telefonech otevřete aplikaci Huliva. PC si najdou samy.
 5. Na PC myší nastavte délku hry, interval rvaček, strop potahů a handicap. Zbytek se ovládá telefony.
 
+### Celá obrazovka na PC
+
+Přepíná ji **F11** (nebo Alt+Enter) a tlačítko vpravo dole. **Esc** vrátí okno. Hra si poslední volbu pamatuje.
+
 ### Když se telefon nepřipojí
 
 - Opište do telefonu ruční adresu, kterou ukazuje PC. Je-li jich víc, zkuste je postupně, správná obvykle začíná `192.168.`.
