@@ -1,0 +1,10 @@
+# Netopýr s roztaženými křídly, rozpětí 1,7, čelem proti ose Y
+telo = oblo(0, 0, 0.42, 0.2, 0.18, 0.27, 40) | smooth_add(oblo(0, -0.03, 0.74, 0.19, 0.17, 0.17, 40), 0.06, voxel_size=0.014) | mat("srst_netopyr", color=(0.40, 0.24, 0.52), roughness=1)
+usi = union([cone(0.085, 0.015, 0.26, segs=22) | rot(0, k * 18, 0) | move(k * 0.13, 0, 0.95) for k in [-1, 1]]) | mat("srst_netopyr", color=(0.40, 0.24, 0.52), roughness=1)
+_kr = fillet2d([(0.1, 0.55), (0.42, 0.98), (0.72, 0.82), (0.86, 0.36), (0.68, 0.46), (0.55, 0.24), (0.4, 0.42), (0.28, 0.2), (0.1, 0.32)], r=0.03, segs=4)
+kridla = union([extrude2d([(k * p[0], p[1]) for p in _kr], -0.02, 0.03, plane="xz") for k in [-1, 1]]) | mat("kuze_blana", color=(0.62, 0.20, 0.42), roughness=0.6)
+prsty = union([koncetina([(k * 0.12, 0, 0.56), (k * 0.3, 0, 0.84), (k * 0.42, 0, 0.98)], 0.035, 0.022) for k in [-1, 1]] + [koncetina([(k * 0.42, 0, 0.97), (k * 0.6, -0.01, 0.7), (k * x, -0.01, z)], 0.022, 0.012) for k in [-1, 1] for (x, z) in [(0.84, 0.4), (0.56, 0.28)]]) | mat("srst_netopyr", color=(0.30, 0.17, 0.42), roughness=1)
+bile = oci(0.08, -0.16, 0.79, 0.06)
+zornice = zorna(0.08, -0.16, 0.79, 0.06)
+zuby = union([cone(0.022, 0.003, 0.075, segs=12) | rot(180, 0, 0) | move(k * 0.05, -0.195, 0.66) for k in [-1, 1]]) | mat("lak_zuby", color=(1, 0.98, 0.92), roughness=0.2)
+nohy = union([oblo(k * 0.08, -0.02, 0.15, 0.04, 0.05, 0.06, 18) for k in [-1, 1]]) | mat("kuze_blana", color=(0.62, 0.20, 0.42), roughness=0.6)

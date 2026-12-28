@@ -19,6 +19,8 @@ const THINGS := {
 	"cibule": ["pizza_cibule", 0.0, 1.05], "rajce": ["pizza_rajce", 0.0, 0.4], "okurka": ["pizza_okurka", 0.35, 0.7],
 	"klobasa": ["pizza_klobasa", -0.2, 0.9], "krevet": ["pizza_krevet", 0.25, 0.1], "knedlik": ["pizza_knedlik", 0.0, 0.3],
 	"ponozka": ["pizza_ponozka", 0.3, 0.15], "zuby": ["pizza_zuby", 0.3, 0.15],
+	"netopyr": ["skvrny_netopyr", 0.0, 0.0], "krab": ["skvrny_krab", 0.0, 0.1], "chobotnice": ["skvrny_chobotnice", 0.0, 0.05],
+	"lebka": ["skvrny_lebka", 0.0, 0.05], "motyl": ["skvrny_motyl", 0.0, 0.0], "pavouk": ["skvrny_pavouk", 0.0, 0.05],
 	"plamenak": ["plamenak_kruh", -0.9, 0.15, {"plamenak_krk": Vector3(0, 0.42, 0.72)}],
 }
 
