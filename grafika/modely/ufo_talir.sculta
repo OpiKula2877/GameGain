@@ -1,0 +1,10 @@
+# Létající talíř, poloměr 0,95, dno v z = 0, otevřený kokpit s kupolí. Pás s materiálem pole má barvu hráče
+trup = revolve([(0, 0.02), (0.3, 0.0), (0.42, 0.05), (0.9, 0.22), (0.95, 0.27), (0.9, 0.32), (0.52, 0.47), (0.5, 0.5), (0.44, 0.5), (0.42, 0.42), (0, 0.42)], segs=72) | mat("kov_trup", color=(0.74, 0.78, 0.88), metallic=0.8, roughness=0.35)
+pas = torus(0.9, 0.075, segs=72, rings=16, at=(0, 0, 0.27)) | scale(1, 1, 1.05) | mat("pole", color=(0.9, 0.9, 0.9), roughness=0.5)
+limec = torus(0.48, 0.045, segs=60, rings=14, at=(0, 0, 0.5)) | mat("pole", color=(0.9, 0.9, 0.9), roughness=0.5)
+svetla = union([sphere(0.06, segs=18, rings=12, at=(0.7 * cos(pi * i / 5), 0.7 * sin(pi * i / 5), 0.41)) for i in range(10)]) | mat("neon_svetla", color=(1.0, 0.92, 0.55), roughness=0.3, emissive=(1.0, 0.85, 0.4))
+tryska = cyl(0.27, 0.09, segs=48, at=(0, 0, 0.0)) | bevel(sharp, 0.02, segs=2) | mat("kov_tryska", color=(0.30, 0.30, 0.38), metallic=1, roughness=0.4)
+nyty = union([sphere(0.018, segs=10, rings=6, at=(0.56 * cos(pi * i / 8 + 0.2), 0.56 * sin(pi * i / 8 + 0.2), 0.462)) for i in range(16)]) | mat("kov_tryska", color=(0.30, 0.30, 0.38), metallic=1, roughness=0.4)
+zaplata = box(0.24, 0.16, 0.02) | bevel(all, 0.008, segs=2) | rot(0, 21, 0) | move(0.66, 0.0, 0.412) | rot(0, 0, -72) | mat("kov_zaplata", color=(0.85, 0.52, 0.28), metallic=0.8, roughness=0.5)
+antena = koncetina([(-0.4, 0.2, 0.48), (-0.5, 0.28, 0.7), (-0.56, 0.3, 0.85), (-0.62, 0.34, 0.95)], 0.016, 0.012) | mat("kov_tryska", color=(0.30, 0.30, 0.38), metallic=1, roughness=0.4)
+kulicka = sphere(0.05, segs=18, rings=12, at=(-0.62, 0.34, 0.97)) | mat("neon_antena", color=(1.0, 0.3, 0.3), roughness=0.3, emissive=(1.0, 0.2, 0.2))
