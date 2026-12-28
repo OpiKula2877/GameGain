@@ -67,7 +67,7 @@ func _update(view: Dictionary) -> void:
 		elif view.stun[p] <= 0.0 and pawns[p].down:
 			pawns[p].rise()
 	if view.over and view.gate < 0:
-		present({winner = -1 if view.at[0] == view.at[1] else (0 if view.at[0] > view.at[1] else 1)})
+		_time_up(-1 if view.at[0] == view.at[1] else (0 if view.at[0] > view.at[1] else 1), first)
 	elif view.gate >= 0 and _since_gate < 0.0:
 		_open_gate(view.gate)
 
@@ -106,6 +106,16 @@ func _open_gate(_winner: int) -> void:
 	travel(close[0], close[1], 1.0)
 	_gate.open()
 	cheer(3.0)
+
+
+## Čas vypršel. Kamera sjede k tomu, kdo je výš, nápis by ho jinak zakryl.
+func _time_up(winner: int, at_once: bool) -> void:
+	present({winner = winner})
+	if winner < 0 or _filming:
+		return
+	_filming = true
+	var spot := SkyStairs.place(winner, _steps, _view.at[winner])
+	travel(spot + Vector3(0, 1.7, 5.4), spot + Vector3(0, 1.1, 0), 0.01 if at_once else 0.9)
 
 
 func _tumble(p: int) -> void:

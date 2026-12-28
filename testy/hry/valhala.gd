@@ -26,10 +26,11 @@ func moments() -> Array:
 		_moment(_view([8, 13], {left = 33.0, stun = [0.5, 0.0], falls = [1, 0]}), 0.45),
 		_moment(_view([14, 44], {left = 20.0, falls = [1, 0]}), 2.4),
 		_moment(_view([66, 73], {left = 9.0, falls = [1, 0]}), 2.4),
+		# Vypršel čas. Musí být před bránou, otevřená už se nezavře.
+		_moment(_view([52, 47], {left = 0.0, falls = [1, 3], over = true}), 1.6),
 		_moment(_view([70, 80], {left = 7.0, falls = [1, 0], over = true, gate = 1}), 1.3),
 		_moment(_view([70, 80], {left = 7.0, falls = [1, 0], over = true, gate = 1}), 1.2),
-		_moment(_view([70, 80], {left = 7.0, falls = [1, 0], over = true, gate = 1}), 1.9),
-		_moment(_view([52, 47], {left = 0.0, falls = [1, 3], over = true}), 1.6)]
+		_moment(_view([70, 80], {left = 7.0, falls = [1, 0], over = true, gate = 1}), 1.9)]
 
 
 ## Telefon ví, kde stojí oba, ale ne vždycky, který z nich je ten jeho. Klepnutí pro cizí schod se zahodí.

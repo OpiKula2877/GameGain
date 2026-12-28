@@ -281,3 +281,20 @@ func test_stairs_match_the_sides() -> void:
 			var middle := SkyStairs.LANE * (-1.0 if p == 0 else 1.0)
 			ok(signf(SkyStairs.place(p, steps, k).x - middle) == (-1.0 if steps[k - 1] == "L" else 1.0), "schod %d" % k)
 	ok(SkyStairs.place(0, steps, 40).x < 0.0 and SkyStairs.place(1, steps, 40).x > 0.0)
+
+
+## Nápis s výsledkem je v horní třetině, vítěz musí stát pod ním, ať brána otevřela, nebo ne.
+func test_winner_on_time_stands_below_the_verdict() -> void:
+	for pair: Array in [[52, 47], [10, 70]]:
+		var v := _view({at = pair})
+		var s := _scene(v)
+		_play(s, v, 1.0)
+		v = v.merged({over = true, left = 0.0}, true)
+		s.show_view(v)
+		await tree.create_timer(1.3).timeout
+		var winner := s.pawns[0 if pair[0] > pair[1] else 1]
+		var screen := s.camera.get_viewport().get_visible_rect().size.y
+		var head := s.camera.unproject_position(winner.global_position + Vector3(0, 1.15, 0)).y / screen
+		var feet := s.camera.unproject_position(winner.global_position).y / screen
+		ok(head > 0.4 and feet < 0.95, "%s: vítěz je od %.2f do %.2f výšky" % [pair, head, feet])
+		s.queue_free()

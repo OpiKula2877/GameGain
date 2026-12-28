@@ -198,6 +198,10 @@ func test_joint_is_in_full_view_from_the_top() -> void:
 	var eye := map._camera.global_position
 	eq(world.between(eye, joint + Vector3(0, 5.0, 0.95)), "")
 	eq(world.between(eye, joint + Vector3(0, 3.0, 0.9)), "")
+	# Nahoře je titulek s vítězem, brko nesmí být schované za ním.
+	var screen := map.get_viewport().get_visible_rect().size.y
+	ok(map._camera.unproject_position(joint + Vector3(0, 5.3, 0)).y / screen > 0.335, "žhavý konec je pod titulkem")
+	ok(map._camera.unproject_position(map.pawn(0).position).y / screen < 0.92)
 	for p: Vector3 in [joint + Vector3(0, 5.3, 0), map.pawn(0).position, map.pawn(1).position]:
 		ok(map._camera.is_position_in_frustum(p), "%s je v záběru" % p)
 	map.queue_free()

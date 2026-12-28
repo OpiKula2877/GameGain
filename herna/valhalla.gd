@@ -6,8 +6,8 @@ extends BoardMap
 const EYE := Vector3(0, 2.7, 6.0)
 const AIM := Vector3(0, 0.95, 0)
 ## Nahoře kamera couvne, aby se vešla celá brána.
-const GATE_EYE := Vector3(0, 2.5, 9.6)
-const GATE_AIM := Vector3(0, 2.35, 0)
+const GATE_EYE := Vector3(0, 2.7, 11.4)
+const GATE_AIM := Vector3(0, 3.35, 0)
 const OVERVIEW_EYE := Vector3(0, 17.5, 25.5)
 const OVERVIEW_AIM := Vector3(0, 6.6, -4.0)
 const SWAY := 0.14
