@@ -1,0 +1,5 @@
+# Zásah: bílý cákanec o poloměru 0,6 s prohlubní v barvě hráče, leží v rovině z = 0
+_cip = [(0, 0.62, 0.15), (47, 0.5, 0.11), (88, 0.6, 0.13), (131, 0.52, 0.1), (178, 0.64, 0.14), (222, 0.48, 0.1), (268, 0.62, 0.13), (315, 0.52, 0.12)]
+cakanec = union([oblo(0, 0, 0, 0.4, 0.38, 0.09, 40)] + [koncetina([(0.2 * cos(a * pi / 180), 0.2 * sin(a * pi / 180), 0), (l * 0.6 * cos(a * pi / 180), l * 0.6 * sin(a * pi / 180), 0), (l * cos(a * pi / 180), l * sin(a * pi / 180), 0)], r * 0.8, r) | scale(1, 1, 0.42) for (a, l, r) in _cip]) | mat("lak_bila", color=(0.98, 0.97, 0.90), roughness=0.3)
+kapky = union([oblo(0.8 * cos(a), 0.8 * sin(a), 0, r, r, r * 0.45, 20) for (a, r) in [(0.4, 0.07), (1.9, 0.05), (3.5, 0.08), (5.0, 0.055)]]) | mat("lak_bila", color=(0.98, 0.97, 0.90), roughness=0.3)
+stred = oblo(0.02, 0, 0.06, 0.25, 0.23, 0.075, 32) | add(oblo(-0.24, 0.2, 0.05, 0.08, 0.07, 0.045, 20)) | add(oblo(0.25, -0.2, 0.05, 0.07, 0.08, 0.045, 20)) | mat("pole", color=(0.4, 0.5, 0.3), roughness=0.5)
