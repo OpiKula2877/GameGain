@@ -1,0 +1,8 @@
+# Postel s přehozem na zem, 1,7 x 2,3, výška 0,62. Hlava je u +Y
+prehoz = extrude2d(rect2d(1.7, 1.66, r=0.1, segs=6), 0.08, 0.62) | bevel(outer_rim, 0.07, segs=4) | move(0, -0.32, 0) | mat("latka_prehoz", color=(0.20, 0.40, 0.62), roughness=1)
+pruhy = union([extrude2d(rect2d(1.715, 0.15), 0.1, 0.625) | bevel(outer_rim, 0.06, segs=3) | move(0, y, 0) for y in [-0.86, -0.42, 0.02]]) | mat("latka_pruh", color=(0.98, 0.56, 0.36), roughness=1)
+matrace = box(1.62, 2.2, 0.32, at=(0, 0, 0.36)) | bevel(all, 0.07, segs=3) | mat("latka_matrace", color=(0.94, 0.92, 0.96), roughness=1)
+polstare = union([box(0.7, 0.5, 0.2) | bevel(all, 0.09, segs=4) | subsurf(1) | rot(14, 0, k * 6) | move(k * 0.38, 0.76, 0.62) for k in [-1, 1]]) | mat("latka_polstar", color=(1.0, 0.97, 0.92), roughness=1)
+celo = box(1.74, 0.1, 0.98, at=(0, 1.1, 0.52)) | bevel(sharp, 0.04, segs=3) | mat("drevo_celo", color=(0.56, 0.32, 0.20), roughness=0.6)
+nohy = union([cyl(0.05, 0.22, segs=14, at=(kx * 0.74, y, 0.11)) for kx in [-1, 1] for y in [-1.0, 1.0]]) | mat("drevo_celo", color=(0.56, 0.32, 0.20), roughness=0.6)
+hrbol = oblo(-0.3, -0.35, 0.58, 0.34, 0.72, 0.17, 36) | mat("latka_prehoz", color=(0.20, 0.40, 0.62), roughness=1)

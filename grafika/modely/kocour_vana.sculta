@@ -1,0 +1,6 @@
+# Vana 2,2 x 0,9, výška 0,62, plná pěny
+vana = extrude2d(rect2d(2.2, 0.9, r=0.36, segs=12), 0.08, 0.62) | cut(extrude2d(rect2d(1.98, 0.68, r=0.27, segs=12), 0.2, 1)) | bevel(outer_rim, 0.035, segs=3) | mat("lak_vana", color=(0.96, 0.97, 1.0), roughness=0.15)
+nozky = union([oblo(kx * 0.8, ky * 0.3, 0.06, 0.09, 0.09, 0.08, 20) for kx in [-1, 1] for ky in [-1, 1]]) | mat("kov_mosaz", color=(1.0, 0.72, 0.28), metallic=1, roughness=0.3)
+voda = extrude2d(rect2d(2.0, 0.7, r=0.28, segs=12), 0.4, 0.5) | mat("lak_voda", color=(0.30, 0.70, 0.90), roughness=0.05)
+pena = union([sphere(0.12 + 0.09 * rand(i), segs=18, rings=10, at=(-0.85 + 1.25 * rand(i + 40), -0.22 + 0.44 * rand(i + 80), 0.52)) for i in range(24)]) | mat("lak_pena", color=(0.98, 0.98, 1.0), roughness=0.5)
+kohout = koncetina([(0.98, 0, 0.6), (0.98, 0, 0.95), (0.8, 0, 0.98), (0.76, 0, 0.8)], 0.04, 0.034) | add(union([sphere(0.06, segs=18, rings=10, at=(0.98, k * 0.15, 0.72)) for k in [-1, 1]])) | add(cyl(0.025, 0.3, segs=12, axis=y, at=(0.98, 0, 0.72))) | mat("kov_mosaz", color=(1.0, 0.72, 0.28), metallic=1, roughness=0.3)

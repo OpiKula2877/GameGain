@@ -1,0 +1,4 @@
+# Plyšový kocouří ocas, kořen v počátku, míří dozadu (+Y) a nahoru
+ocas = koncetina([(0, 0, 0), (0, 0.42, -0.05), (0, 0.5, 0.42), (0.1, 0.38, 0.78)], 0.075, 0.07) | mat("pole", color=(1.0, 0.54, 0.24), roughness=1)
+spicka = oblo(0.095, 0.385, 0.77, 0.095, 0.095, 0.13, 26) | mat("srst_pruhy", color=(0.20, 0.14, 0.24), roughness=1)
+krouzky = union([torus(0.068, 0.022, segs=26, rings=10) | rot(a, 0, 0) | move(x, y, z) for (x, y, z, a) in [(0, 0.21, 0.02, 95), (0.005, 0.36, 0.17, 40), (0.02, 0.42, 0.36, 5), (0.05, 0.42, 0.54, -12)]]) | mat("srst_pruhy", color=(0.20, 0.14, 0.24), roughness=1)
