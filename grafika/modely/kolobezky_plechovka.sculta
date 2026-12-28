@@ -1,0 +1,7 @@
+# Energeťák, výška 0,62. Blesk je na obou stranách, ať je vidět i při otáčení
+telo = revolve([(0, 0.0), (0.15, 0.0), (0.18, 0.04), (0.18, 0.5), (0.145, 0.565), (0, 0.565)], segs=48) | mat("lak_plechovka", color=(0.20, 0.95, 0.42), roughness=0.25)
+pasy = union([cyl(0.184, 0.035, segs=48, at=(0, 0, z)) for z in [0.08, 0.46]]) | mat("lak_pas", color=(0.10, 0.08, 0.20), roughness=0.3)
+vicko = pipe(0.15, 0.125, 0.045, segs=44, at=(0, 0, 0.582)) | add(cyl(0.135, 0.02, segs=44, at=(0, 0, 0.572))) | mat("kov_vicko", color=(0.88, 0.90, 0.95), metallic=1, roughness=0.3)
+ocko = torus(0.04, 0.013, segs=22, rings=8) | scale(1, 1.4, 1) | move(0, -0.03, 0.595) | mat("kov_vicko", color=(0.88, 0.90, 0.95), metallic=1, roughness=0.3)
+_blesk = extrude2d([(0.03, 0.17), (-0.1, -0.03), (-0.01, -0.03), (-0.05, -0.18), (0.1, 0.05), (0.01, 0.05), (0.08, 0.17)], -0.2, 0.2, plane="xz") | move(0, 0, 0.27)
+blesk = _blesk | mat("neon_blesk", color=(1.0, 0.95, 0.3), roughness=0.3, emissive=(1.0, 0.85, 0.15))
