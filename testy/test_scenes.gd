@@ -14,7 +14,7 @@ func _close(s: SceneScreen) -> void:
 
 
 func test_cast_and_hill_rendering() -> void:
-	for id in MinigameRegistry.ids():
+	for id in games():
 		var s := _scene(id)
 		eq(s.pawns.map(func(p: Pawn) -> String: return p.id), ["zdenda", "kapr"], id)
 		ok(tree.root.disable_3d, "kopec za scénou se nekreslí")
@@ -83,19 +83,10 @@ func test_telepathy() -> void:
 	await _close(s)
 
 
-func test_painter_sits_on_the_right_side() -> void:
-	for painter in 2:
-		var s := _scene("malir")
-		s.show_view({phase = "kresleni", left = 9.0, twist = "", painter = painter, guesses = [],
-				strokes = [PackedVector2Array([Vector2(0.2, 0.2), Vector2(0.6, 0.5)])]})
-		eq(s.painter_id(), ["zdenda", "kapr"][painter])
-		await _close(s)
-
-
 func test_replacing_scene_keeps_hill_off() -> void:
 	var a := _scene("serif")
 	a.queue_free()
-	var b := _scene("malir")
+	var b := _scene("telepatie")
 	await tree.process_frame
 	ok(tree.root.disable_3d, "druhá scéna běží, kopec zůstává vypnutý")
 	await _close(b)

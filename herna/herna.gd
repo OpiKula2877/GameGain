@@ -10,7 +10,7 @@ var flow: GameFlow
 var _discovery: Discovery
 var _layer: CanvasLayer
 var _connect: ConnectScreen
-var _hill: Hill
+var _hill: BoardMap
 var _hud: Hud
 var _dice: DiceStage
 var _screen: Control
@@ -38,7 +38,7 @@ func _ready() -> void:
 	top_layer.add_child(_pause)
 	add_child(top_layer)
 	# Kopec na ukázku, ať je na co koukat, než se všichni připojí.
-	_hill = Hill.new(Board.generate(45, RandomNumberGenerator.new()))
+	_hill = BoardMap.create("kopec", Board.generate(45, RandomNumberGenerator.new()))
 	add_child(_hill)
 	_show_connect()
 	net.player_joined.connect(_on_joined)
@@ -176,7 +176,7 @@ func _begin(state: GameState) -> void:
 		_hud.queue_free()
 		_dice.queue_free()
 	_show(null)
-	_hill = Hill.new(state.board)
+	_hill = BoardMap.create("kopec", state.board)
 	add_child(_hill)
 	_dice = DiceStage.new()
 	_layer.add_child(_dice)

@@ -10,8 +10,10 @@ var memory := {}
 var handicap: Array[float] = [0.0, 0.0]
 
 
+## controls říká, čím se hra ovládá: joystick, tlacitko, podrzeni, svih, tah, naklon, vyber,
+## kolecko, posuvnik nebo klepani.
 func info() -> Dictionary:
-	return {id = "", title = "", kind = "duel", rules = ""}
+	return {id = "", title = "", kind = "duel", controls = [], rules = ""}
 
 
 func setup(ctx: Dictionary) -> void:

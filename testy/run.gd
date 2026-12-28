@@ -20,7 +20,7 @@ func _run() -> void:
 	var counter := ErrorCounter.new()
 	OS.add_logger(counter)
 	var args := OS.get_cmdline_user_args()
-	var filter := args[0] if args.size() > 0 else ""
+	var filter := args[0] if args.size() > 0 and not args[0].begins_with("--") else ""
 	var total := 0
 	var failed := 0
 	for file in DirAccess.get_files_at("res://testy"):

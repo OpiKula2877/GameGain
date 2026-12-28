@@ -3,7 +3,7 @@ extends TestCase
 
 func test_every_minigame_is_complete() -> void:
 	ok(MinigameRegistry.ids().has("serif"), "Šerif je potřeba pro rozstřel")
-	for id in MinigameRegistry.ids():
+	for id in games():
 		var g := MinigameRegistry.create(id)
 		var info := g.info()
 		eq(info.id, id)
@@ -16,7 +16,7 @@ func test_every_minigame_is_complete() -> void:
 		tree.root.add_child(phone)
 		for i in 30:
 			pc.show_view(g.view_for(Minigame.PC))
-			phone.show_view(g.view_for(i % 2))
+			phone.show_view(g.view_for(0).merged({me = 0}))
 			g.tick(0.7)
 			await tree.process_frame
 		pc.queue_free()

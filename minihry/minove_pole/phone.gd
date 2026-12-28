@@ -35,8 +35,7 @@ func _init() -> void:
 
 
 func show_view(view: Dictionary) -> void:
-	if view.phase == "kladeni" or view.phase == "hledani":
-		_me = 0 if view.has("mines_0") else 1
+	_me = view.me
 	_placing = view.phase == "kladeni"
 	var mines: Array = view["mines_%d" % _me]
 	var opened: Array = view["opened_%d" % _me]

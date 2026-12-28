@@ -23,6 +23,26 @@ static func label(text: String, size := 24, color := CREAM) -> Label:
 	return l
 
 
+## Nadpis písmem z neonových štítů.
+static func heading(text: String, size := 40, color := GOLD) -> Label:
+	var l := label(text, size, color)
+	l.add_theme_font_override("font", load("res://ui/pisma/Bungee-Regular.ttf"))
+	return l
+
+
+## Obrázek z ui/obrazky.
+static func picture(name: String, size := 64.0) -> TextureRect:
+	var t := TextureRect.new()
+	var path := "res://ui/obrazky/%s.webp" % name
+	if ResourceLoader.exists(path):
+		t.texture = load(path)
+	t.custom_minimum_size = Vector2(size, size)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
 static func box(color: Color, radius := 18, pad := 16) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = color

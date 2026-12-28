@@ -15,7 +15,7 @@ var _matches := 0
 
 
 func info() -> Dictionary:
-	return {id = "telepatie", title = "Telepatie", kind = "coop",
+	return {id = "telepatie", title = "Telepatie", kind = "coop", controls = ["vyber"],
 			rules = "Oba tajně vyberte stejnou odpověď. Nemluvit, nemrkat. Stačí 3 shody z 5."}
 
 

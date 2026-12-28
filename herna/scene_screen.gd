@@ -11,14 +11,10 @@ var game: Minigame
 var pawns: Array[Pawn] = []
 var world: Node3D
 var camera: Camera3D
+var hud: SceneHud
 
 var _cast: Array[String] = ["pepa", "bob"]
 var _names: Array[String] = ["Hráč 1", "Hráč 2"]
-var _title: Label
-var _title_box: PanelContainer
-var _note: Label
-var _note_box: PanelContainer
-var _corners: Array[Label] = []
 var _random := RandomNumberGenerator.new()
 var _shake := 0.0
 var _eye := Transform3D.IDENTITY
@@ -64,7 +60,8 @@ func _ready() -> void:
 	camera = Camera3D.new()
 	camera.fov = 42.0
 	world.add_child(camera)
-	_build_labels()
+	hud = SceneHud.new()
+	add_child(hud)
 	_build()
 
 
@@ -164,50 +161,25 @@ func spot(from: Vector3, to: Vector3, color: Color, energy: float, angle := 32.0
 # --- Popisky ---
 
 func title(text: String, color := Ui.GOLD) -> void:
-	_title.text = text
-	_title.add_theme_color_override("font_color", color)
-	_title_box.visible = text != ""
+	hud.title(text, color)
 
 
 func note(text: String, color := Ui.CREAM) -> void:
-	_note.text = text
-	_note.add_theme_color_override("font_color", color)
-	_note_box.visible = text != ""
+	hud.note(text, color)
 
 
 ## Jmenovka v rohu, pod jménem stav hráče.
 func corner(player: int, text: String) -> void:
-	_corners[player].text = "%s\n%s" % [_names[player], text]
-	_corners[player].get_parent_control().visible = true
+	hud.corner(player, _names[player], text)
 
 
-func _build_labels() -> void:
-	_title = Ui.label("", 40, Ui.GOLD)
-	_title.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_title_box = Ui.panel(_title, Color(Ui.NIGHT, 0.86), 14)
-	_title_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_title_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_title_box.offset_top = 16
-	_note = Ui.label("", 30)
-	_note.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_note_box = Ui.panel(_note, Color(Ui.NIGHT, 0.86), 14)
-	_note_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_note_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_note_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_note_box.offset_bottom = -18
-	for b: PanelContainer in [_title_box, _note_box]:
-		b.visible = false
-		add_child(b)
-	for p in 2:
-		var l := Ui.label("", 28, Ui.PLAYER[p])
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if p == 0 else HORIZONTAL_ALIGNMENT_RIGHT
-		l.autowrap_mode = TextServer.AUTOWRAP_OFF
-		var box := Ui.panel(l, Color(Ui.NIGHT, 0.86), 14)
-		box.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT if p == 0 else Control.PRESET_TOP_RIGHT)
-		box.grow_horizontal = Control.GROW_DIRECTION_END if p == 0 else Control.GROW_DIRECTION_BEGIN
-		box.offset_left = 18.0 if p == 0 else -18.0
-		box.offset_right = box.offset_left
-		box.offset_top = 16
-		box.visible = false
-		add_child(box)
-		_corners.append(l)
+func clock(left: float, total: float) -> void:
+	hud.clock(left, total)
+
+
+func score(player: int, points: int, need := 0) -> void:
+	hud.score(player, points, need)
+
+
+func verdict(text: String, color := Ui.GOLD) -> void:
+	hud.verdict(text, color)

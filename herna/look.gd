@@ -148,6 +148,32 @@ static func add_evening(parent: Node3D, fog := 0.0045) -> void:
 	parent.add_child(fill)
 
 
+## Noc ve městě: tmavá obloha, měsíc a tolik okolního světla, aby bylo všechno vidět.
+static func add_night(parent: Node3D, fog := 0.006) -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("151233")
+	env.sky = sky()
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("8f92d6")
+	env.ambient_light_energy = 0.75
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.fog_enabled = true
+	env.fog_light_color = Color("3a2f63")
+	env.fog_density = fog
+	_finish(env)
+	_add_environment(parent, env)
+	var moon := DirectionalLight3D.new()
+	moon.light_color = Color("b9c8ff")
+	moon.light_energy = 1.1
+	moon.light_angular_distance = 0.8
+	moon.shadow_enabled = true
+	moon.shadow_blur = 1.4
+	moon.directional_shadow_max_distance = 55.0
+	moon.look_at_from_position(Vector3(-0.5, 0.8, 0.45), Vector3.ZERO)
+	parent.add_child(moon)
+
+
 ## Uvnitř: tmavé pozadí, slabé okolní světlo. Lampy si přidá scéna.
 static func add_indoor(parent: Node3D, ambient: Color, energy := 0.4) -> void:
 	var env := Environment.new()

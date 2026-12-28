@@ -33,7 +33,7 @@ Projekt je v Godotu 4.8 (GDScript). Jeden projekt má dvě role: na PC se spust�
 | `herna/` | obrazovka PC a 3D kopec |
 | `ovladac/` | obrazovky telefonu |
 | `minihry/<id>/` | `logic.gd`, `phone.gd`, `pc.gd` |
-| `data/` | texty, slova, otázky, figurky |
+| `data/` | texty, otázky, figurky |
 | `assets/` | modely (GLB) a textury (WebP), jen pro PC |
 | `grafika/` | zdroje modelů pro Scultu a generátor textur |
 | `testy/` | testy, robot `play.gd` a snímky scén `ukazka.gd`, `ukazka_miniher.gd` |
@@ -69,4 +69,4 @@ Povrch modelu určuje začátek názvu materiálu: `drevo_dvere` dostane texturu
 
 Každá minihra má na PC vlastní 3D scénu. Základ (kamera, figurky hráčů, titulek, jmenovky, konfety) je v `herna/scene_screen.gd`, scéna sama v `minihry/*/pc.gd`: `_build()` ji postaví a `_update(view)` do ní promítne stav hry.
 
-Nová minihra: složka se třemi skripty podle `core/minigame.gd` a její id v `minihry/registry.gd`.
+Nová minihra: složka `minihry/<id>/` se třemi skripty podle `core/minigame.gd` a vzorek `testy/hry/<id>.gd`. Do seznamu se zařadí sama.
