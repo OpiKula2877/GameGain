@@ -1,0 +1,17 @@
+# Pojízdný kontejner na odpad, 2,7 x 2,0, výška 1,15, vnitřek je otevřený. Tlačí se od +Y, jede proti ose Y
+_ven = [(0.24, rect2d(2.2, 1.5, r=0.12)), (0.7, rect2d(2.5, 1.76, r=0.12)), (1.12, rect2d(2.66, 1.92, r=0.12))]
+_dov = [(0.36, rect2d(2.02, 1.32, r=0.1)), (0.72, rect2d(2.32, 1.58, r=0.1)), (1.3, rect2d(2.52, 1.78, r=0.1))]
+vana = loft(_ven) | cut(loft(_dov)) | mat("kov_kontejner", color=(0.16, 0.62, 0.34), metallic=0.2, roughness=0.5)
+dno = box(2.04, 1.34, 0.05, at=(0, 0, 0.42)) | mat("lak_dno", color=(0.05, 0.06, 0.08), roughness=0.9)
+zebra = union([extrude2d(fillet2d([(-0.05, 0), (0.05, 0), (0.05, 0.8), (-0.05, 0.8)], r=0.015, segs=2), -0.05, 0.05, plane="xz") | rot(-10 * k, 0, 0) | move(x, k * 0.79, 0.27) for x in [-0.95, -0.35, 0.35, 0.95] for k in [-1, 1]]) | mat("kov_zebra", color=(0.10, 0.46, 0.26), metallic=0.2, roughness=0.5)
+lem = box(2.84, 2.1, 0.12, at=(0, 0, 1.12)) | cut(box(2.5, 1.76, 1, at=(0, 0, 1.1))) | bevel(sharp, 0.035, segs=3) | mat("kov_lem", color=(0.98, 0.80, 0.14), metallic=0.2, roughness=0.5)
+srafy = union([box(0.16, 0.03, 0.125) | rot(0, 0, 0) | move(-1.2 + 0.4 * i, k * 1.045, 1.12) for i in range(7) for k in [-1, 1]] + [box(0.03, 0.16, 0.125, at=(k * 1.415, -0.8 + 0.4 * i, 1.12)) for i in range(5) for k in [-1, 1]]) | mat("lak_sraf", color=(0.08, 0.07, 0.09), roughness=0.5)
+viko = union([box(1.3, 0.07, 1.1) | bevel(sharp, 0.03, segs=3) | rot(-16, 0, 0) | move(x, 1.2, 1.66) for x in [-0.68, 0.68]]) | mat("guma_viko", color=(0.12, 0.40, 0.24), roughness=0.55)
+panty = union([cyl(0.045, 0.34, segs=16, axis="x", at=(x, 1.06, 1.17)) for x in [-0.95, -0.4, 0.4, 0.95]]) | mat("kov_ocel", color=(0.55, 0.56, 0.62), metallic=1, roughness=0.45)
+kola = union([cyl(0.17, 0.12, segs=30, axis="x", at=(x, y, 0.17)) | bevel(all, 0.03, segs=3) for x in [-0.88, 0.88] for y in [-0.52, 0.52]]) | mat("guma_kolo", color=(0.06, 0.06, 0.07), roughness=0.8)
+vidlice = union([box(0.05, 0.12, 0.24, at=(x + k * 0.085, y, 0.24)) for x in [-0.88, 0.88] for y in [-0.52, 0.52] for k in [-1, 1]]) | mat("kov_ocel", color=(0.55, 0.56, 0.62), metallic=1, roughness=0.45)
+madlo = koncetina([(-0.8, 0.98, 0.8), (-0.8, 1.42, 0.86), (0.8, 1.42, 0.86), (0.8, 0.98, 0.8)], 0.045, 0.045) | mat("kov_lem", color=(0.98, 0.80, 0.14), metallic=0.2, roughness=0.5)
+majak = cyl(0.11, 0.06, segs=26, at=(1.33, 0.95, 1.2)) | mat("guma_kolo", color=(0.06, 0.06, 0.07), roughness=0.8)
+svetlo = oblo(1.33, 0.95, 1.3, 0.1, 0.1, 0.13, 28) | mat("lampion_majak", color=(1.0, 0.55, 0.10), roughness=0.2, emissive=(1.0, 0.45, 0.05))
+krysa = oblo(-0.75, -0.96, 0.62, 0.17, 0.03, 0.17, 30) | mat("lak_bila", color=(0.97, 0.96, 0.90), roughness=0.5)
+sipka = union([box(0.06, 0.03, 0.2, at=(-0.75, -0.985, 0.6)), extrude2d([(-0.11, 0), (0.11, 0), (0, -0.12)], -0.015, 0.015, plane="xz") | move(-0.75, -0.985, 0.55)]) | mat("lak_sipka", color=(0.12, 0.50, 0.28), roughness=0.5)

@@ -1,0 +1,7 @@
+# Křeslo doktora, šířka 1,5, sedák ve výšce 0,62, čelem proti ose Y
+_b = (0.12, 0.38, 0.34)
+sedak = box(0.98, 0.98, 0.34) | bevel(all, 0.12, segs=5) | move(0, -0.06, 0.47) | mat("latka_kreslo", color=_b, roughness=0.9)
+operadlo = box(1.1, 0.34, 1.35) | bevel(all, 0.15, segs=5) | rot(-10, 0, 0) | move(0, 0.46, 1.06) | mat("latka_kreslo", color=_b, roughness=0.9)
+bocnice = union([box(0.3, 1.1, 0.62) | bevel(all, 0.13, segs=5) | move(k * 0.6, -0.02, 0.62) for k in [-1, 1]]) | mat("latka_kreslo", color=(0.10, 0.32, 0.29), roughness=0.9)
+knofliky = union([sphere(0.04, segs=16, rings=10, at=(x, 0.29 + 0.176 * (z - 1.06) , z)) for (x, z) in [(-0.25, 1.4), (0.25, 1.4), (0, 1.15)]]) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.3)
+nohy = union([cone(0.04, 0.07, 0.36, segs=18, at=(x, y, 0.18)) for x in [-0.52, 0.52] for y in [-0.42, 0.42]]) | mat("drevo_nohy", color=(0.30, 0.15, 0.08), roughness=0.6)

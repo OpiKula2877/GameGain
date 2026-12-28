@@ -1,0 +1,2 @@
+# Kulaté prkýnko s držadlem dopředu, poloměr 1,55
+deska = cyl(1.55, 0.1, segs=72, at=(0, 0, 0.05)) | add(box(0.42, 0.75, 0.1, at=(0, -1.75, 0.05))) | cut(cyl(0.09, 0.4, segs=22, at=(0, -1.95, 0.05))) | bevel(sharp, 0.025, segs=3) | mat("drevo_prkenko", color=(0.72, 0.46, 0.24), roughness=0.7)

@@ -1,0 +1,6 @@
+# Umělý chrup, šířka 0,9
+_luk = [(0.34 * cos(pi * i / 9), -0.36 * sin(pi * i / 9)) for i in range(10)]
+dasne = union([sweep(circle2d(0.1, segs=20), [(p[0], p[1] + 0.12, z) for p in _luk], cap="round") for z in [0.12]]) | add(sweep(circle2d(0.1, segs=20), [(p[0], p[1] + 0.12, 0) for p in _luk], cap="round") | rot(-26, 0, 0) | move(0, 0.1, 0.56)) | mat("lak_dasne", color=(0.96, 0.40, 0.48), roughness=0.2)
+_z = union([box(0.09, 0.07, 0.16) | bevel(all, 0.024, segs=3) | rot(0, 0, 90 - 180 * i / 9) | move(0.385 * cos(pi * i / 9), -0.41 * sin(pi * i / 9) + 0.12, 0) for i in range(10)])
+dolni = _z | move(0, 0, 0.23) | mat("lak_zuby", color=(1.0, 0.98, 0.90), roughness=0.15)
+horni = _z | move(0, 0, -0.1) | rot(-26, 0, 0) | move(0, 0.1, 0.56) | mat("lak_zuby", color=(1.0, 0.98, 0.90), roughness=0.15)

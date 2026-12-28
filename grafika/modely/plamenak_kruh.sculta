@@ -1,0 +1,10 @@
+# Nafukovací plameňák bez krku: kruh, křídla a ocas. Poloměr 1, střed trubky ve výšce 0,3, předek proti ose Y
+kruh = torus(0.7, 0.3, segs=64, rings=28) | scale(1, 1.08, 1) | move(0, 0, 0.3) | mat("guma_plamenak", color=(1.0, 0.36, 0.56), roughness=0.22)
+svary = torus(0.7, 0.304, segs=64, rings=28) | scale(1, 1.08, 1) | intersect(box(3, 3, 0.022)) | move(0, 0, 0.3) | mat("guma_svar", color=(0.82, 0.16, 0.38), roughness=0.3)
+# Pruhy v barvě hráče
+_pruh = torus(0.7, 0.312, segs=64, rings=28) | scale(1, 1.08, 1) | move(0, 0, 0.3)
+pruhy = _pruh | intersect(union([box(0.26, 1.2, 1.2, at=(0, 0.75, 0.3)) | rot(0, 0, a) for a in [58, 122, 180, 238, 302]])) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.4)
+def _kridlo(k) = union([oblo(0, 0.1 + 0.17 * i, 0.12 * i, 0.09, 0.32 - 0.05 * i, 0.15 - 0.022 * i, 32) for i in range(3)]) | rot(0, k * 14, k * -10) | move(k * 0.86, -0.12, 0.5)
+kridla = union([_kridlo(-1), _kridlo(1)]) | mat("guma_kridla", color=(1.0, 0.20, 0.42), roughness=0.25)
+ocas = union([oblo(0, 0.12, 0.13, 0.1, 0.13, 0.22, 26) | rot(-34, 0, 0) | rot(0, 24 * i, 0) | move(0.07 * i, 0.88, 0.42) for i in [-1, 0, 1]]) | mat("guma_kridla", color=(1.0, 0.20, 0.42), roughness=0.25)
+ventil = cyl(0.05, 0.12, segs=20, at=(0.5, 0.68, 0.6)) | add(cyl(0.075, 0.03, segs=20, at=(0.5, 0.68, 0.57))) | mat("lak_ventil", color=(0.96, 0.95, 0.9), roughness=0.35)

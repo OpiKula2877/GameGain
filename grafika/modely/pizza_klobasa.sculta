@@ -1,0 +1,4 @@
+# Klobása, délka 1
+klobasa = sweep(circle2d(0.15, segs=30), bezier([(-0.4, 0.18, 0.16), (-0.26, -0.22, 0.16), (0.26, -0.22, 0.16), (0.4, 0.18, 0.16)], segs=24), scales=[0.92, 1.0, 0.92], cap="round") | mat("lak_klobasa", color=(0.66, 0.20, 0.09), roughness=0.25)
+zarezy = union([oblo(0, 0, 0, 0.022, 0.085, 0.022, 16) | rot(0, 0, a) | move(x, y, 0.305) for (x, y, a) in [(-0.26, -0.03, 60), (-0.1, -0.11, 25), (0.1, -0.11, -10), (0.26, -0.03, -40)]]) | mat("kuze_zarez", color=(0.95, 0.58, 0.32), roughness=0.5)
+konce = union([oblo(k * 0.425, 0.31, 0.17, 0.045, 0.06, 0.045, 18) for k in [-1, 1]]) | mat("lak_konec", color=(0.44, 0.12, 0.06), roughness=0.4)

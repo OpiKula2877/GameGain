@@ -404,7 +404,7 @@ func test_scene_opened_in_the_middle_shows_the_truth() -> void:
 	eq(s._cellar._drops.keys(), [Vector2i(6, 0)])
 	eq(s._cellar._things[Vector2i(4, 0)].get_meta("decor"), "petardy_trubka")
 	eq(s._shake, 0.0, "staré rány obrazovkou netřesou")
-	ok(s.pawns[1].position.distance_to(Vector3(4, 0, 0)) < 0.5)
+	ok(s.pawns[1].position.distance_to(Vector3(4, 0, 0)) < 0.05, "figurka stojí rovnou na místě, nedojíždí ze startu")
 	_wait(1.0)
 	s.show_view(_pc())
 	ok(not s.pawns[0].down)

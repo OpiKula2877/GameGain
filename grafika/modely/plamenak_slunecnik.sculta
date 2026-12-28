@@ -1,0 +1,9 @@
+# Slunečník, výška 2,3, průměr 2,4. Pruhy „pole“ se přebarvují
+_platno = revolve([(0, 2.2), (0.5, 2.08), (0.95, 1.84), (1.2, 1.6), (1.17, 1.585), (0.92, 1.79), (0.48, 2.03), (0, 2.15)], segs=64)
+svetle = _platno | mat("latka_svetla", color=(1.0, 0.96, 0.86), roughness=0.9)
+_vrch = revolve([(0, 2.215), (0.5, 2.095), (0.955, 1.852), (1.212, 1.6), (1.18, 1.575), (0.92, 1.78), (0.48, 2.02), (0, 2.14)], segs=64)
+barevne = union([_vrch | intersect(extrude2d([(0.1, -0.0414), (1.5, -0.6213), (1.5, 0.6213), (0.1, 0.0414)], 1.4, 2.4) | rot(0, 0, 90 * i)) for i in range(4)]) | mat("pole", color=(0.95, 0.25, 0.25), roughness=0.9)
+trasne = union([oblo(1.165 * cos(2 * pi * i / 32), 1.165 * sin(2 * pi * i / 32), 1.57, 0.085, 0.085, 0.075, 14) for i in range(32)]) | mat("latka_svetla", color=(1.0, 0.96, 0.86), roughness=0.9)
+tyc = cyl(0.035, 2.2, segs=18, at=(0, 0, 1.1)) | mat("drevo_tyc", color=(0.80, 0.62, 0.40), roughness=0.6)
+spicka = sphere(0.06, segs=20, rings=12, at=(0, 0, 2.24)) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.3)
+pata = cyl(0.3, 0.12, segs=36, at=(0, 0, 0.06)) | bevel(sharp, 0.03, segs=3) | mat("beton_pata", color=(0.66, 0.64, 0.62), roughness=0.9)

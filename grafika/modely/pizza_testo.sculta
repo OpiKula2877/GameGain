@@ -1,0 +1,8 @@
+# Pizza bez přísad: těsto, rajčata a roztavený sýr. Poloměr 1,25, povrch ve výšce 0,16
+_n = 72
+def _okraj(r, v, f) = [((r + v * sin(5 * a * 2 * pi / _n + f) + v * 0.6 * cos(9 * a * 2 * pi / _n)) * cos(a * 2 * pi / _n), (r + v * sin(5 * a * 2 * pi / _n + f) + v * 0.6 * cos(9 * a * 2 * pi / _n)) * sin(a * 2 * pi / _n)) for a in range(_n)]
+testo = extrude2d(_okraj(1.2, 0.02, 0), 0, 0.1) | mat("korek_testo", color=(0.98, 0.72, 0.38), roughness=0.9)
+okraj = union([oblo(1.13 * cos(2 * pi * i / 22), 1.13 * sin(2 * pi * i / 22), 0.11, 0.2, 0.2, 0.115 + 0.018 * (i % 3), 20) for i in range(22)]) | mat("korek_okraj", color=(0.96, 0.62, 0.26), roughness=0.9)
+omacka = extrude2d(_okraj(1.03, 0.03, 1.2), 0.08, 0.135) | bevel(sharp, 0.012, segs=2) | mat("lak_omacka", color=(0.85, 0.13, 0.05), roughness=0.3)
+syr = extrude2d(_okraj(0.93, 0.055, 2.4), 0.1, 0.165) | bevel(sharp, 0.016, segs=3) | mat("lak_syr", color=(1.0, 0.80, 0.32), roughness=0.35)
+bubliny = union([oblo(r * cos(a), r * sin(a), 0.16, s, s, 0.02, 22) for (r, a, s) in [(0.3, 0.4, 0.13), (0.62, 1.5, 0.1), (0.2, 2.8, 0.09), (0.7, 3.4, 0.13), (0.55, 4.4, 0.08), (0.74, 5.4, 0.1), (0.42, 5.9, 0.07), (0.8, 2.3, 0.07)]]) | mat("lak_bublina", color=(0.95, 0.56, 0.14), roughness=0.4)

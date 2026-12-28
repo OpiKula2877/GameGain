@@ -1,0 +1,6 @@
+# Šlapací pumpa, měch do výšky 0,3. Počátek uprostřed dole, hadice vede dozadu
+spodek = cyl(0.36, 0.06, segs=48, at=(0, 0, 0.03)) | bevel(sharp, 0.018, segs=3) | mat("lak_spodek", color=(0.16, 0.18, 0.30), roughness=0.4)
+mech = revolve([(0, 0.05), (0.31, 0.05), (0.345, 0.08), (0.295, 0.115), (0.33, 0.145), (0.28, 0.18), (0.305, 0.21), (0.24, 0.245), (0, 0.25)], segs=48) | smooth(50) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.6)
+stupatko = cyl(0.235, 0.05, segs=44, at=(0, 0, 0.27)) | bevel(sharp, 0.016, segs=3) | mat("guma_stupatko", color=(0.98, 0.84, 0.22), roughness=0.5)
+ryhy = union([box(0.34 - 0.05 * abs(i), 0.024, 0.016, at=(0, 0.062 * i, 0.298)) for i in range(-2, 3)]) | mat("lak_spodek", color=(0.16, 0.18, 0.30), roughness=0.4)
+hrdlo = cyl(0.06, 0.14, segs=22, axis=y, at=(0, 0.38, 0.08)) | mat("kov_ocel", color=(0.72, 0.74, 0.80), metallic=1, roughness=0.3)

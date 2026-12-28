@@ -60,6 +60,9 @@ func _wall(at: Vector3, size: Vector3) -> void:
 func _update(view: Dictionary) -> void:
 	show_rounds(view)
 	for p in 2:
+		# Scéna postavená uprostřed hry začne rovnou pravdou, figurka nedojíždí ze startu.
+		if _view.is_empty():
+			pawns[p].position = CellarView.place(view.pos[p])
 		if news("hits%d" % p, view.hits[p]):
 			_hurt(p, view)
 		if news("found%d" % p, view.found[p]):

@@ -1,0 +1,12 @@
+# Velký nákupní vozík z plastu v barvě hráče, předek míří proti ose Y. Dno koše je ve výšce 0.42, uvnitř je místo na mince
+_vnejsi = extrude2d(fillet2d([(-1.0, 1.0, 0.05), (-0.82, 0.36, 0.09), (0.3, 0.36, 0.09), (0.36, 1.08, 0.05)], segs=5), -0.56, 0.56, plane="yz")
+_vnitrni = extrude2d(fillet2d([(-0.95, 1.3, 0.02), (-0.75, 0.42, 0.07), (0.24, 0.42, 0.07), (0.30, 1.3, 0.02)], segs=4), -0.5, 0.5, plane="yz")
+_bok = union([box(2, 0.1, 0.3, at=(0, -0.62 + 0.2 * i, 0.67)) for i in range(5)])
+_celo = union([box(0.1, 0.5, 0.26, at=(-0.36 + 0.18 * i, -0.9, 0.68)) for i in range(5)])
+kos = _vnejsi | cut(_vnitrni) | cut(_bok) | cut(_celo) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.5)
+lem = tube([(-0.55, 0.36, 1.09), (0.55, 0.36, 1.09), (0.55, -1.0, 1.01), (-0.55, -1.0, 1.01), (-0.55, 0.36, 1.09)], r=0.045) | mat("lak_lem", color=(0.98, 0.95, 0.88), roughness=0.35)
+ram = union([tube([(k * 0.46, 0.44, 1.14), (k * 0.46, 0.3, 0.34), (k * 0.46, 0.34, 0.2), (k * 0.4, -0.74, 0.2)], r=0.035) for k in [-1, 1]] + [tube([(-0.44, 0.34, 0.2), (0.44, 0.34, 0.2)], r=0.03), tube([(-0.4, -0.72, 0.2), (0.4, -0.72, 0.2)], r=0.03)]) | mat("kov_chrom", color=(0.84, 0.85, 0.92), metallic=1, roughness=0.3)
+madlo = koncetina([(-0.54, 0.5, 1.17), (0, 0.5, 1.17), (0.54, 0.5, 1.17)], 0.06, 0.06) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.5)
+cedulka = box(0.42, 0.04, 0.2) | bevel(all, 0.015, segs=2) | rot(16, 0, 0) | move(0, -0.945, 0.7) | mat("papir_cedulka", color=(0.98, 0.95, 0.86), roughness=0.6)
+_kolo = union([torus(0.1, 0.055, segs=30, rings=12) | rot(0, 90, 0), cyl(0.08, 0.07, segs=24, axis="x")])
+kola = union([_kolo | move(x, y, 0.15) for x in [-0.44, 0.44] for y in [-0.7, 0.36]]) | mat("guma_kolo", color=(0.10, 0.09, 0.13), roughness=0.8)

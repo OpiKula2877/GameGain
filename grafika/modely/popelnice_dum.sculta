@@ -1,0 +1,11 @@
+# Zadní průčelí domu s balkonovými dveřmi, 16 široké a 8,4 vysoké, čelo v rovině y = 0. Podlahy balkonů jsou v z = 2,4
+_ox = [-6.6, 6.6]
+_hx = [-6.6, -3.0, 0, 3.0, 6.6]
+telo = box(16, 1.2, 8.4, at=(0, 0.6, 4.2)) | cut(union([box(1.5, 0.8, 2.0, at=(x, 0, 3.4)) for x in [-3, 3]] + [box(1.3, 0.8, 1.2, at=(x, 0, 3.7)) for x in _ox] + [box(1.3, 0.8, 1.2, at=(x, 0, 6.6)) for x in _hx] + [box(1.1, 0.8, 1.2, at=(0, 0, 3.7))])) | mat("omitka", color=(0.93, 0.76, 0.50), roughness=0.9)
+sokl = box(16.1, 0.16, 1.5, at=(0, -0.02, 0.75)) | mat("cihly", color=(0.70, 0.38, 0.30), roughness=0.9)
+rimsa = union([box(16.1, 0.3, 0.16, at=(0, -0.06, 5.35)), box(16.3, 0.6, 0.26, at=(0, 0, 8.4))]) | bevel(sharp, 0.03, segs=2) | mat("omitka_rimsa", color=(0.98, 0.93, 0.82), roughness=0.85)
+pokoje = union([box(1.6, 0.05, 2.1, at=(x, 0.36, 3.4)) for x in [-3, 3]] + [box(1.4, 0.05, 1.3, at=(x, 0.36, 6.6)) for x in [-3.0, 6.6]] + [box(1.4, 0.05, 1.3, at=(-6.6, 0.36, 3.7))]) | mat("okno_teple", color=(1.0, 0.74, 0.38), roughness=0.5, emissive=(0.8, 0.46, 0.14))
+tma = union([box(1.4, 0.05, 1.3, at=(x, 0.36, 6.6)) for x in [-6.6, 0, 3.0]] + [box(1.4, 0.05, 1.3, at=(6.6, 0.36, 3.7)), box(1.2, 0.05, 1.3, at=(0, 0.36, 3.7))]) | mat("lak_sklo", color=(0.08, 0.10, 0.20), roughness=0.1)
+ramy = union([box(1.7, 0.14, 2.14, at=(x, -0.02, 3.42)) | cut(box(1.46, 1, 1.96, at=(x, 0, 3.4))) for x in [-3, 3]] + [box(1.46, 0.14, 1.36, at=(x, -0.02, z)) | cut(box(1.26, 1, 1.16, at=(x, 0, z))) for (x, z) in [(-6.6, 3.7), (6.6, 3.7)] + [(x, 6.6) for x in _hx]] + [box(1.26, 0.14, 1.36, at=(0, -0.02, 3.7)) | cut(box(1.06, 1, 1.16, at=(0, 0, 3.7)))] + [box(0.06, 0.06, 1.9, at=(x, 0.2, 3.4)) for x in [-3, 3]] + [box(0.06, 0.06, 1.2, at=(x, 0.2, 6.6)) for x in _hx]) | mat("omitka_ram", color=(0.98, 0.96, 0.90), roughness=0.5)
+zavesy = union([box(0.36, 0.05, 1.9, at=(x + k * 0.54, 0.28, 3.4)) for x in [-3, 3] for k in [-1, 1]]) | mat("latka_zaves", color=(0.86, 0.30, 0.34), roughness=0.95)
+okapy = union([cyl(0.08, 8.2, segs=18, at=(k * 4.95, -0.1, 4.1)) for k in [-1, 1]]) | mat("kov_okap", color=(0.62, 0.64, 0.70), metallic=1, roughness=0.5)
