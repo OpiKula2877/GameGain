@@ -1,0 +1,11 @@
+# Betonový stůl na pinec, deska 7,2 x 3,4 podél osy X, výška 0,95. Rohy už něco pamatují
+_deska = fillet2d([(-3.6, -1.7), (3.6, -1.7), (3.6, 1.7), (-3.6, 1.7)], r=0.16, segs=6)
+deska = extrude2d(_deska, 0.76, 0.93) | cut(union([oblo(3.62, -1.72, 0.94, 0.26, 0.2, 0.12, 18), oblo(-3.64, 1.0, 0.95, 0.12, 0.26, 0.1, 18), oblo(-1.5, -1.74, 0.95, 0.3, 0.09, 0.08, 18), oblo(2.0, 1.75, 0.95, 0.22, 0.1, 0.09, 18)])) | mat("beton_deska", color=(0.80, 0.74, 0.66), roughness=0.95)
+natery = extrude2d(fillet2d([(-3.42, -1.52), (3.42, -1.52), (3.42, 1.52), (-3.42, 1.52)], r=0.05, segs=3), 0.925, 0.942) | cut(union([oblo(3.52, -1.62, 0.94, 0.3, 0.26, 0.2, 18), oblo(-1.5, -1.62, 0.95, 0.34, 0.16, 0.1, 18)])) | mat("omitka_nater", color=(0.10, 0.42, 0.36), roughness=0.75)
+cary = union([box(6.7, 0.07, 0.012, at=(0, 0, 0.944))] + [box(6.7, 0.07, 0.012, at=(0, k * 1.42, 0.944)) for k in [-1, 1]] + [box(0.07, 2.9, 0.012, at=(k * 3.32, 0, 0.944)) for k in [-1, 1]]) | cut(union([oblo(3.52, -1.62, 0.94, 0.3, 0.26, 0.2, 18), oblo(-1.5, -1.62, 0.95, 0.34, 0.16, 0.1, 18)])) | mat("omitka_cara", color=(0.98, 0.95, 0.86), roughness=0.8)
+nohy = union([extrude2d(fillet2d([(-1.25, 0), (1.25, 0), (0.85, 0.78), (-0.85, 0.78)], r=0.05, segs=3), -0.2, 0.2, plane="yz") | move(k * 2.3, 0, 0) for k in [-1, 1]]) | mat("beton_noha", color=(0.66, 0.60, 0.56), roughness=0.95)
+patky = union([box(0.9, 2.9, 0.1, at=(k * 2.3, 0, 0.05)) for k in [-1, 1]]) | bevel(sharp, 0.03, segs=2) | mat("beton_noha", color=(0.66, 0.60, 0.56), roughness=0.95)
+# Síťka z děrovaného plechu
+sit = box(0.035, 3.5, 0.26, at=(0, 0, 1.09)) | cut(union([box(0.2, 0.13, 0.055, at=(0, -1.6 + 0.2 * i + 0.1 * (j % 2), 1.035 + 0.085 * j)) for i in range(17) for j in range(2)])) | mat("kov_sit", color=(0.86, 0.88, 0.92), metallic=1, roughness=0.45)
+lem = union([box(0.075, 3.62, 0.055, at=(0, 0, 1.225))] + [box(0.09, 0.09, 0.36, at=(0, k * 1.77, 1.07)) for k in [-1, 1]]) | bevel(sharp, 0.015, segs=2) | mat("lak_lem", color=(0.96, 0.94, 0.90), roughness=0.4)
+objimky = union([box(0.22, 0.13, 0.26, at=(0, k * 1.75, 0.86)) for k in [-1, 1]]) | bevel(sharp, 0.02, segs=2) | mat("lak_objimka", color=(0.86, 0.24, 0.16), roughness=0.45)

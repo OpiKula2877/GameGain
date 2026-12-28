@@ -1,0 +1,4 @@
+# Pingpongový míček, poloměr 0,5
+koule = sphere(0.5, segs=48, rings=28) | mat("lak_micek", color=(1.0, 0.97, 0.88), roughness=0.35)
+spoj = torus(0.495, 0.018, segs=60, rings=8) | rot(20, 0, 0) | mat("lak_spoj", color=(0.96, 0.52, 0.20), roughness=0.4)
+hvezda = union([oblo(0, -0.485, 0.0, 0.1, 0.03, 0.1, 18), oblo(0, 0.485, 0.0, 0.1, 0.03, 0.1, 18)]) | mat("lak_spoj", color=(0.96, 0.52, 0.20), roughness=0.4)

@@ -30,6 +30,7 @@ const THINGS := {
 	"trafacka": ["trafacka", 0.4, 0.25], "zastavka": ["zastavka", 0.3, 0.2], "prolezacka": ["prolezacka", 0.35, 0.2], "budka": ["budka", 0.35, 0.2],
 	"automat": ["automat", 0.4, 0.15], "michacka": ["michacka", 0.45, 0.2], "chata": ["chata", 0.4, 0.25], "bar": ["bar", 0.35, 0.25],
 	"hodiny": ["sraz_hodiny", 0.35, 0.1], "pomnik": ["sraz_pomnik", 0.3, 0.12],
+	"palka_0": ["pinec_palka", 0.35, 0.1, 0], "palka_1": ["pinec_palka", -0.35, 0.1, 1],
 }
 
 
