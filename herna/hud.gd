@@ -121,7 +121,7 @@ func show_title(text: String, color := Ui.CREAM) -> void:
 	_title.add_theme_color_override("font_color", color)
 	var long := text.length() > LONG_TITLE
 	_title.add_theme_font_override("font", ThemeDB.fallback_font if long else Ui.sign_font())
-	(_title as FitLabel).text_size = 30 if long else (42 if text.length() < 26 else 34)
+	(_title as FitLabel).text_size = 30 if long else (42 if text.length() < 23 else 34)
 	_title_box.add_theme_stylebox_override("panel", Ui.neon(color if color != Ui.CREAM else Ui.NEON, Color(Ui.NIGHT, 0.92), 24))
 	_title_box.visible = text != ""
 	if fresh and text != "":

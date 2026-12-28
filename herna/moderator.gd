@@ -4,8 +4,11 @@ class_name Moderator
 var _last := {}
 
 
-func line(key: String, player: String, opponent: String) -> String:
+## Když má událost na dané mapě vlastní hlášky (klíč „vrchol_valhala“), vezmou se ty.
+func line(key: String, player: String, opponent: String, map := "") -> String:
 	var all: Dictionary = Data.read("moderator")
+	if all.has("%s_%s" % [key, map]):
+		key = "%s_%s" % [key, map]
 	if not all.has(key):
 		return ""
 	var list: Array = all[key]

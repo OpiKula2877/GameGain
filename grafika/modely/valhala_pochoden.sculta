@@ -1,0 +1,10 @@
+# Vikingská pochodeň na kamenném podstavci, výška 2,1. Plamen je samostatný díl, ve hře se vlní
+podstavec = union([box(0.5, 0.5, 0.18, at=(0, 0, 0.09)) | bevel(all, 0.04, segs=2), box(0.36, 0.36, 0.2, at=(0, 0, 0.26)) | bevel(all, 0.04, segs=2)]) | mat("beton_pata", color=(0.52, 0.58, 0.68), roughness=0.9)
+drik = sweep(circle2d(0.07, segs=16), [(0, 0, 0.3), (0.01, 0, 0.8), (-0.01, 0, 1.4)], scales=[1.15, 1, 1.1], cap="flat") | mat("drevo_tmave", color=(0.40, 0.24, 0.14), roughness=0.85)
+objimky = union([torus(0.085, 0.026, segs=24, rings=10, at=(0, 0, z)) for z in [0.42, 0.9, 1.3]]) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
+kos = revolve([(0, 1.34), (0.11, 1.34), (0.24, 1.46), (0.29, 1.62), (0.25, 1.62), (0.2, 1.5), (0, 1.46)], segs=32) | mat("kov_kos", color=(0.34, 0.36, 0.44), metallic=1, roughness=0.5)
+trny = union([cone(0.035, 0.006, 0.17, segs=10, at=(0.28 * cos(i * pi / 3), 0.28 * sin(i * pi / 3), 1.69)) for i in range(6)]) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
+uhli = union([icosphere(0.085, subdiv=2, at=(0.12 * cos(i * 1.26), 0.12 * sin(i * 1.26), 1.58)) for i in range(5)]) | mat("zar", color=(1.0, 0.32, 0.05), roughness=0.9, emissive=(1.0, 0.28, 0.03))
+def _jazyk(x, y, h, r, s) = revolve([(0, 0), (r * 0.75, 0.04 * h), (r, 0.22 * h), (r * 0.72, 0.5 * h), (r * 0.3, 0.8 * h), (0, h)], segs=24) | deform("bend", axis=z, angle=s, subdivs=0) | move(x, y, 1.56)
+plamen = union([_jazyk(0, 0, 0.58, 0.17, 14), _jazyk(0.09, -0.03, 0.40, 0.11, -20), _jazyk(-0.09, 0.02, 0.44, 0.11, 24)]) | mat("lampion_plamen", color=(1.0, 0.50, 0.12), roughness=0.9, emissive=(1.0, 0.42, 0.06))
+jadro = _jazyk(0, -0.09, 0.34, 0.1, 8) | mat("lampion_jadro", color=(1.0, 0.86, 0.45), roughness=0.9, emissive=(1.0, 0.80, 0.30))

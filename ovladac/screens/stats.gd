@@ -33,7 +33,7 @@ func _build() -> void:
 
 
 func show_view(view: Dictionary) -> void:
-	_title.text = "Král kopce!" if view.won else "Pro dnešek dole."
+	_title.text = view.get("king", "Král kopce") + "!" if view.won else "Pro dnešek dole."
 	_title.add_theme_color_override("font_color", Ui.GOLD if view.won else Ui.MUTED)
 	for key: String in _numbers:
 		_numbers[key].text = str(view[key])

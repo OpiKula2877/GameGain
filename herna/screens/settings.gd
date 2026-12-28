@@ -9,6 +9,7 @@ signal resume
 const MAPS: Array[Dictionary] = [
 	{id = "sidliste", name = "Sídliště po půlnoci", image = "mapa_sidliste", rule = "Kdo má na konci víc Palic, vyhrává"},
 	{id = "kopec", name = "Kopec", image = "mapa_kopec", rule = "Totéž, jen na čerstvém vzduchu"},
+	{id = "valhala", name = "Schody do Valhaly", image = "mapa_valhala", rule = "První nahoře vyhrává celou partii"},
 ]
 const CARD_HEIGHT := 222.0
 

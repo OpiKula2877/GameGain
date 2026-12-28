@@ -116,9 +116,6 @@ func _pc() -> void:
 		return c
 	await _pc_shot("pripojeni_pc", connect)
 	await _pc_shot("nastaveni", func() -> Control: return SettingsScreen.new(true))
-	# Třetí karta zatím nemá mapu, fotí se jen kvůli rozvržení.
-	await _pc_shot("nastaveni_tri_mapy", func() -> Control: return SettingsScreen.new(true, (SettingsScreen.MAPS as Array) + [
-			{id = "valhala", name = "Schody do Valhaly", image = "mapa_valhala", rule = "První na vrcholu vyhrává celou partii"}]))
 	await _pc_shot("figurky_pc", func() -> Control: return PawnsScreen.new(), func(c: PawnsScreen) -> void: c.refresh(s))
 	for spec: Array in [["mapa", "Hraje Trpaslík Zdenda", Ui.PLAYER[0], "Šestka. Statistika se omlouvá."],
 			["mapa_stanek", "Trpaslík Zdenda u stánku: do Palice chybí 5", Ui.PLAYER[0], "Na dluh? Tady? Obchodník taky není z cukru."],

@@ -1,0 +1,5 @@
+# Skalní blok pod schodištěm, asi 3 x 2,4 x 2,6, nahoře sníh
+_blok = icosphere(1, subdiv=4) | scale(1.5, 1.15, 1.5) | deform("noise", amount=0.55, scale=1.1, octaves=4, seed=33)
+skala = _blok | cut(box(8, 8, 2, at=(0, 0, -2.2))) | smooth(34) | mat("skala_blok", color=(0.44, 0.50, 0.62), roughness=0.95)
+_mez = revolve([(0, -3), (3, -3)] + [(3 - 0.3 * i, 0.86) for i in range(11)], segs=40) | deform("noise", amount=0.5, scale=1.8, octaves=3, seed=5)
+snih = _blok | scale(1.015) | cut(_mez) | smooth(40) | mat("omitka_snih", color=(0.88, 0.94, 1.0), roughness=0.9)

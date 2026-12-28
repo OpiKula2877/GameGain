@@ -1,0 +1,7 @@
+# Políčko Valhaly: položený vikingský štít se zlatým lemem. Plocha pole a runy kolem dostanou barvu ve hře
+lub = revolve([(0, 0), (0.6, 0), (0.63, 0.03), (0.63, 0.11), (0.6, 0.14), (0, 0.14)], segs=56) | mat("drevo_stit", color=(0.44, 0.27, 0.16), roughness=0.8)
+lem = torus(0.6, 0.042, segs=56, rings=12, at=(0, 0, 0.135)) | mat("kov_zlato", color=(1.0, 0.72, 0.24), metallic=1, roughness=0.3)
+plocha = revolve([(0, 0.1), (0.475, 0.1), (0.475, 0.155), (0.455, 0.172), (0, 0.18)], segs=56) | mat("pole", color=(1, 1, 1), roughness=0.45)
+_runa = [box(0.02, 0.07, 0.03), box(0.02, 0.05, 0.03) | rot(0, 0, 40) | move(0.022, 0.016, 0)]
+runy = union([(_runa[j] | move(0, -0.518, 0.148) | rot(0, 0, 22.5 * i + 11)) for i in range(16) for j in [0, 1] if i % 2 == 0 or j == 0]) | mat("krouzek", color=(1, 1, 1), roughness=0.4)
+nyty = union([oblo(0.6 * cos(i * pi / 4), 0.6 * sin(i * pi / 4), 0.17, 0.045, 0.045, 0.03, 14) for i in range(8)]) | mat("kov_ocel", color=(0.78, 0.84, 0.92), metallic=1, roughness=0.3)

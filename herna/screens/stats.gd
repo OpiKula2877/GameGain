@@ -1,6 +1,6 @@
 class_name StatsScreen
 extends PcScreen
-## Konec večera: kdo je Král kopce a co to koho stálo.
+## Konec večera: kdo vyhrál a co to koho stálo.
 
 const ROWS := [["palice", "Palice", "clubs"], ["mince", "Prachy na konci", "money"], ["mince", "Vyděláno", "earned"],
 		["mince", "Utraceno", "spent"], ["fajfka", "Vyhrané minihry", "wins"], ["brko", "Hozené potahy", "puffs"]]
@@ -8,7 +8,7 @@ const ROWS := [["palice", "Palice", "clubs"], ["mince", "Prachy na konci", "mone
 
 func _init(s: GameState, winner: int) -> void:
 	super(1120.0, 0.66)
-	column.add_child(Ui.sign("KRÁL KOPCE", 104, Ui.GOLD))
+	column.add_child(Ui.sign(MapKing.title(s.settings.get("map", "")).to_upper(), 104, Ui.GOLD))
 	var body := Ui.row(40)
 	column.add_child(body)
 	var king := Ui.column(12)
