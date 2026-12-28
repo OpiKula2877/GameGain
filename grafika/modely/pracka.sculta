@@ -1,0 +1,10 @@
+# Stará pračka, která se rozhodla odejít. Výška 1,2
+skrin = box(1.0, 0.85, 1.12, at=(0, 0, 0.62)) | bevel(all, 0.06, segs=4) | mat("lak_bila", color=(0.94, 0.95, 0.96), roughness=0.25)
+panel = box(0.94, 0.03, 0.2, at=(0, -0.43, 1.05)) | bevel(all, 0.012, segs=2) | mat("lak_panel", color=(0.30, 0.42, 0.62), roughness=0.3)
+knofliky = union([cyl(0.055, 0.05, segs=24, axis=y, at=(x, -0.46, 1.05)) for x in [0.12, 0.26, 0.4]]) | mat("lak_knoflik", color=(0.98, 0.72, 0.18), roughness=0.3)
+prihradka = box(0.32, 0.03, 0.11, at=(-0.28, -0.445, 1.05)) | bevel(all, 0.01, segs=2) | mat("lak_bila", color=(0.94, 0.95, 0.96), roughness=0.25)
+obruc = torus(0.33, 0.055, segs=48, rings=14) | rot(90, 0, 0) | move(0, -0.45, 0.56) | mat("kov_chrom", color=(0.82, 0.84, 0.88), metallic=1, roughness=0.15)
+buben = oblo(0, -0.42, 0.56, 0.31, 0.06, 0.31, 40) | mat("lak_voda", color=(0.16, 0.42, 0.66), roughness=0.08)
+pena = union([oblo(-0.13, -0.47, 0.42, 0.09, 0.03, 0.07, 18), oblo(0.03, -0.475, 0.39, 0.1, 0.03, 0.08, 18), oblo(0.17, -0.465, 0.44, 0.08, 0.03, 0.06, 18)]) | mat("lak_pena", color=(1, 1, 1), roughness=0.4)
+ponozka = koncetina([(-0.12, -0.48, 0.7), (-0.05, -0.485, 0.62), (0.05, -0.485, 0.62), (0.12, -0.48, 0.7)], 0.05, 0.05) | mat("latka_ponozka", color=(0.92, 0.25, 0.30), roughness=1)
+nozky = union([cyl(0.05, 0.08, segs=16, at=(x, y, 0.04)) for x in [-0.4, 0.4] for y in [-0.32, 0.32]]) | mat("guma_nozky", color=(0.1, 0.1, 0.12), roughness=0.8)

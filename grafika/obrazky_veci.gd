@@ -1,0 +1,101 @@
+extends SceneTree
+## Vyrenderuje věci do ui/obrazky/vec_<id>.webp jako samolepky s bílým okrajem, 192 × 192.
+## Telefon nemá přístup k assets/, proto potřebuje hotové obrázky.
+## godot --path . -s grafika/obrazky_veci.gd [-- --jen=kaktus,houba]
+
+const SIDE := 192
+const BORDER := 5
+
+## id: [model, natočení doleva a doprava, pohled shora]
+const THINGS := {
+	"kaktus": ["kaktus", 0.3, 0.15], "houba": ["houba", 0.3, 0.2], "palice": ["palice", 0.5, 0.15], "kapr": ["kapr", 0.35, 0.1],
+	"mina": ["mina", 0.4, 0.45], "revolver": ["revolver", 1.35, 0.15], "lucerna": ["lucerna", 0.3, 0.1], "strom": ["strom", 0.0, 0.1],
+	"gauc": ["gauc", 0.45, 0.3], "kachna": ["kachna", 0.75, 0.2], "sud": ["sud", 0.2, 0.3], "cednik": ["cednik", 0.4, 0.25],
+	"paleta": ["paleta", 0.3, 0.3], "konopi": ["konopi", 0.0, 0.1], "mince": ["mince", 0.4, 0.2], "trpaslik": ["trpaslik", 0.35, 0.1],
+	"krava": ["krava", 0.75, 0.15], "pracka": ["pracka", 0.45, 0.2], "raketa": ["raketa", 0.35, 0.1], "zachod": ["zachod_misa", 0.6, 0.3],
+}
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	var only := Main.option(OS.get_cmdline_user_args(), "jen", "").split(",", false)
+	await process_frame
+	DirAccess.make_dir_recursive_absolute("res://ui/obrazky")
+	for id: String in THINGS:
+		if only.is_empty() or only.has(id):
+			await _render(id, THINGS[id])
+	quit()
+
+
+func _render(id: String, spec: Array) -> void:
+	var view := SubViewport.new()
+	view.own_world_3d = true
+	view.transparent_bg = true
+	view.size = Vector2i.ONE * SIDE * 4
+	view.msaa_3d = Viewport.MSAA_4X
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(view)
+	var env := WorldEnvironment.new()
+	env.environment = Look.studio()
+	env.environment.ambient_light_energy = 0.8
+	view.add_child(env)
+	for spec_light: Array in [[Vector3(-0.6, 0.9, 1.0), Color("fff0dc"), 1.9], [Vector3(0.9, 0.3, 0.5), Color("bcd0ff"), 0.7]]:
+		var sun := DirectionalLight3D.new()
+		sun.light_color = spec_light[1]
+		sun.light_energy = spec_light[2]
+		sun.look_at_from_position(spec_light[0], Vector3.ZERO)
+		view.add_child(sun)
+	var stand := Node3D.new()
+	view.add_child(stand)
+	var model := Look.add(stand, spec[0], Vector3.ZERO, spec[1])
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	view.add_child(camera)
+	_frame(camera, model, spec[2])
+	for i in 4:
+		await process_frame
+	await RenderingServer.frame_post_draw
+	var image := view.get_texture().get_image()
+	image.resize(SIDE, SIDE, Image.INTERPOLATE_LANCZOS)
+	var path := "res://ui/obrazky/vec_%s.webp" % id
+	_sticker(image).save_webp(path, true, 0.85)
+	print("%s: %.1f kB" % [id, FileAccess.get_file_as_bytes(path).size() / 1024.0])
+	view.queue_free()
+
+
+## Kamera tak, aby model vyplnil obrázek a zbylo místo na okraj.
+func _frame(camera: Camera3D, model: Node3D, pitch: float) -> void:
+	camera.basis = Basis(Vector3.RIGHT, -pitch)
+	var low := Vector2.INF
+	var high := -Vector2.INF
+	for m: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		var points: PackedVector3Array = m.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for i in range(0, points.size(), 3):
+			var p := camera.basis.inverse() * (m.global_transform * points[i])
+			low = low.min(Vector2(p.x, p.y))
+			high = high.max(Vector2(p.x, p.y))
+	var middle := (low + high) / 2.0
+	camera.position = camera.basis * Vector3(middle.x, middle.y, 20.0)
+	camera.size = maxf(high.x - low.x, high.y - low.y) * SIDE / (SIDE - BORDER * 2.0 - 6.0)
+
+
+## Bílý okraj jako u samolepky, na tmavém telefonu je pak vidět i tmavá věc.
+func _sticker(image: Image) -> Image:
+	var out := Image.create_empty(SIDE, SIDE, false, Image.FORMAT_RGBA8)
+	for y in SIDE:
+		for x in SIDE:
+			var c := image.get_pixel(x, y)
+			var near := 0.0
+			if c.a < 0.99:
+				for dy in range(-BORDER, BORDER + 1):
+					for dx in range(-BORDER, BORDER + 1):
+						var far := sqrt(dx * dx + dy * dy)
+						if far <= BORDER + 0.5 and x + dx >= 0 and x + dx < SIDE and y + dy >= 0 and y + dy < SIDE:
+							near = maxf(near, image.get_pixel(x + dx, y + dy).a * clampf(BORDER + 0.5 - far, 0.0, 1.0))
+			var paper := Color("fff6e4")
+			var a := maxf(c.a, near)
+			out.set_pixel(x, y, Color(paper.lerp(c, c.a), a) if a > 0.0 else Color(paper, 0.0))
+	return out
