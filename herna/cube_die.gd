@@ -1,9 +1,11 @@
 class_name CubeDie
 extends Node3D
-## Obyčejná kostka 1 až 6. Hozené číslo skončí čelem ke kameře.
+## Obyčejná kostka 1 až 6. Platí číslo nahoře.
 
 signal landed
 
+## Polovina hrany.
+const HALF := 0.655
 const NORMALS: Array[Vector3] = [Vector3.BACK, Vector3.UP, Vector3.RIGHT, Vector3.LEFT,
 		Vector3.DOWN, Vector3.FORWARD]
 const PIPS := {
@@ -18,11 +20,11 @@ const PIPS := {
 
 static func basis_for(value: int) -> Basis:
 	var n := NORMALS[value - 1]
-	if n == Vector3.BACK:
+	if n == Vector3.UP:
 		return Basis.IDENTITY
-	if n == Vector3.FORWARD:
-		return Basis(Vector3.UP, PI)
-	return Basis(Quaternion(n, Vector3.BACK))
+	if n == Vector3.DOWN:
+		return Basis(Vector3.RIGHT, PI)
+	return Basis(Quaternion(n, Vector3.UP))
 
 
 func _init() -> void:
@@ -53,8 +55,7 @@ func _add(mesh: Mesh, where: Transform3D, color: Color) -> void:
 
 
 func roll_to(value: int) -> void:
-	var tilt := Quaternion(Vector3.RIGHT, 0.25) * Quaternion(Vector3.UP, -0.3)
-	var goal := tilt * Quaternion(basis_for(value))
+	var goal := Quaternion(Vector3.UP, -0.3) * Quaternion(basis_for(value))
 	var tween := create_tween()
 	tween.tween_method(_tumble.bind(goal), 0.0, 1.0, 1.1)
 	tween.finished.connect(func(): landed.emit())
@@ -63,4 +64,21 @@ func roll_to(value: int) -> void:
 func _tumble(t: float, goal: Quaternion) -> void:
 	var left := pow(1.0 - t, 2.0)
 	quaternion = Quaternion(Vector3(0.7, 0.5, 0.4).normalized(), left * 18.0) * goal
-	position = Vector3(-left * 3.0, absf(sin(t * PI * 2.0)) * (1.0 - t) * 1.6, 0)
+	# Nejnižší roh leží vždycky na podložce nebo nad ní.
+	var reach := HALF * (absf(basis.x.y) + absf(basis.y.y) + absf(basis.z.y))
+	position = Vector3(-left * 3.0, reach + floor_y() + absf(sin(t * PI * 2.0)) * (1.0 - t) * 1.6, 0)
+
+
+func highlight(_value: int) -> void:
+	pass
+
+
+func floor_y() -> float:
+	return -HALF
+
+
+func corners() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for i in 8:
+		out.append(Vector3(1 if i & 1 else -1, 1 if i & 2 else -1, 1 if i & 4 else -1) * HALF)
+	return out

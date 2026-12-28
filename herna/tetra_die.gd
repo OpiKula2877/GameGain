@@ -58,4 +58,25 @@ func roll_to(value: int) -> void:
 func _tumble(t: float, goal: Quaternion) -> void:
 	var left := pow(1.0 - t, 2.0)
 	quaternion = Quaternion(Vector3(1, 0.3, 0.6).normalized(), left * 22.0) * goal
-	position = Vector3(left * 3.0, absf(sin(t * PI * 3.0)) * (1.0 - t) * 1.8, 0)
+	var low := 0.0
+	for v in VERTICES:
+		low = minf(low, (basis * v).y)
+	position = Vector3(left * 3.0, floor_y() - low + absf(sin(t * PI * 3.0)) * (1.0 - t) * 1.8, 0)
+
+
+## Platné číslo u horního vrcholu zezlátne a ostatní vyblednou.
+func highlight(value: int) -> void:
+	for l: Label3D in find_children("*", "Label3D", true, false):
+		var on := l.text == str(value)
+		l.modulate = Ui.GOLD if on else Color(Ui.NIGHT, 0.25)
+		l.outline_modulate = Ui.NIGHT
+		l.outline_size = 26 if on else 0
+		l.scale = Vector3.ONE * (1.35 if on else 0.8)
+
+
+func floor_y() -> float:
+	return VERTICES[1].y
+
+
+func corners() -> Array[Vector3]:
+	return VERTICES
