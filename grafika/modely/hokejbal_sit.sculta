@@ -1,0 +1,10 @@
+# Síť branky s koštětem místo břevna. Čára je v počátku, síť jde do hloubky 0,95 po ose X, šířka 3 po ose Y
+def _bod(y, t) = (0.04 + 0.95 * (t ** 1.6), y, 1.06 * (1 - t ** 2.2) + 0.02)
+_ys = [-1.2 + 0.24 * i for i in range(11)]
+svisle = union([tube([_bod(y, j / 8) for j in range(9)], r=0.015) for y in _ys]) | mat("latka_sit", color=(0.96, 0.95, 0.92), roughness=0.9)
+vodorovne = union([tube([_bod(-1.2, j / 8), _bod(0, j / 8), _bod(1.2, j / 8)], r=0.015) for j in range(1, 9)]) | mat("latka_sit", color=(0.96, 0.95, 0.92), roughness=0.9)
+boky = union([tube([(0.05, y, z), (0.04 + 0.95 * ((1 - z / 1.08) ** 0.46) ** 1.6, y, z)], r=0.013) for y in [-1.2, 1.2] for z in [0.14, 0.34, 0.54, 0.74, 0.9]] + [tube([(x, y, 0.02), (x, y, 1.06 * (1 - (x / 0.99) ** 1.375))], r=0.013) for y in [-1.2, 1.2] for x in [0.2, 0.42, 0.64]]) | mat("latka_sit", color=(0.96, 0.95, 0.92), roughness=0.9)
+nasada = tube([(0, -1.95, 1.13), (0, 1.72, 1.13)], r=0.045) | mat("drevo_nasada", color=(0.86, 0.62, 0.34), roughness=0.7)
+pruhy = union([cyl(0.052, 0.3, segs=20, axis="y", at=(0, y, 1.13)) for y in [-1.0, -0.4, 0.2, 0.8]]) | mat("lak_pruh", color=(0.92, 0.18, 0.16), roughness=0.4)
+hlava = box(0.12, 0.16, 0.34, at=(0, 1.72, 1.13)) | bevel(all, 0.03, segs=3) | mat("lak_hlava", color=(0.16, 0.40, 0.66), roughness=0.4)
+stetiny = union([koncetina([(0.0, 1.78, 1.13 + 0.05 * i), (0.01, 1.92, 1.13 + 0.062 * i), (0.02, 2.06, 1.13 + 0.074 * i)], 0.036, 0.026) for i in range(-3, 4)]) | mat("vlasy_stetiny", color=(0.94, 0.78, 0.36), roughness=0.9)
