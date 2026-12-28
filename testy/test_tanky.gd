@@ -102,6 +102,12 @@ func test_own_shot_is_harmless() -> void:
 	ok(_pc().shots[0].pos.x > 2.5, "střela se vrátila a proletěla vlastním tankem")
 
 
+func test_every_number_of_bounces_has_its_own_color() -> void:
+	var colors := range(9).map(func(left: int) -> Color: return BounceColors.of(left))
+	for i in 9:
+		eq(colors.find(colors[i]), i, "%d odrazů vypadá jako %d" % [i, colors.find(colors[i])])
+
+
 func test_bounces_grow_with_time() -> void:
 	_open_field(Vector2(1, 1), Vector2(12, 6))
 	var seen := []

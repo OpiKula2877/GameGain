@@ -227,7 +227,7 @@ func _crash(view: Dictionary) -> void:
 	var middle: Vector2 = (view.birds[0] + view.birds[1]) / 2.0
 	var at := Vector3(middle.x, NaletBird.FLY + 0.6, middle.y)
 	Look.burst(world, at, [Color("8f9dc4"), Color.WHITE, Color("2c2c40")] as Array[Color], 34, 4.2, 0.17, false, 1.4)
-	pop(at + Vector3(0, 0.5, 0), ["VRKÚ!", "KŘÁP!", "PEŘÍ!"].pick_random(), Ui.CREAM, 0.7)
+	pop(at + Vector3(0, 0.5, 0), ["VRKÚ!", "KŘÁP!", "PEŘÍ!"][_random.randi() % 3], Ui.CREAM, 0.7)
 	shake(0.4)
 	for b in _birds:
 		b.jolt(-0.5)

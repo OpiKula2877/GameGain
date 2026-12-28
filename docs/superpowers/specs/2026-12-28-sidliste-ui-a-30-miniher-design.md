@@ -124,7 +124,7 @@ Volí se tajně a bez mluvení. PC ukáže obě volby najednou. Mluvení hra neh
 
 | # | Hra (`id`) | Co dělají telefony | Co ukazuje PC | Úspěch | Pojistka proti dohodě |
 |---|---|---|---|---|---|
-| 1 | **Garáže** (`garaze`) | Každý zvolí jednu z 8 garáží podle obrázku na vratech. Zvolené se pak zavřou, takže výběr ubývá | Řada garáží, vrata se otevřou a v každé čeká jiný nesmysl | 2 shody z 5 | Náhodné obrázky a na každém telefonu jiné pořadí |
+| 1 | **Garáže** (`garaze`) | Každý zvolí jednu z 8 garáží podle obrázku na vratech. Zvolené se pak zavřou, takže výběr ubývá | Řada garáží, vrata se otevřou a v každé čeká jiný nesmysl | 2 shody ze 4 | Náhodné obrázky a na každém telefonu jiné pořadí |
 | 2 | **Půlnoční pizza** (`pizza`) | Každý vybere 3 z 8 přísad | Dvě pizzy se složí přes sebe | 4 společné přísady z 9 za 3 pizzy | Pokaždé jiných 8 přísad, jiné pořadí na telefonech |
 | 3 | **Kde se sejdem?** (`sraz`) | Každý píchne prstem do mapy sídliště s místy na obrázcích | Figurky vyrazí na svá místa a hledají se | 2 setkání ze 3 | Mapa se mění a každý telefon ji má jinak natočenou |
 | 4 | **Stejný taneček** (`tanecek`) | 10× švihni nahoru, dolů, vlevo nebo vpravo. Doba bliká na PC a telefon ji zavibruje | Figurky tančí na dvoře, po každé době je vidět, co kdo udělal | 6 shod z 10 | V každé době je jeden směr zakázaný a poslední pohyb se nesmí opakovat |

@@ -81,10 +81,14 @@ func news(key: String, value: Variant) -> bool:
 	return fresh
 
 
-## Nadpis a skóre pro hry postavené na Rounds: odpočet, povel a výsledek kola z pohledu hráče.
-func say_rounds(view: Dictionary, go: String, below := "") -> void:
+func show_score(view: Dictionary) -> void:
 	if _score:
 		_score.show_score(me, view.scores, view.need)
+
+
+## Nadpis a skóre pro hry postavené na Rounds: odpočet, povel a výsledek kola z pohledu hráče.
+func say_rounds(view: Dictionary, go: String, below := "") -> void:
+	show_score(view)
 	if view.phase == "konec" or (view.phase == "ukaz" and view.rounds == 1):
 		var lead: int = signi(view.scores[me] - view.scores[1 - me])
 		say(["Prohra", "Remíza", "Výhra!"][lead + 1], ["Příště to dopadne jinak. Asi.", "Nikdo nic, všichni stejně.", "Nech si to podepsat."][lead + 1],
