@@ -1,0 +1,7 @@
+# Brko s dýmem, ikona potahů. Leží šikmo, žhavým koncem nahoru.
+def _osa(t) = t | rot(0, 48, 0) | move(-0.3, 0, 0.12)
+filtr = _osa(cyl(0.085, 0.2, segs=40, at=(0, 0, 0.1)) | bevel(sharp, 0.012, segs=3)) | mat("korek", color=(0.86, 0.55, 0.24), roughness=0.85)
+prouzek = _osa(pipe(0.092, 0.075, 0.022, segs=40, at=(0, 0, 0.2))) | mat("kov_zlato", color=(1.0, 0.74, 0.22), metallic=1, roughness=0.3)
+telo = _osa(revolve([(0, 0.2), (0.087, 0.2), (0.1, 0.4), (0.122, 0.68), (0.112, 0.7), (0, 0.7)], segs=48) | deform("noise", amount=0.006, scale=12, octaves=2, seed=4) | smooth(60)) | mat("papir", color=(0.97, 0.94, 0.87), roughness=0.9)
+zar = _osa(revolve([(0, 0.68), (0.12, 0.68), (0.126, 0.71), (0.11, 0.75), (0.06, 0.79), (0, 0.8)], segs=40) | deform("noise", amount=0.014, scale=14, octaves=3, seed=2)) | mat("zar", color=(1.0, 0.30, 0.04), roughness=0.9, emissive=(1.0, 0.30, 0.03))
+dym = union([icosphere(r, subdiv=3, at=(x, 0.03, z)) for x, z, r in [(0.34, 0.8, 0.07), (0.27, 0.9, 0.09), (0.37, 0.98, 0.1), (0.25, 1.06, 0.12), (0.4, 1.12, 0.1)]]) | remesh(0.016) | smooth(70) | mat("dym", color=(0.80, 0.74, 0.92), roughness=1.0)

@@ -67,6 +67,8 @@ python grafika/textury.py drevo && python grafika/zmensit.py
 "$G" --headless --path . --import
 "$G" --path . -s testy/ukazka.gd -- --snimky=build/ukazka  # snímky kopce, figurek a kostek
 "$G" --path . -s testy/ukazka_miniher.gd -- --snimky=build/ukazka --jen=serif  # snímky scén miniher
+"$G" --path . -s testy/ukazka_ui.gd -- --snimky=build/ukazka_ui --jen=telefon    # snímky obrazovek (telefon, pc nebo název)
+"$G" --path . -s grafika/obrazky.gd                       # obrázky do ui/obrazky z modelů a z grafika/ikony/*.svg
 ```
 
 Povrch modelu určuje začátek názvu materiálu: `drevo_dvere` dostane texturu dřeva. Přehled je v `herna/look.gd`.

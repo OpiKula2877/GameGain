@@ -28,8 +28,10 @@ func _ready() -> void:
 	_events.handlers = _handlers()
 	_events.finished.connect(_sync)
 	add_child(_events)
-	_pause = PcScreen.new(800.0, 0.85)
-	_pause.column.add_child(Ui.label("PAUZA", 90, Ui.GOLD))
+	_pause = PcScreen.new(800.0, 0.94)
+	var sign := Ui.sign("PAUZA", 170, Ui.GOLD)
+	sign.dead = [3]
+	_pause.column.add_child(sign)
 	_pause_text = Ui.label("", 30)
 	_pause.column.add_child(_pause_text)
 	_pause.visible = false
@@ -137,6 +139,8 @@ func _show(screen: Control) -> void:
 	_connect = screen as ConnectScreen
 	if screen:
 		_layer.add_child(screen)
+		if not screen is SceneScreen:
+			Ui.flicker_in(screen)
 
 
 func _show_connect() -> void:
@@ -232,18 +236,17 @@ func _sync() -> void:
 					Ui.PLAYER[who])
 		"pravidla":
 			if not _screen is RulesScreen:
-				_show(RulesScreen.new(flow.minigame.info(), flow.stake))
+				_show(RulesScreen.new(flow.minigame.info(), flow.stake, flow.state.players, _new_scene()))
 			_screen.set_waiting(flow.waiting_names())
 		"minihra":
 			if not SceneScreen.belongs(_screen, flow.minigame):
-				var scene: SceneScreen = MinigameRegistry.pc_screen(flow.minigame.info().id)
-				scene.game = flow.minigame
-				scene.set_cast([flow.state.players[0].pawn, flow.state.players[1].pawn] as Array[String], _names())
-				_show(scene)
+				# Scéna už většinou stojí pod pravidly.
+				var scene: SceneScreen = _screen.release_scene() if _screen is RulesScreen else null
+				_show(scene if scene else _new_scene())
 			_screen.show_view(flow.minigame.view_for(Minigame.PC))
 		"finale":
 			if not _screen is FinaleScreen:
-				_show(FinaleScreen.new(_names()))
+				_show(FinaleScreen.new(flow.state.players))
 		"statistiky":
 			SaveFile.clear()
 			PairMemory.write(flow.state)
@@ -252,6 +255,14 @@ func _sync() -> void:
 			_show(StatsScreen.new(flow.state, flow.finale.winner))
 	_update_pause()
 	_send_views()
+
+
+## 3D scéna právě vylosované minihry.
+func _new_scene() -> SceneScreen:
+	var scene: SceneScreen = MinigameRegistry.pc_screen(flow.minigame.info().id)
+	scene.game = flow.minigame
+	scene.set_cast([flow.state.players[0].pawn, flow.state.players[1].pawn] as Array[String], _names())
+	return scene
 
 
 func _update_pause() -> void:
@@ -350,22 +361,30 @@ func _handlers() -> Dictionary:
 			await _pause_for(1.5),
 		"rvacka": func(e):
 			_hill.follow(-1)
-			_hud.show_title("RVAČKA!" if e.stake != "rozstrel" else "POSLEDNÍ ŠLUK", Ui.ROSE)
+			_hud.show_title("")
+			var titles: Array[String] = []
+			for id in MinigameRegistry.pool(flow.state.settings.get("map", "")):
+				titles.append(MinigameRegistry.create(id).info().title)
+			var draw := DrawScreen.new(titles, e.info.title, e.stake)
+			_show(draw)
 			_say("rvacka" if e.stake != "rozstrel" else "rozstrel")
-			await _pause_for(2.4),
+			await draw.run(),
 		"vysledek": _on_result,
 		"aktivita": func(e):
 			_hud.show_title("Aktivita: " + e.info.title, Ui.PLAYER[e.player])
 			_say("aktivita", e.player)
 			await _pause_for(1.8),
 		"aktivita_konec": func(e):
-			_show(null)
-			_hud.visible = true
+			_hud.visible = false
+			_hud.show_title("")
+			_hud.hush()
 			_refresh_hud()
-			_hud.show_title("%s: +%d prachů" % [e.info.title, e.amount] if e.amount > 0 else "Nic. Ale hezký pokus.",
-					Ui.LEAF if e.amount > 0 else Ui.ROSE)
-			_say("aktivita_vyhra" if e.points >= 2 else "aktivita_nic", e.player)
-			await _pause_for(2.4),
+			var s := SoloResultScreen.new(e, flow.state.players[e.player],
+					_bongo.line("aktivita_vyhra" if e.points >= 2 else "aktivita_nic", _name(e.player), _name(1 - e.player)))
+			_show(s)
+			await s.run()
+			_show(null)
+			_hud.visible = true,
 		"finale": func(e):
 			_hill.follow(-1)
 			_hud.show_title("GONG!", Ui.GOLD)
@@ -373,7 +392,7 @@ func _handlers() -> Dictionary:
 			await _pause_for(3.0)
 			_hud.show_title("")
 			_hud.hush()
-			var s := FinaleScreen.new(_names())
+			var s := FinaleScreen.new(flow.state.players)
 			_show(s)
 			await s.run(e.data),
 		"vitez": func(e):
@@ -405,21 +424,20 @@ func _on_field(e: Dictionary) -> void:
 
 
 func _on_result(e: Dictionary) -> void:
+	_hud.visible = false
+	_hud.show_title("")
+	_hud.hush()
+	_refresh_hud()
+	var winner: int = maxi(e.result.get("winner", 0), 0)
+	var key := "souboj_vyhra"
+	if e.info.kind == "coop":
+		key = "coop_uspech" if e.result.success else "coop_prohra"
+	elif e.result.winner == -1:
+		key = "remiza"
+	_show(ResultScreen.new(e, flow.state.players, _bongo.line(key, _name(winner), _name(1 - winner))))
+	await _pause_for(4.2)
 	_show(null)
 	_hud.visible = true
-	_refresh_hud()
-	var gains := "   ".join([0, 1].map(func(p): return "%s +%d" % [_name(p), e.gains[p]]))
-	if e.info.kind == "coop":
-		_hud.show_title("Povedlo se!\n" + gains if e.result.success else "Prohráli jste oba.",
-				Ui.LEAF if e.result.success else Ui.ROSE)
-		_say("coop_uspech" if e.result.success else "coop_prohra")
-	elif e.result.winner == -1:
-		_hud.show_title("Remíza\n" + gains)
-		_say("remiza")
-	else:
-		_hud.show_title("Vítěz: %s\n%s" % [_name(e.result.winner), gains], Ui.PLAYER[e.result.winner])
-		_say("souboj_vyhra", e.result.winner)
-	await _pause_for(4.0)
 
 
 static func _puffs_text(n: int) -> String:

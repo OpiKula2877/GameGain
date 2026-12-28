@@ -45,9 +45,7 @@ func _init() -> void:
 	fill.rotation = Vector3(-0.2, -0.9, 0)
 	fill.light_energy = 0.5
 	_view.add_child(fill)
-	_label = Ui.label("", 64, Ui.CREAM)
-	_label.add_theme_constant_override("outline_size", 18)
-	_label.add_theme_color_override("font_outline_color", Ui.NIGHT)
+	_label = Ui.heading("", 64, Ui.CREAM)
 	_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_label.offset_top = -210
 	_label.offset_bottom = -110

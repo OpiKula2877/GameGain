@@ -14,7 +14,7 @@ var active_player := 0
 
 
 ## controls říká, čím se hra ovládá: joystick, tlacitko, podrzeni, svih, tah, naklon, vyber,
-## kolecko, posuvnik nebo klepani.
+## kolecko, posuvnik nebo klepani. Nepovinné landscape = true otočí telefon na šířku.
 ## kind je duel, coop, nebo solo (políčko Aktivita). maps je seznam map, na kterých se hra objeví,
 ## bez něj se hraje všude.
 func info() -> Dictionary:
