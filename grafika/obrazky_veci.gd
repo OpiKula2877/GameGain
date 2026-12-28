@@ -19,6 +19,8 @@ const THINGS := {
 	"kontejner": ["kontejner", 0.4, 0.3], "stanek": ["stanek", 0.35, 0.15], "vecerka": ["vecerka", 0.35, 0.25], "garaz": ["garaz", 0.45, 0.25],
 	"trafacka": ["trafacka", 0.4, 0.25], "zastavka": ["zastavka", 0.3, 0.2], "prolezacka": ["prolezacka", 0.35, 0.2], "budka": ["budka", 0.35, 0.2],
 	"automat": ["automat", 0.4, 0.15], "michacka": ["michacka", 0.45, 0.2], "chata": ["chata", 0.4, 0.25], "bar": ["bar", 0.35, 0.25],
+	"vchod": ["cesta_vchod", 0.35, 0.2], "vykop": ["cesta_vykop", 0.4, 0.45], "hromada": ["cesta_hromada", 0.3, 0.3],
+	"bagr": ["cesta_bagr", 0.55, 0.25], "kaluz": ["cesta_kaluz", 0.3, 0.8],
 	"hodiny": ["sraz_hodiny", 0.35, 0.1], "pomnik": ["sraz_pomnik", 0.3, 0.12],
 }
 

@@ -130,12 +130,13 @@ Volí se tajně a bez mluvení. PC ukáže obě volby najednou. Mluvení hra neh
 | 4 | **Stejný taneček** (`tanecek`) | 10× švihni nahoru, dolů, vlevo nebo vpravo. Doba bliká na PC a telefon ji zavibruje | Figurky tančí na dvoře, po každé době je vidět, co kdo udělal | 6 shod z 10 | V každé době je jeden směr zakázaný a poslední pohyb se nesmí opakovat |
 | 5 | **Ohňostroj** (`ohnostroj`) | Podrž a pusť ve stejnou chvíli jako druhý, zhruba po zadaném čase 4 až 9 s | Doutnák a hodiny, které po 2 s zhasnou. Při shodě rakety vybuchnou spolu, jinak v kontejneru | 3 z 5, rozdíl do 0,4 s a nejvýš 2 s od zadání | Čas je pokaždé jiný, společné počítání v hlavě je podstata hry |
 | 6 | **Holubi na střeše** (`holubi`) | Hejno se ukáže na 2 s. Každý nastaví číslo otočným kolečkem. Důležitá je shoda, ne přesnost | Holubi odletí a zobrazí se obě čísla i skutečnost | 2 ze 3, rozdíl do 15 % | Hejno má 12 až 90 holubů a číslo mimo ±50 % skutečnosti neplatí |
-| 7 | **Cesta domů** (`cesta_domu`) | Každý nakreslí prstem trasu z hospody ke vchodu přes 2 zastávky z 5 podle vlastního výběru | Obě stopy na dvoře, společné kusy se rozsvítí | Aspoň 60 % společné trasy ve 2 kolech ze 3 | Zastávky i překážky jsou pokaždé jinde |
+| 7 | **Cesta domů** (`cesta_domu`) | Každý nakreslí prstem trasu z hospody ke vchodu přes jednu ze dvou zelených a jednu ze dvou fialových zastávek | Rozkopaný dvůr v lijáku. Figurky projdou své trasy, za nimi zůstávají stopy a společné kusy se rozsvítí zlatě | V průměru za 3 večery aspoň 55 % společné trasy | Dvůr je souměrný a každému telefonu se zvlášť losuje, jestli ho ukáže zrcadlově. Obrázky se neopakují a společný je jen kus stejným směrem. PC dvůr před odhalením neukáže |
 | 8 | **Skvrny** (`skvrny`) | PC ukáže symetrickou skvrnu. Každý vybere, který ze 6 obrázků to je | Ordinace, skvrna se promění ve zvolené obrázky | 3 shody z 5 | Skvrna je křížencem 2 obrázků ze 6, takže není náhodná ani jednoznačná. Pořadí je na telefonech jiné |
 
 Prahy, které se od odhadu změnily podle simulace. Slušná dvojice v ní volí s šancí 55 % to nejnápadnější, jinak cokoli:
 
 - `sraz`: 2 setkání ze 3 by slušné dvojici vyšla asi v 34 %. S bodem za sousední místo je to 58 % a naslepo 21 %. Mapa tím navíc něco znamená, není to jen jiná mřížka obrázků.
+- `cesta_domu`: se zastávkami 2 z 5 na náhodných místech vyhrávala dohoda „dvě nejblíž hospodě“ v 99 % her. Na souměrném dvoře s náhodným zrcadlem vyjde každá zkoušená dohoda nejvýš asi v polovině her. Na 2 povedená kola ze 3 by i dvojice se šancí 60 % vyhrála jen ve 48 %, s průměrem za celou hru má slušná dvojice 54 % a naslepo je to 26 %.
 
 ### B) Proti sobě: 17 her
 

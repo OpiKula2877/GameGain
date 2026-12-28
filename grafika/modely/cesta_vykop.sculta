@@ -1,0 +1,11 @@
+# Výkop, který tu bude do voleb: val z hlíny, díra a zábrany. Poloměr 1,2
+val = torus(0.88, 0.26, segs=52, rings=18) | scale(1, 1, 0.9) | move(0, 0, 0.08) | deform("noise", amount=0.09, scale=4, octaves=3, seed=5) | cut(box(4, 4, 1, at=(0, 0, -0.5))) | mat("hlina_val", color=(0.52, 0.30, 0.17), roughness=1)
+dira = cyl(0.84, 0.03, segs=40, at=(0, 0, 0.03)) | mat("tma", color=(0.045, 0.025, 0.03), roughness=1)
+trubka = union([cyl(0.13, 1.5, segs=26, axis=x, at=(0, 0.12, 0.13)), cyl(0.17, 0.1, segs=26, axis=x, at=(-0.22, 0.12, 0.13)), cyl(0.17, 0.1, segs=26, axis=x, at=(0.3, 0.12, 0.13))]) | mat("kov_trubka", color=(0.88, 0.42, 0.18), metallic=0.3, roughness=0.6)
+def _prkno(u) = box(1.05, 0.05, 0.2, at=(0, 0, 0.62)) | bevel(all, 0.012, segs=2) | move(0, -1.02, 0) | rot(0, 0, u)
+def _pruh(u, i) = box(0.13, 0.062, 0.2, at=(-0.39 + 0.26 * i, 0, 0.62)) | move(0, -1.02, 0) | rot(0, 0, u)
+def _noha(u, k) = box(0.05, 0.05, 0.74, at=(k * 0.44, 0.03, 0.36)) | move(0, -1.02, 0) | rot(0, 0, u)
+prkna = union([_prkno(u) for u in [0, 120, 240]]) | mat("lak_prkno", color=(0.98, 0.95, 0.90), roughness=0.5)
+pruhy = union([_pruh(u, i) for u in [0, 120, 240] for i in range(4)]) | mat("lak_pruh", color=(0.90, 0.16, 0.12), roughness=0.5)
+nohy = union([_noha(u, k) for u in [0, 120, 240] for k in [-1, 1]]) | mat("kov_noha", color=(0.36, 0.36, 0.42), metallic=0.5, roughness=0.6)
+svetla = union([sphere(0.085, segs=22, rings=12, at=(0.44, -1.0, 0.8)) | rot(0, 0, u) for u in [0, 120, 240]]) | mat("lampion_vystraha", color=(1.0, 0.56, 0.10), roughness=0.3, emissive=(1.0, 0.40, 0.04))
