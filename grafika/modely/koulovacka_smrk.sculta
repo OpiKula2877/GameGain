@@ -1,0 +1,4 @@
+# Zasněžený smrk, výška 3
+kmen = cylinder(0.13, 0.5, at=(0, 0, 0.25), segs=18) | mat("kura", color=(0.42, 0.28, 0.22), roughness=1)
+vetve = union([cone(r, r * 0.22, h, at=(0, 0, z), segs=26) for (r, h, z) in [(1.0, 0.95, 0.85), (0.8, 0.85, 1.45), (0.58, 0.75, 2.0), (0.36, 0.65, 2.5)]]) | mat("jehlici", color=(0.12, 0.36, 0.30), roughness=1)
+snih = union([oblo(r * 0.68 * cos(a * 6.2832 / n + f * 0.0175), r * 0.68 * sin(a * 6.2832 / n + f * 0.0175), z, r * 0.36, r * 0.36, 0.13, 16) for (r, z, n, f) in [(1.0, 0.76, 6, 10), (0.8, 1.38, 5, 40), (0.58, 1.95, 5, 5), (0.36, 2.46, 4, 30)] for a in range(n)] + [oblo(0, 0, 2.83, 0.13, 0.13, 0.13, 16)]) | mat("snih", color=(0.90, 0.94, 1.0), roughness=0.95)

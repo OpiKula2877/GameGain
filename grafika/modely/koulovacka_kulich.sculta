@@ -1,0 +1,5 @@
+# Pletený kulich s bambulí na hlavu o poloměru 0,24, okraj ve výšce 0. Vlna „pole“ má barvu hráče
+cepice = sphere(1, segs=52, rings=26) | scale(0.3, 0.295, 0.38) | cut(sphere(1, segs=48, rings=24) | scale(0.265, 0.26, 0.28)) | cut(box(2, 2, 1, at=(0, 0, -0.5))) | mat("pole", color=(1.0, 0.54, 0.24), roughness=1)
+lem = torus(0.285, 0.055, segs=48, rings=14) | move(0, 0, 0.03) | mat("vlna_lem", color=(0.98, 0.94, 0.86), roughness=1)
+pruh = torus(0.268, 0.028, segs=44, rings=12) | move(0, 0, 0.19) | mat("vlna_pruh", color=(0.98, 0.94, 0.86), roughness=1)
+bambule = union([sphere(0.105, segs=26, rings=14, at=(0, 0, 0.44))] + [sphere(0.042, segs=12, rings=8, at=(0.085 * cos(a * 1.0472) * cos(e), 0.085 * sin(a * 1.0472) * cos(e), 0.44 + 0.085 * sin(e))) for a in range(6) for e in [-0.45, 0.7]]) | mat("vlna_bambule", color=(0.98, 0.94, 0.86), roughness=1)
