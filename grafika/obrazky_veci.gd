@@ -6,14 +6,14 @@ extends SceneTree
 const SIDE := 192
 const BORDER := 5
 
-## id: [model, natočení doleva a doprava, pohled shora]
+## id: [model, natočení doleva a doprava, pohled shora, hráč (nepovinné: nátěr „pole“ v jeho barvě)]
 const THINGS := {
 	"kaktus": ["kaktus", 0.3, 0.15], "houba": ["houba", 0.3, 0.2], "palice": ["palice", 0.5, 0.15], "kapr": ["kapr", 0.35, 0.1],
 	"mina": ["mina", 0.4, 0.45], "revolver": ["revolver", 1.35, 0.15], "lucerna": ["lucerna", 0.3, 0.1], "strom": ["strom", 0.0, 0.1],
 	"gauc": ["gauc", 0.45, 0.3], "kachna": ["kachna", 0.75, 0.2], "sud": ["sud", 0.2, 0.3], "cednik": ["cednik", 0.4, 0.25],
 	"paleta": ["paleta", 0.3, 0.3], "konopi": ["konopi", 0.0, 0.1], "mince": ["mince", 0.4, 0.2], "trpaslik": ["trpaslik", 0.35, 0.1],
 	"krava": ["krava", 0.75, 0.15], "pracka": ["pracka", 0.45, 0.2], "raketa": ["raketa", 0.35, 0.1], "zachod": ["zachod_misa", 0.6, 0.3],
-	"soused": ["okna_soused", 0.0, 0.05],
+	"soused": ["okna_soused", 0.0, 0.05], "pytel_0": ["popelnice_pytel", 0.3, 0.1, 0], "pytel_1": ["popelnice_pytel", 0.3, 0.1, 1],
 	"petarda": ["petardy_svazek", 0.3, 0.2], "kanystr": ["petardy_kanystr", 0.35, 0.15], "bota": ["petardy_bota", 0.25, 0.3],
 }
 
@@ -53,6 +53,8 @@ func _render(id: String, spec: Array) -> void:
 	var stand := Node3D.new()
 	view.add_child(stand)
 	var model := Look.add(stand, spec[0], Vector3.ZERO, spec[1])
+	if spec.size() > 3:
+		Look.paint(model, Ui.PLAYER[spec[3]])
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	view.add_child(camera)
