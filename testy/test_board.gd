@@ -31,5 +31,5 @@ func test_field_shares() -> void:
 		for f in Board.generate(60, rng).fields.slice(1, 60):
 			n[f] = n.get(f, 0) + 1
 	var total := 400.0 * 59
-	for pair in [["vyplata", 0.58], ["pokuta", 0.20], ["klid", 0.15], ["huliva", 0.07]]:
+	for pair in [["vyplata", 0.42], ["pokuta", 0.20], ["klid", 0.17], ["huliva", 0.07], ["aktivita", 0.14]]:
 		ok(absf(n.get(pair[0], 0) / total - pair[1]) < 0.01, pair[0])

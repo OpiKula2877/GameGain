@@ -18,6 +18,8 @@ func handle_input(player: int, data: Dictionary) -> void:
 		_result = {winner = player} if kind == "duel" else {success = true}
 	elif data.has("draw"):
 		_result = {winner = -1}
+	elif data.has("points"):
+		_result = {points = data.points}
 	elif data.has("fail"):
 		_result = {success = false}
 

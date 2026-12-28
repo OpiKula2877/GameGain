@@ -15,6 +15,33 @@ static func ids() -> Array[String]:
 	return _ids
 
 
+## Minihry pro oba hráče, které se losují na mapě.
+static func pool(map: String) -> Array[String]:
+	return pick(_infos(), map, false)
+
+
+## Hry pro políčka Aktivita na mapě.
+static func activities(map: String) -> Array[String]:
+	return pick(_infos(), map, true)
+
+
+## infos je slovník id → info().
+static func pick(infos: Dictionary, map: String, solo: bool) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in infos:
+		var info: Dictionary = infos[id]
+		if (info.kind == "solo") == solo and (not info.has("maps") or map in info.maps):
+			out.append(id)
+	return out
+
+
+static func _infos() -> Dictionary:
+	var out := {}
+	for id in ids():
+		out[id] = create(id).info()
+	return out
+
+
 static func create(id: String) -> Minigame:
 	return load("res://minihry/%s/logic.gd" % id).new()
 

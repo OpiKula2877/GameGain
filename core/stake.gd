@@ -2,7 +2,7 @@ class_name Stake
 ## O co se v rvačce hraje a jak se vyrovná výsledek.
 
 const NAMES := {huliva = "O Hulivu", prachy = "O prachy", vsechno = "O všechno",
-		rozstrel = "Poslední šluk"}
+		rozstrel = "Poslední šluk", aktivita = "Až 6 prachů"}
 ## Odměny. Přípona low platí pro sázku o Hulivu.
 const PAY := {win = 10, loss = 2, win_low = 4, loss_low = 2, draw = 5, coop = 8, coop_low = 4}
 ## Při rvačce po každém kole je miniher dvakrát víc, proto dávají zhruba polovinu.

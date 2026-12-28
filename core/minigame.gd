@@ -9,10 +9,14 @@ var rng: RandomNumberGenerator
 ## při prohození telefonů se přečísluje.
 var memory := {}
 var handicap: Array[float] = [0.0, 0.0]
+## Kdo hraje, když je to aktivita pro jednoho (kind = "solo").
+var active_player := 0
 
 
 ## controls říká, čím se hra ovládá: joystick, tlacitko, podrzeni, svih, tah, naklon, vyber,
 ## kolecko, posuvnik nebo klepani.
+## kind je duel, coop, nebo solo (políčko Aktivita). maps je seznam map, na kterých se hra objeví,
+## bez něj se hraje všude.
 func info() -> Dictionary:
 	return {id = "", title = "", kind = "duel", controls = [], rules = ""}
 
@@ -21,6 +25,7 @@ func setup(ctx: Dictionary) -> void:
 	rng = ctx.rng
 	memory = ctx.get("data", {})
 	handicap = ctx.get("handicap", handicap)
+	active_player = ctx.get("player", 0)
 
 
 func handle_input(_player: int, _data: Dictionary) -> void:
@@ -37,6 +42,7 @@ func view_for(_who: int) -> Dictionary:
 
 
 ## Prázdné, dokud se hraje. Potom {winner = 0 | 1 | -1} nebo {success = bool}.
+## Aktivita pro jednoho vrací {points = 0 až 3}.
 ## Navíc může být clubs = [Palice hráče 0, Palice hráče 1] za mimořádný výkon.
 func result() -> Dictionary:
 	return {}

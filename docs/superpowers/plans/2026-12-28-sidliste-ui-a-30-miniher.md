@@ -192,10 +192,20 @@ Pravidla, ovládání, scéna a podmínka výhry každé hry jsou v části 6 n�
 
 Po každém kole řídicí session sloučí větve, spustí všechny testy, prohlédne snímky a slabé hry vrátí autorovi. Po 2. kole sestaví zkušební `build/Huliva.exe` a `build/huliva.apk`.
 
-### Task 21: Ladění celku (kolo 7)
+### Tasks M1–M3: Minihry a aktivity podle mapy (kolo 7) **[zadání 28. 12.]**
 
-- [ ] Tři subagenti: (a) vzhled a texty všech 34 her vedle sebe, (b) ovládání, vyvážení a časy podle robotů, (c) výkon, paměť a dlouhý běh deseti partií.
-- [ ] Partie robotů na obou mapách se všemi 34 hrami bez chyb ve výpisu.
+Jeden subagent na mapu: M1 sídliště (`klepadlo`, `autobus`, `sprejeri`, aktivity `automat`, `kos`, `vytah`), M2 kopec (`sekacky`, `strelnice`, `ovce`, aktivity `houby`, `polena`, `med`), M3 Valhala (`kladivo`, `blesky`, `drakkar`, aktivity `sekery`, `medovina`, `runy`). Pravidla jsou v částech 6 D a 6 E návrhu.
+
+**Interfaces:** Consumes: `info().maps`, `info().kind == "solo"`, `Minigame.active_player`, výsledek aktivity `{points = 0 až 3}`, `MinigameRegistry.pool(map)` a `activities(map)`, `GameFlow._land_on_activity()`, události `aktivita {player, info}` a `aktivita_konec {player, info, points, amount}`.
+
+- [ ] Minihry podle definice hotové minihry. Aktivity také, jen místo výhry obou hráčů se testuje zisk 0, 1, 2 a 3 bodů, konec do 20 s bez dotyku s 0 body a to, že náhodné vstupy nevynesou v průměru víc než 1 bod.
+- [ ] Aktivita se odehrává na kulise své mapy a hraje ji figurka `active_player`, soupeř v ní může být divákem.
+- [ ] Test: na každé mapě vrací `activities(map)` aspoň 3 hry a `pool(map)` aspoň 37.
+
+### Task 21: Ladění celku (kolo 8)
+
+- [ ] Tři subagenti: (a) vzhled a texty všech 43 miniher a 9 aktivit vedle sebe, (b) ovládání, vyvážení a časy podle robotů, (c) výkon, paměť a dlouhý běh deseti partií.
+- [ ] Partie robotů na všech třech mapách se všemi hrami bez chyb ve výpisu.
 
 ### Task 22: Závěr (řídicí session)
 

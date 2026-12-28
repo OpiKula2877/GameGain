@@ -3,10 +3,10 @@ extends Node3D
 ## Základ mapy: políčka, stánky, figurky a kamera. Potomek určí cestu a postaví okolí.
 
 const FIELD_COLORS := {
-	"start": Color("f7ecd3"), "vrchol": Color("ffb81f"), "vyplata": Color("4fa82f"),
+	"start": Color("f7ecd3"), "aktivita": Color("a04be0"), "vrchol": Color("ffb81f"), "vyplata": Color("4fa82f"),
 	"pokuta": Color("d32f40"), "klid": Color("6a62a0"), "huliva": Color("ff7a1f"),
 }
-const FIELD_TEXT := {"vyplata": "+3", "pokuta": "−3", "klid": "", "huliva": "H", "start": "", "vrchol": ""}
+const FIELD_TEXT := {"aktivita": "!", "vyplata": "+3", "pokuta": "−3", "klid": "", "huliva": "H", "start": "", "vrchol": ""}
 
 var _points: PackedVector3Array
 var _pawns: Array[Pawn] = []

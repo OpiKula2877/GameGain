@@ -41,7 +41,11 @@ func _run(id: String, seed: int) -> void:
 	s.round = 1
 	var f := GameFlow.new(s, MinigameRegistry.create, MinigameRegistry.ids())
 	f.stake = "vsechno"
-	f._open_minigame(id)
+	if MinigameRegistry.create(id).info().kind == "solo":
+		f._activities = [id]
+		f._land_on_activity()
+	else:
+		f._open_minigame(id)
 	for p in 2:
 		f.act(p, {a = "pripraven", step = f.step})
 	var sample := GameSample.of(id)

@@ -170,7 +170,8 @@ func _new_game(settings: Dictionary, pawns: Array) -> void:
 func _begin(state: GameState) -> void:
 	net.seats.arrange(state.tokens)
 	state.tokens = net.seats.tokens()
-	flow = GameFlow.new(state, MinigameRegistry.create, MinigameRegistry.ids())
+	flow = GameFlow.new(state, MinigameRegistry.create, MinigameRegistry.pool(state.settings.get("map", "")),
+			MinigameRegistry.activities(state.settings.get("map", "")))
 	for p in 2:
 		flow.set_connected(p, net.seats.peer_of(p) != 0)
 	if _hill:
@@ -353,6 +354,18 @@ func _handlers() -> Dictionary:
 			_say("rvacka" if e.stake != "rozstrel" else "rozstrel")
 			await _pause_for(2.4),
 		"vysledek": _on_result,
+		"aktivita": func(e):
+			_hud.show_title("Aktivita: " + e.info.title, Ui.PLAYER[e.player])
+			_say("aktivita", e.player)
+			await _pause_for(1.8),
+		"aktivita_konec": func(e):
+			_show(null)
+			_hud.visible = true
+			_refresh_hud()
+			_hud.show_title("%s: +%d prachů" % [e.info.title, e.amount] if e.amount > 0 else "Nic. Ale hezký pokus.",
+					Ui.LEAF if e.amount > 0 else Ui.ROSE)
+			_say("aktivita_vyhra" if e.points >= 2 else "aktivita_nic", e.player)
+			await _pause_for(2.4),
 		"finale": func(e):
 			_hill.follow(-1)
 			_hud.show_title("GONG!", Ui.GOLD)

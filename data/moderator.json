@@ -35,6 +35,27 @@
 		"Tři prachy. V téhle ekonomice skoro rohlík.",
 		"Výplata dorazila. Důvod neznáme, neptejte se."
 	],
+	"aktivita": [
+		"Aktivita! {hrac} má chvilku slávy. {souper} má chvilku klidu.",
+		"Sólo pro jednoho. Potlesk si obstarejte sami.",
+		"{hrac} na scénu! Bez zkoušky, bez talentu, bez obav.",
+		"Volnočasová aktivita. Doktor je doporučoval, tohle asi nemyslel.",
+		"Teď se ukáže, co v kom je. {souper}, drž palce, jak uznáš."
+	],
+	"aktivita_vyhra": [
+		"Tak vida. Skoro talent.",
+		"Prachy za pár vteřin práce. Tomu se říká podnikání.",
+		"{hrac} umí něco užitečného! Zapište datum.",
+		"Čistá práce. Nečisté svědomí.",
+		"Výborně. Životopis se právě prodloužil o řádek."
+	],
+	"aktivita_nic": [
+		"No. Hlavně že to nikdo nenatáčel.",
+		"Bída s nouzí, a nouze ještě byla ta lepší.",
+		"Příště možná zkusit číst návod.",
+		"{souper} se nesměje. {souper} si to jen pamatuje.",
+		"Snaha byla. Někde. Asi."
+	],
 	"pokuta": [
 		"Pokuta. Za co? Však ty víš.",
 		"Tři prachy pryč. Úředník si koupí nový razítko.",

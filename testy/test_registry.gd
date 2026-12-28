@@ -7,7 +7,7 @@ func test_every_minigame_is_complete() -> void:
 		var g := MinigameRegistry.create(id)
 		var info := g.info()
 		eq(info.id, id)
-		ok(info.title != "" and info.rules != "" and info.kind in ["duel", "coop"], id)
+		ok(info.title != "" and info.rules != "" and info.kind in ["duel", "coop", "solo"], id)
 		var rng := RandomNumberGenerator.new()
 		g.setup({rng = rng, data = {}, handicap = [0.0, 0.0] as Array[float]})
 		var pc := MinigameRegistry.pc_screen(id)

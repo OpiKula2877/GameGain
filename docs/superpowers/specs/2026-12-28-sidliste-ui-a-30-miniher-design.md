@@ -63,19 +63,11 @@ Téma vybral uživatel. **[zadání]** Kopec zůstává jako druhá mapa. V nast
 ```
 
 - **Cesta** vede od zastávky nočního autobusu přes parkoviště, dvůr a pasáž k paneláku a po lešení na střechu ke gauči. Nekříží se a má 30, 45 nebo 60 políček se stejným rozestupem.
-- **Pravidla desky se nemění:** druhy políček, stánky s Palicí i vrchol fungují stejně na obou mapách. U stánku se hráč zastaví vždy, i když na Palici nemá. **[zadání]**
+- **Pravidla desky:** druhy políček, stánky s Palicí i vrchol fungují stejně na všech mapách, přibylo políčko Aktivita (část 6 E). U stánku se hráč zastaví vždy, i když na Palici nemá. **[zadání]**
 - **Noc je čitelná:** políčka svítí vlastní barvou, cestu lemují lampy, okna a neony. Celkový pohled ukáže celou trasu i obě figurky.
 - **Život v okolí:** v oknech se rozsvěcí a zhasíná, bliká neon večerky, za oknem občas stojí silueta, přeletí holub, nad kanálem stoupá pára.
 - **Modely:** alespoň 20 nových, například zastávka, autobus, auto, garáž, popelnice, klepadlo, prolézačka, pískoviště, šňůra s prádlem, večerka, neon, lešení, satelit, výtahová strojovna, holub, nákupní vozík, lavička, telefonní budka, kanál, pouliční lampa. Panelák dostane blízkou, podrobnou verzi.
 - **Technicky:** z `herna/hill.gd` se oddělí společný základ mapy (figurky, chůze, kamera, políčka, stánky) a obě mapy na něm staví. Mapa je součást nastavení partie. Uložená partie bez tohoto údaje se otevře na kopci.
-
-### Třetí mapa: Schody do Valhaly **[zadání 28. 12.]**
-
-- Klíč `valhala`, vybírá se v nastavení vedle sídliště a kopce. Výchozí zůstává sídliště.
-- Mohutné kamenné schodiště stoupá z mlhy mezi oblaka: vikingské pochodně, runové kameny, sochy se zhulenýma očima, vlajky, dole fjord a nahoře polární záře. Políčka jsou na schodech a podestách.
-- Na vrcholu stojí obrovské zlaté brány. Když k nim někdo dojde první, rozevřou se a za nimi ve světle stojí **obří brko s trávou**, ze kterého se kouří.
-- **Pravidlo jen pro tuhle mapu:** kdo je první na vrcholu, dostane 1 Palici navíc a hned vyhrává celou partii. Bonusy se nerozdávají, poražený hází finální Hulivou jako jinde. Palice ze stánků a miniher tu výsledek nemění.
-- Stejný vzhled bran a brka používá i minihra Schody do Valhaly, modely jsou společné.
 
 ### Třetí mapa: Schody do Valhaly **[zadání 28. 12.]**
 
@@ -112,7 +104,7 @@ PC, pravidla minihry                          TELEFON
 ## 6. Minihry
 
 **Pryč:** Malíř a věštec, protože se v něm píše, včetně slov, porovnávání slov a testů. Z původního plánu se ruší Výslech, Odhadovna a Zkorumpovaná porota. **[volba]**
-**Zůstává:** Telepatie, ale bez otázek: oba vybírají stejný ze 4 obrázků **[zadání 28. 12.]**, Šerif, Přetahovaná a Minové pole. S novými je miniher 34.
+**Zůstává:** Telepatie, ale bez otázek: oba vybírají stejný ze 4 obrázků **[zadání 28. 12.]**, Šerif, Přetahovaná a Minové pole. S novými je společných miniher 34, k tomu 9 jen na jedné mapě (D) a 9 aktivit pro jednoho (E).
 
 ### Pravidla společná pro všechny nové hry
 
@@ -173,6 +165,42 @@ Volí se tajně a bez mluvení. PC ukáže obě volby najednou. Mluvení hra neh
 | 29 | **Stěhování gauče** (`stehovani`) | Každý joystickem nese jeden konec | Schodiště s ostrými rohy a sousedy | Donést gauč do 60 s s nejvýš 5 nárazy |
 | 30 | **Záchranná deka** (`deka`) | Každý posouvá svůj konec deky | Z oken padají věci, deka musí být pod nimi a napnutá | Chytit 8 z 12 |
 
+### D) Jen na jedné mapě: 9 her **[zadání 28. 12.]**
+
+Každá mapa má navíc 3 minihry pro oba hráče, které se losují jen na ní. V `info()` mají `maps = ["<klíč>"]`. Platí pro ně stejná pravidla jako pro ostatní. **[volba: konkrétní hry]**
+
+| # | Mapa | Hra (`id`) | Druh | Co dělají telefony | Co ukazuje PC | Výhra |
+|---|---|---|---|---|---|---|
+| 31 | Sídliště | **Klepadlo** (`klepadlo`) | proti sobě | Klepej do koberce v rytmu, rytmus se zrychluje a vynechává | Dvě klepadla na dvoře, oblaka prachu, z koberce padají ztracené věci | Víc přesných úderů za 30 s |
+| 32 | Sídliště | **Noční autobus** (`autobus`) | proti sobě | Švihni proti směru, kam to s autobusem hodí. Na PC je chvíli předem vidět zatáčka nebo brzda | Vnitřek autobusu, figurky na tyči, spící důchodce | Kdo déle ustojí jízdu, 3 pády a konec |
+| 33 | Sídliště | **Sprejeři** (`sprejeri`) | spolu | Každý prstem stříká svou polovinu obrázku na zeď | Zeď garáže, šablona, blížící se baterka hlídky | Pokrýt 75 % šablony do 40 s a nejvýš 20 % mimo |
+| 34 | Kopec | **Sekačky** (`sekacky`) | proti sobě | Joystick řídí zahradní traktůrek | Louka shora, posekaný pruh má barvu hráče a dá se přebrat | Víc plochy za 40 s |
+| 35 | Kopec | **Pouťová střelnice** (`strelnice`) | proti sobě | Joystick míří, tlačítko střílí | Maringotka se střelnicí, plechovky, kachny a zlatý trpaslík | Víc bodů za 35 s |
+| 36 | Kopec | **Ovce** (`ovce`) | spolu | Oba joystickem nahánějí stádo, ovce utíkají od figurek | Pastvina s ohradou a jednou ovcí, která má svůj názor | 8 z 10 ovcí v ohradě do 50 s |
+| 37 | Valhala | **Thorovo kladivo** (`kladivo`) | proti sobě | Krouživým tahem kladivo roztoč a pusť ve správném úhlu | Dvě figurky na skále nad mraky, kladivo letí přes fjord | Delší ze 3 hodů |
+| 38 | Valhala | **Blesky** (`blesky`) | proti sobě | Joystick a tlačítko pro odstrčení | Kruhová aréna v oblacích, dlaždice před úderem zčervenají a pak zmizí | 2 kola ze 3, vyhrává poslední stojící |
+| 39 | Valhala | **Drakkar** (`drakkar`) | spolu | Každý má vesla na jedné straně lodi, tahem dolů zabere | Loď mezi krami a pod mořským hadem | Doplout do 60 s, nejvýš 4 nárazy |
+
+Pro oba hráče je tedy na každé mapě 37 miniher, celkem jich je 43.
+
+### E) Políčko Aktivita: 9 krátkých her pro jednoho **[zadání 28. 12.]**
+
+Na každé mapě je asi 14 % políček Aktivita, tedy kolem tří zastávek za partii. Kdo na políčko stoupne, zahraje si sám hru na 8 až 15 sekund. Druhý telefon ukazuje „Koukej na PC“. Výsledek je 0 až 3 body a za ně 0, 2, 4 nebo 6 prachů. Pak pokračuje další hráč. Do statistiky vyhraných miniher se nepočítá. **[volba]**
+
+| Mapa | Aktivita (`id`) | Telefon | PC | Body |
+|---|---|---|---|---|
+| Sídliště | **Automat** (`automat`) | Třemi klepnutími zastav tři válce | Oprýskaný automat v hospodě | Dva stejné symboly 1, tři 2, tři koruny 3 |
+| Sídliště | **Koš** (`kos`) | Švihem hoď 3× na koš | Hřiště, obruč bez síťky, výška i vítr se mění | Bod za koš |
+| Sídliště | **Výtah** (`vytah`) | Drž, výtah jede. Pusť přesně v označeném patře | Průřez panelákem, v patrech bydlí divní lidé | Do 5 cm 3, do 15 cm 2, do 40 cm 1 |
+| Kopec | **Houby** (`houby`) | Klepej na jedlé, muchomůrky nech být | Mechová paseka, houby vykukují a mizí | Podle počtu za 10 s, muchomůrka ubírá |
+| Kopec | **Polena** (`polena`) | Klepni, když je sekera nad středem | Špalek před chatou, 3 polena, každé rychlejší | Bod za rozštípnuté |
+| Kopec | **Med** (`med`) | Drž ruku v úlu a včas uteč | Úl bzučí čím dál víc, včely rudnou | Čím déle, tím víc, po žihadle 0 |
+| Valhala | **Sekery** (`sekery`) | Klepnutím hoď 3 sekery | Otáčející se štít, trefit volné místo mezi sekerami | Bod za zaseknutou |
+| Valhala | **Medovina** (`medovina`) | Drž a nalévej, pusť u rysky. Pěna ještě doroste | Obří roh a netrpělivý Viking | Podle vzdálenosti od rysky, po přelití 0 |
+| Valhala | **Runy** (`runy`) | Zopakuj řadu run, která se rozsvítí | Runový kámen, řady po 3, 4 a 5 | Bod za správnou řadu |
+
+Žádná aktivita nedá všechny body bez zásahu hráče a náhodné klepání nesmí vynést v průměru víc než 1 bod. Aby aktivity nezlevnily Palice, ubylo políček s výplatou (z 58 na 42 %). Simulace drží stejný cíl 40 až 55 % zastávek s dost prachy.
+
 U her s rozdílnou rolí se role při dalším losování prohodí, i když přijde až v jiné partii.
 
 ### Náklon
@@ -206,7 +234,8 @@ Práce běží na větvi `sidliste`. Každý subagent má vlastní pracovní kop
 |---|---|---|---|
 | **1** | Mapa sídliště | UI pro PC i telefon | Společný základ a tři vzorové hry: Garáže, Sumo, Deka |
 | **2 až 6** | 2 minihry | 2 minihry | 2 minihry |
-| **7** | Celková kontrola a opravy: jednotný vzhled, vyvážení, výkon | | |
+| **7** | Sídliště: 3 minihry a 3 aktivity | Kopec: 3 minihry a 3 aktivity | Valhala: 3 minihry a 3 aktivity |
+| **8** | Celková kontrola a opravy: jednotný vzhled, vyvážení, výkon | | |
 
 V kolech 2 až 6 vznikne zbylých 27 her, tedy čtyři kola po šesti a poslední po třech. V 1. kole se nejdřív dohodnou názvy společných prvků, aby na sebe UI a základ nečekaly. Po 1. kole si prohlédnu všechno pohromadě a teprve pak pustím další, aby se chyba základu nerozkopírovala do třiceti her. Po 2. kole připravím zkušební APK a EXE, aby šlo ovládání zkusit na skutečných telefonech. Na zkoušku se nečeká, připomínky se zapracují průběžně.
 
