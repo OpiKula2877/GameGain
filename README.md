@@ -47,8 +47,8 @@ Příkazy předpokládají Godot v proměnné `G`. Hotové soubory vznikají ve 
 ```bash
 bash testy/vse.sh                                          # všechny testy
 "$G" --headless --path . -s testy/run.gd -- serif          # jen jeden soubor
-"$G" --path . -s testy/play.gd                             # Herna v okně
-"$G" --path . -s testy/play.gd -- --ovladac --profil=A --adresa=127.0.0.1   # telefon v okně
+python testy/skryte.py --path . -s testy/play.gd                             # Herna v okně
+python testy/skryte.py --path . -s testy/play.gd -- --ovladac --profil=A --adresa=127.0.0.1   # telefon v okně
 "$G" --headless --path . --export-release "Windows Desktop" build/Huliva.exe
 "$G" --headless --path . --export-debug Android build/huliva.apk
 "$LOCALAPPDATA/Programs/Inno Setup 6/ISCC.exe" instalator/huliva.iss  # build/Huliva-Setup-0.1.0.exe
@@ -67,12 +67,12 @@ python grafika/postav.py                                   # všechny modely
 python grafika/postav.py bob --nahled build/nahledy        # jeden model i s náhledem
 python grafika/textury.py drevo && python grafika/zmensit.py
 "$G" --headless --path . --import
-"$G" --path . -s testy/ukazka.gd -- --snimky=build/ukazka  # snímky sídliště, figurek a kostek
-"$G" --path . -s testy/ukazka.gd -- --mapa=kopec --snimky=build/ukazka  # totéž na kopci
-"$G" --path . -s testy/ukazka.gd -- --nahled-mapy          # obrázky map do nastavení, uloží je do ui/obrazky
-"$G" --path . -s testy/ukazka_miniher.gd -- --snimky=build/ukazka --jen=serif  # snímky scén miniher
-"$G" --path . -s testy/ukazka_ui.gd -- --snimky=build/ukazka_ui --jen=telefon    # snímky obrazovek (telefon, pc nebo název)
-"$G" --path . -s grafika/obrazky.gd                       # obrázky do ui/obrazky z modelů a z grafika/ikony/*.svg
+python testy/skryte.py --path . -s testy/ukazka.gd -- --snimky=build/ukazka  # snímky sídliště, figurek a kostek
+python testy/skryte.py --path . -s testy/ukazka.gd -- --mapa=kopec --snimky=build/ukazka  # totéž na kopci
+python testy/skryte.py --path . -s testy/ukazka.gd -- --nahled-mapy          # obrázky map do nastavení, uloží je do ui/obrazky
+python testy/skryte.py --path . -s testy/ukazka_miniher.gd -- --snimky=build/ukazka --jen=serif  # snímky scén miniher
+python testy/skryte.py --path . -s testy/ukazka_ui.gd -- --snimky=build/ukazka_ui --jen=telefon    # snímky obrazovek (telefon, pc nebo název)
+python testy/skryte.py --path . -s grafika/obrazky.gd                       # obrázky do ui/obrazky z modelů a z grafika/ikony/*.svg
 ```
 
 Povrch modelu určuje začátek názvu materiálu: `drevo_dvere` dostane texturu dřeva. Přehled je v `herna/look.gd`.

@@ -249,16 +249,18 @@ Dej do něj začátek, napětí, zásah, chybu, výhru i prohru. Jedou z něj sn
 
 ## Příkazy
 
+Zkoušky s oknem (snímky, obrázky, hra robotů) spouštěj přes `python testy/skryte.py`. Okno běží na skryté ploše Windows, takže nevyskakuje přes práci. Argumenty jsou stejné jako pro Godot.
+
 `G` je cesta ke Godotu. Každý příkaz spouštěj s `</dev/null`, jinak Godot po chybě skriptu čeká na vstup.
 
 ```bash
 "$G" --headless --path . --import </dev/null                                  # po každém novém souboru
 python grafika/postav.py sumo_gauc --nahled build/nahledy                     # model i s náhledem
-"$G" --path . -s grafika/obrazky_veci.gd -- --jen=kaktus </dev/null           # obrázky na telefon
+python testy/skryte.py --path . -s grafika/obrazky_veci.gd -- --jen=kaktus </dev/null           # obrázky na telefon
 "$G" --headless --path . -s testy/run.gd -- sumo </dev/null                   # testy jedné hry
 "$G" --headless --path . -s testy/run.gd -- scena </dev/null                  # scény a telefony všech her
 JOBS=5 bash testy/vse.sh </dev/null                                           # všechno
-"$G" --path . -s testy/ukazka_miniher.gd -- --snimky=build/ukazka --jen=sumo </dev/null
+python testy/skryte.py --path . -s testy/ukazka_miniher.gd -- --snimky=build/ukazka --jen=sumo </dev/null
 ```
 
 Snímky: `<id>_<chvíle>.jpg` je PC v 1600 × 900, `<id>_telefon_<chvíle>.jpg` oba telefony na nejmenším displeji a `<id>_telefon_vysoky.jpg` na dlouhém. Vypíše i nejnižší FPS bez svislé synchronizace. `--co=pc` nebo `--co=telefon` udělá jen část, `--od=5` postaví scénu až v páté chvíli jako po výpadku, `--obsazeni=zdenda,kapr` změní figurky.
@@ -267,9 +269,9 @@ Hra přes síť s roboty, Herna a dva Ovladače:
 
 ```bash
 P=47900   # vlastní port, každý si volí jiný
-"$G" --path . --resolution 405x720 -s testy/play.gd -- --ovladac --bot --port=$P --profil=${P}A --adresa=127.0.0.1 --jen=sumo </dev/null &
-"$G" --path . --resolution 405x720 -s testy/play.gd -- --ovladac --bot --port=$P --profil=${P}B --adresa=127.0.0.1 --jen=sumo </dev/null &
-"$G" --path . --resolution 1280x720 -s testy/play.gd -- --port=$P --jen=sumo </dev/null
+python testy/skryte.py --path . --resolution 405x720 -s testy/play.gd -- --ovladac --bot --port=$P --profil=${P}A --adresa=127.0.0.1 --jen=sumo </dev/null &
+python testy/skryte.py --path . --resolution 405x720 -s testy/play.gd -- --ovladac --bot --port=$P --profil=${P}B --adresa=127.0.0.1 --jen=sumo </dev/null &
+python testy/skryte.py --path . --resolution 1280x720 -s testy/play.gd -- --port=$P --jen=sumo </dev/null
 ```
 
 Herna počká na oba telefony, odehraje hry z `--jen` (jde jich vypsat víc s čárkou), vypíše výsledky a skončí, telefony po ní. Když hra neskončí do 90 s, vrátí kód 1. `--rychlost=3` zkoušku zrychlí.
