@@ -1,0 +1,7 @@
+# Pálka. Počátek je v dlani, čepel nad ní, kryt „pole“ má barvu hráče a kouká proti ose Y
+drzadlo = box(0.1, 0.085, 0.3, at=(0, 0, 0.0)) | bevel(vertical, 0.03, segs=4) | mat("drevo_drzadlo", color=(0.86, 0.60, 0.32), roughness=0.6)
+omotavka = union([torus(0.058, 0.014, segs=22, rings=8, at=(0, 0, -0.12 + 0.05 * i)) for i in range(4)]) | mat("latka_omotavka", color=(0.96, 0.92, 0.84), roughness=0.9)
+krk = extrude2d(fillet2d([(-0.05, 0.1), (0.05, 0.1), (0.2, 0.3), (-0.2, 0.3)], r=0.02, segs=3), -0.03, 0.03, plane="xz") | mat("drevo_drzadlo", color=(0.86, 0.60, 0.32), roughness=0.6)
+drevo = cyl(0.36, 0.05, segs=56, axis=y) | scale(1, 1, 1.06) | move(0, 0, 0.52) | mat("drevo_cepel", color=(0.92, 0.70, 0.42), roughness=0.6)
+kryt = cyl(0.345, 0.035, segs=56, axis=y) | scale(1, 1, 1.06) | move(0, -0.036, 0.52) | cut(box(1, 1, 0.12, at=(0, 0, 0.18))) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.6)
+rub = cyl(0.345, 0.035, segs=56, axis=y) | scale(1, 1, 1.06) | move(0, 0.036, 0.52) | cut(box(1, 1, 0.12, at=(0, 0, 0.18))) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.6)

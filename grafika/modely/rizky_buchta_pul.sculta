@@ -1,0 +1,5 @@
+# Levá půlka buchty, řez v rovině x = 0
+testo = oblo(0, 0, 0.0, 0.46, 0.38, 0.33, 48) | cut(box(2, 2, 0.4, at=(0, 0, -0.4))) | cut(box(2, 2, 2, at=(1.003, 0, 0))) | smooth(60) | mat("hlina_testo", color=(0.90, 0.52, 0.18), roughness=0.7)
+cukr = oblo(0, 0, 0.1, 0.36, 0.3, 0.25, 40) | cut(box(2, 2, 1, at=(0, 0, -0.32))) | cut(box(2, 2, 2, at=(1.006, 0, 0))) | mat("omitka_cukr", color=(1.0, 0.97, 0.92), roughness=0.9)
+strida = oblo(0, 0, 0.02, 0.02, 0.33, 0.27, 40) | cut(box(2, 2, 0.4, at=(0, 0, -0.38))) | mat("hlina_strida", color=(1.0, 0.90, 0.66), roughness=0.9)
+mak = oblo(0.004, 0, 0.02, 0.03, 0.2, 0.13, 30) | mat("lak_mak", color=(0.13, 0.10, 0.18), roughness=0.6)
