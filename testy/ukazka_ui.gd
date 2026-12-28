@@ -17,8 +17,12 @@ func _run() -> void:
 	_dir = Main.option(args, "snimky", "build/ukazka_ui")
 	_only = Main.option(args, "jen", "")
 	DirAccess.make_dir_recursive_absolute(_dir)
-	root.size = Vector2i(1600, 900)
-	await process_frame
+	# Okno se zvětší až po chvíli, dřív by snímky měly černý okraj.
+	for i in 120:
+		root.size = Vector2i(1600, 900)
+		await process_frame
+		if i > 5 and root.get_texture().get_image().get_size() == Vector2i(1600, 900):
+			break
 	await _phones()
 	await _pc()
 	quit()
