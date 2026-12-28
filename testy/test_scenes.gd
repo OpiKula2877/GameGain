@@ -72,12 +72,12 @@ func test_minefield() -> void:
 
 func test_telepathy() -> void:
 	var s := _scene("telepatie")
-	var view := {phase = "otazka", q = "Co?", options = ["a", "b", "c", "d"], index = 0, matches = 0,
+	var view := {phase = "vyber", options = ["kaktus", "sud", "kapr", "mina"], index = 0, matches = 0,
 			left = 9.0, answered = [true, false]}
 	s.show_view(view)
-	eq(s.option_texts(), ["a", "b", "c", "d"])
+	eq(s.shown(), ["kaktus", "sud", "kapr", "mina"])
 	ok(not s.connected())
-	view.merge({phase = "odhaleni", choices = [2, 2], matches = 1}, true)
+	view.merge({phase = "odhaleni", choices = ["kapr", "kapr"], matches = 1}, true)
 	s.show_view(view)
 	ok(s.connected(), "shoda propojí cedníky")
 	await _close(s)

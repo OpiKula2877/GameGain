@@ -33,7 +33,7 @@ Projekt je v Godotu 4.8 (GDScript). Jeden projekt má dvě role: na PC se spust�
 | `herna/` | obrazovka PC a 3D kopec |
 | `ovladac/` | obrazovky telefonu |
 | `minihry/<id>/` | `logic.gd`, `phone.gd`, `pc.gd` |
-| `data/` | texty, otázky, figurky |
+| `data/` | texty a figurky |
 | `assets/` | modely (GLB) a textury (WebP), jen pro PC |
 | `grafika/` | zdroje modelů pro Scultu a generátor textur |
 | `testy/` | testy, robot `play.gd` a snímky scén `ukazka.gd`, `ukazka_miniher.gd` |

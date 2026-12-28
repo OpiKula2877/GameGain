@@ -1,34 +1,28 @@
 extends VBoxContainer
+## Čtyři obrázky. Vzhled dodá větev s novým UI.
 
 signal input(data: Dictionary)
 
 var _title: Label
-var _question: Label
-var _options: Array[Button] = []
+var _options: Array = []
+var _tiles: Array[Button] = []
 
 
 func _init() -> void:
 	add_theme_constant_override("separation", 14)
-	_title = Ui.label("", 22, Ui.MUTED)
+	_title = Ui.label("", 24)
 	add_child(_title)
-	_question = Ui.label("", 28)
-	_question.custom_minimum_size.y = 130
-	add_child(_question)
 	for i in 4:
 		var b := Ui.button("", Ui.PLAYER[1], 90)
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(func(): input.emit({choice = i}))
+		b.pressed.connect(func(): input.emit({choice = _options[i]}))
 		add_child(b)
-		_options.append(b)
+		_tiles.append(b)
 
 
 func show_view(view: Dictionary) -> void:
-	_title.text = "Otázka %d z 5, shody %d" % [view.index + 1, view.matches]
-	_question.text = view.q
-	var mine: int = view.get("mine", -1)
+	_options = view.options
+	_title.text = "Vyber to samé co druhý"
 	for i in 4:
-		var b := _options[i]
-		b.text = view.options[i]
-		b.disabled = mine >= 0 or view.phase != "otazka"
-		b.add_theme_stylebox_override("disabled", Ui.box(Ui.GOLD if i == mine else Ui.PLUM))
-		b.add_theme_color_override("font_disabled_color", Ui.NIGHT if i == mine else Color(Ui.CREAM, 0.45))
+		_tiles[i].text = _options[i]
+		_tiles[i].disabled = view.has("mine") or view.phase != "vyber"

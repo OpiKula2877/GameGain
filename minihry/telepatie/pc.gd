@@ -1,9 +1,14 @@
 extends SceneScreen
-## Televizní kvíz. Cedníky na hlavách čtou myšlenky, shoda je propojí bleskem.
+## Televizní studio. Cedníky na hlavách čtou myšlenky, shoda je propojí bleskem.
 
-var _question: Label3D
-var _buttons: Array[Node3D] = []
-var _texts: Array[Label3D] = []
+const GAP := 1.45
+
+var _screen: Label3D
+var _stands: Array[Node3D] = []
+var _things: Array[Node3D] = []
+var _marks: Array[SpotLight3D] = []
+var _options: Array = []
+var _picked: Array = []
 var _helmets: Array[Node3D] = []
 var _glow: Array[OmniLight3D] = []
 var _beam: MeshInstance3D
@@ -19,12 +24,12 @@ func _build() -> void:
 	for side: float in [-1.0, 1.0]:
 		Look.add(world, "opona", Vector3(side * 6.6, 0, -0.8), side * -0.9, 1.1)
 	var tv := Look.add(world, "obrazovka", Vector3(0, 0, -1.7))
-	_question = text3d(tv, Vector3(0, 3.1, -0.17), 0.5, Ui.CREAM, 5.3)
-	_question.shaded = false
+	_screen = text3d(tv, Vector3(0, 3.1, -0.17), 0.6, Ui.CREAM, 5.3)
+	_screen.shaded = false
 	for i in 4:
-		var b := Look.add(world, "tabule", Vector3(-1.32 if i % 2 == 0 else 1.32, 1.45 - 0.92 * (i / 2), 0.3))
-		_buttons.append(b)
-		_texts.append(text3d(b, Vector3(0, 0, 0.115), 0.25, Ui.CREAM, 2.2))
+		var at := Vector3((i - 1.5) * GAP, 0, 0.9)
+		_stands.append(Look.add(world, "podium", at, 0.0, 0.62))
+		_marks.append(spot(at + Vector3(0, 5.5, 2.5), at + Vector3(0, 0.6, 0), Color("ffe9c8"), 7.0, 11.0, false))
 	for p in 2:
 		var side := -1.0 if p == 0 else 1.0
 		Look.add(world, "podium", Vector3(side * 4.05, 0, 0.6), 0.0, 1.15)
@@ -46,8 +51,9 @@ func _build() -> void:
 	world.add_child(_beam)
 
 
-func option_texts() -> Array:
-	return _texts.map(func(l: Label3D) -> String: return l.text)
+## Obrázky, které zrovna stojí na stupíncích.
+func shown() -> Array:
+	return _things.map(func(t: Node3D) -> String: return t.get_meta("decor"))
 
 
 func connected() -> bool:
@@ -55,25 +61,30 @@ func connected() -> bool:
 
 
 func _update(view: Dictionary) -> void:
-	title("Otázka %d z 5     Shody: %d, potřeba 3" % [view.index + 1, view.matches], Ui.CREAM)
-	_question.text = view.q
-	var choices: Array = view.get("choices", [-1, -1])
+	title("Kolo %d z 5" % (view.index + 1), Ui.CREAM)
+	clock(view.left if view.phase == "vyber" else -1.0, 12.0)
+	if view.options != _options:
+		_set_things(view.options)
+	var choices: Array = view.get("choices", ["", ""])
+	_picked = choices
 	for i in 4:
-		_texts[i].text = view.options[i]
-		var color := Color("4a3478")
-		if choices[0] == i and choices[1] == i:
-			color = Color("2f9e2f")
-		elif choices[0] == i:
-			color = Ui.PLAYER[0].darkened(0.3)
-		elif choices[1] == i:
-			color = Ui.PLAYER[1].darkened(0.35)
-		Look.paint(_buttons[i], color, 0.45 if choices.has(i) else 0.12)
-	var match_found: bool = view.phase != "otazka" and choices[0] >= 0 and choices[0] == choices[1]
-	if view.phase != "otazka":
-		note("Jedna mysl!" if match_found else "Tak nic. Mozky mimo dosah.", Ui.GOLD)
+		var both: bool = choices[0] == _options[i] and choices[1] == _options[i]
+		var color := Color("ffe9c8")
+		if both:
+			color = Ui.LEAF
+		elif choices[0] == _options[i]:
+			color = Ui.PLAYER[0]
+		elif choices[1] == _options[i]:
+			color = Ui.PLAYER[1]
+		_marks[i].light_color = color
+		_marks[i].light_energy = 16.0 if choices.has(_options[i]) else (7.0 if view.phase == "vyber" else 1.0)
+	var match_found: bool = view.phase != "vyber" and choices[0] != "" and choices[0] == choices[1]
+	if view.phase == "vyber":
+		_screen.text = "Myslete na to samé"
+		note(["Čtou se myšlenky", "Jedna hlava už má jasno"][mini(view.answered.count(true), 1)], Ui.GOLD)
 	else:
-		var n: int = view.answered.count(true)
-		note("%d     %s" % [ceili(view.left), ["Nikdo ještě neodpověděl", "Jeden už ví"][mini(n, 1)]], Ui.GOLD)
+		_screen.text = "Shody: %d ze 3" % view.matches
+		note("Jedna mysl!" if match_found else "Tak nic. Mozky mimo dosah.", Ui.GOLD)
 	if view.phase == _phase:
 		return
 	_phase = view.phase
@@ -87,10 +98,41 @@ func _update(view: Dictionary) -> void:
 		confetti(Vector3(4.05, 3.0, 0.8))
 
 
+func _set_things(options: Array) -> void:
+	_options = options.duplicate()
+	for t in _things:
+		t.queue_free()
+	_things.clear()
+	for i in 4:
+		var thing := Look.model(options[i])
+		thing.set_meta("decor", options[i])
+		_fit(thing, 1.0)
+		thing.position = _stands[i].position + Vector3(0, 0.2, 0)
+		world.add_child(thing)
+		_things.append(thing)
+
+
+## Různě velké modely zmenší na stejnou výšku a postaví je na zem.
+static func _fit(thing: Node3D, size: float) -> void:
+	var bounds := AABB()
+	for m: MeshInstance3D in thing.find_children("*", "MeshInstance3D", true, false):
+		var box := m.transform * m.get_aabb()
+		bounds = box if bounds.size == Vector3.ZERO else bounds.merge(box)
+	var k := size / maxf(bounds.size.y, maxf(bounds.size.x, bounds.size.z) * 0.85)
+	thing.scale = Vector3.ONE * k
+	for child: Node3D in thing.get_children():
+		child.position -= Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z)
+
+
 func _process(delta: float) -> void:
 	super(delta)
 	for p in 2:
 		_helmets[p].rotation.z = sin(_age * 3.0 + p) * 0.04
+	for i in _things.size():
+		_things[i].rotation.y = sin(_age * 0.9 + i) * 0.6
+		# Vybrané předměty se při odhalení zvednou, ostatní klesnou do stínu.
+		var lift := 0.55 if _picked.has(_options[i]) else 0.0
+		_things[i].position.y = lerpf(_things[i].position.y, _stands[i].position.y + 0.2 + lift, 1.0 - exp(-delta * 9.0))
 	if _beam.visible:
 		_draw_beam()
 

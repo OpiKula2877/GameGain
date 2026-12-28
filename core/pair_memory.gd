@@ -1,5 +1,5 @@
 class_name PairMemory
-## Co si hra pamatuje o dvojici telefonů mezi partiemi: vylosované minihry, role a použité otázky.
+## Co si hra pamatuje o dvojici telefonů mezi partiemi: vylosované minihry a role.
 ## Údaje o hráči mají v paměti minihry klíč last_* a hodnotu 0 nebo 1.
 
 const PATH := "user://dvojice.sav"

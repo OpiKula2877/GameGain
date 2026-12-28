@@ -17,7 +17,7 @@
 - `core/` a `minihry/*/logic.gd` jsou bez uzlů, náhoda jen z `ctx.rng`, žádný čas ze systému.
 - Pohled pro jednoho hráče nikdy neobsahuje tajemství druhého, dokud hra neodhaluje.
 - Texty pro hráče česky, bez rodu hráče, s diakritikou. Názvy v kódu anglicky, komentáře česky. `id` miniher, složek a modelů česky bez diakritiky podle návrhu.
-- V minihrách se na telefonu nepíše: žádný `LineEdit` ani `TextEdit`.
+- V minihrách se na telefonu nepíše: žádný `LineEdit` ani `TextEdit`. Žádné kvízové ani jiné textové otázky.
 - Žádné postavy, názvy ani grafika z Mario Party.
 - Modely vznikají skripty `grafika/modely/<nazev>.sculta` a příkazem `python grafika/postav.py <nazev> --nahled <slozka>`. Hotový `.glb` má nejvýš 1,5 MB.
 - Assety se načítají za běhu přes `load()`, ne `preload()`.

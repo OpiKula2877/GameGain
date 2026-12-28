@@ -96,11 +96,12 @@ PC, pravidla minihry                          TELEFON
 ## 6. Minihry
 
 **Pryč:** Malíř a věštec, protože se v něm píše, včetně slov, porovnávání slov a testů. Z původního plánu se ruší Výslech, Odhadovna a Zkorumpovaná porota. **[volba]**
-**Zůstává:** Telepatie **[zadání]**, Šerif, Přetahovaná a Minové pole. S novými je miniher 34.
+**Zůstává:** Telepatie, ale bez otázek: oba vybírají stejný ze 4 obrázků **[zadání 28. 12.]**, Šerif, Přetahovaná a Minové pole. S novými je miniher 34.
 
 ### Pravidla společná pro všechny nové hry
 
 - Na telefonu se nic nepíše. Obrázky mají přednost před textem.
+- Nikde nejsou kvízové ani jiné otázky, na které se odpovídá. **[zadání 28. 12.]**
 - Jedna minihra trvá 20 až 60 sekund a má pevný časový strop. Skončí i tehdy, když se nikdo ničeho nedotkne.
 - V soubojích hrají oba zároveň, nikdo nečeká, až druhý dohraje.
 - Kooperace má vycházet zhruba v 50 až 65 % případů. Prahy v tabulkách jsou odhad, všechny jsou na jednom místě a doladí se podle skutečného hraní. Roboti lidskou shodu změřit neumějí.
@@ -167,7 +168,7 @@ Na střední mapě je při současném nastavení asi 5 rvaček za partii. Vých
 
 - **Prachy:** dvojnásobek rvaček by udělal z Palic samozřejmost. Při rvačce po každém kole se proto odměny z miniher sníží zhruba na polovinu: souboj +6 a +2, u sázky o Hulivu +3 a +1, remíza +3, kooperace +4, u sázky o Hulivu +2. Ceny Palic zůstávají. Cíl simulace: na Palici má hráč při 40 až 55 % zastávek u stánku.
 - **Potahy:** už teď se při rvačce po každém kole hraje víc o prachy (60 %). Cíl simulace na střední mapě je nejvýš 16 hozených potahů dohromady. Když vyjde víc, sníží se podíl sázek o Hulivu. Strop 10 potahů na hráče i Stopka platí dál.
-- **Paměť mezi partiemi:** co už se losovalo, kdo měl jakou roli a které otázky padly, se ukládá do vlastního souboru pro danou dvojici telefonů. Vydrží odvetu i zavření hry na PC, takže se minihry neopakují, dokud neproběhnou všechny.
+- **Paměť mezi partiemi:** co už se losovalo, kdo měl jakou roli, se ukládá do vlastního souboru pro danou dvojici telefonů. Vydrží odvetu i zavření hry na PC, takže se minihry neopakují, dokud neproběhnou všechny.
 
 ## 7. Společný základ
 
@@ -178,7 +179,7 @@ Na střední mapě je při současném nastavení asi 5 rvaček za partii. Vých
 - **Síť:** dnes každý vstup okamžitě odešle oběma telefonům nový pohled. U joysticku by to síť zahltilo, takže průběžné vstupy (nejvýš 20 za sekundu) počkají na pravidelné odeslání, které je dnes 15× za sekundu.
 - **Verze:** změní se číslo síťového protokolu, takže starý telefon s novým PC slušně odmítne spojení a řekne proč.
 - **Odezva:** kde rozhoduje rychlost jednotlivce, měří čas telefon od vykreslení jako v Šerifovi. U Ohňostroje rozhoduje čas příchodu do Herny, limit 0,4 s zpoždění domácí Wi-Fi unese.
-- **Čtyři staré minihry** přejdou na nové UI, pravidla se nemění.
+- **Čtyři staré minihry** přejdou na nové UI. Pravidla se mění jen Telepatii, která má místo otázek obrázky.
 
 ## 8. Postup
 
