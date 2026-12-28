@@ -270,6 +270,9 @@ func _sync() -> void:
 
 ## 3D scéna právě vylosované minihry.
 func _new_scene() -> SceneScreen:
+	# Scéna se postaví ještě v tomhle snímku, na slabém PC to chvíli trvá.
+	net.expect_freeze()
+	net.freeze_over()
 	var scene: SceneScreen = MinigameRegistry.pc_screen(flow.minigame.info().id)
 	scene.game = flow.minigame
 	scene.set_cast([flow.state.players[0].pawn, flow.state.players[1].pawn] as Array[String], _names())

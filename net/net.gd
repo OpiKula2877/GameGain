@@ -28,6 +28,8 @@ var _proto := PROTO
 var _retry_in := -1.0
 ## Herna ohlásila, že bude chvíli mlčet.
 var _patient := false
+## Pořadí poslední dlouhé práce, konec té předchozí už nic neruší.
+var _freeze := 0
 
 
 func _ready() -> void:
@@ -190,6 +192,7 @@ func expect_freeze() -> void:
 	var peer := multiplayer.multiplayer_peer as ENetMultiplayerPeer
 	if not _hosting or peer == null:
 		return
+	_freeze += 1
 	for id in multiplayer.get_peers():
 		_set_patience(id, 20000, 30000)
 		s2c.rpc_id(id, {t = "strpeni"})
@@ -199,10 +202,13 @@ func expect_freeze() -> void:
 
 ## Dlouhá práce skončila, za chvíli zase platí běžná trpělivost.
 func freeze_over() -> void:
+	var mine := _freeze
 	# Dlouhý snímek by časovač přeskočil, proto se odpočítává až po něm.
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().create_timer(3.0, true, false, true).timeout
+	if mine != _freeze:
+		return
 	for id in multiplayer.get_peers():
 		_set_patience(id, 2000, 4500)
 
