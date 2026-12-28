@@ -2,6 +2,8 @@ class_name GameFlow
 ## Průběh partie. Přijímá akce hráčů, mění stav a vrací události pro animace na PC.
 ## Prázdné pole událostí znamená, že se akce zahodila.
 
+## Na těchhle mapách vyhrává celou partii ten, kdo je první na vrcholu. Palice se nesčítají.
+const RACE_MAPS := ["valhala"]
 const TOLL := 3
 const PAYDAY := 3
 const FINE := 3
@@ -295,6 +297,9 @@ func _land() -> Array[Dictionary]:
 		if not other.at_top:
 			p.clubs += 1
 		out.append({e = "vrchol", player = me, first = not other.at_top})
+		if state.settings.get("map") in RACE_MAPS:
+			finale = Finale.race(state, me)
+			return out + _crown()
 		return out + _end_turn()
 	if other.pos == p.pos:
 		var toll := Economy.lose(other, TOLL)
@@ -378,7 +383,8 @@ func _check_result() -> Array[Dictionary]:
 	var before := [state.players[0].money, state.players[1].money]
 	var rollers := Stake.settle(state, stake, info.kind, result)
 	var out: Array[Dictionary] = [{e = "vysledek", info = info, stake = stake, result = result,
-			gains = [state.players[0].money - before[0], state.players[1].money - before[1]]}]
+			gains = [state.players[0].money - before[0], state.players[1].money - before[1]],
+			clubs = result.get("clubs", [0, 0])}]
 	minigame = null
 	if rollers.is_empty():
 		return out + _next_round()

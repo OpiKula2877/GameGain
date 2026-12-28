@@ -37,6 +37,7 @@ func view_for(_who: int) -> Dictionary:
 
 
 ## Prázdné, dokud se hraje. Potom {winner = 0 | 1 | -1} nebo {success = bool}.
+## Navíc může být clubs = [Palice hráče 0, Palice hráče 1] za mimořádný výkon.
 func result() -> Dictionary:
 	return {}
 

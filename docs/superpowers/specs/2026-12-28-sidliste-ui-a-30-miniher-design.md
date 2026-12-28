@@ -69,6 +69,22 @@ Téma vybral uživatel. **[zadání]** Kopec zůstává jako druhá mapa. V nast
 - **Modely:** alespoň 20 nových, například zastávka, autobus, auto, garáž, popelnice, klepadlo, prolézačka, pískoviště, šňůra s prádlem, večerka, neon, lešení, satelit, výtahová strojovna, holub, nákupní vozík, lavička, telefonní budka, kanál, pouliční lampa. Panelák dostane blízkou, podrobnou verzi.
 - **Technicky:** z `herna/hill.gd` se oddělí společný základ mapy (figurky, chůze, kamera, políčka, stánky) a obě mapy na něm staví. Mapa je součást nastavení partie. Uložená partie bez tohoto údaje se otevře na kopci.
 
+### Třetí mapa: Schody do Valhaly **[zadání 28. 12.]**
+
+- Klíč `valhala`, vybírá se v nastavení vedle sídliště a kopce. Výchozí zůstává sídliště.
+- Mohutné kamenné schodiště stoupá z mlhy mezi oblaka: vikingské pochodně, runové kameny, sochy se zhulenýma očima, vlajky, dole fjord a nahoře polární záře. Políčka jsou na schodech a podestách.
+- Na vrcholu stojí obrovské zlaté brány. Když k nim někdo dojde první, rozevřou se a za nimi ve světle stojí **obří brko s trávou**, ze kterého se kouří.
+- **Pravidlo jen pro tuhle mapu:** kdo je první na vrcholu, dostane 1 Palici navíc a hned vyhrává celou partii. Bonusy se nerozdávají, poražený hází finální Hulivou jako jinde. Palice ze stánků a miniher tu výsledek nemění.
+- Stejný vzhled bran a brka používá i minihra Schody do Valhaly, modely jsou společné.
+
+### Třetí mapa: Schody do Valhaly **[zadání 28. 12.]**
+
+- Klíč `valhala`, vybírá se v nastavení vedle sídliště a kopce. Výchozí zůstává sídliště.
+- Mohutné kamenné schodiště stoupá z mlhy mezi oblaka: vikingské pochodně, runové kameny, sochy se zhulenýma očima, vlajky, dole fjord a nahoře polární záře. Políčka jsou na schodech a podestách.
+- Na vrcholu stojí obrovské zlaté brány. Když k nim někdo dojde první, rozevřou se a za nimi ve světle stojí **obří brko s trávou**, ze kterého se kouří.
+- **Pravidlo jen pro tuhle mapu:** kdo je první na vrcholu, dostane 1 Palici navíc a hned vyhrává celou partii. Bonusy se nerozdávají, poražený hází finální Hulivou jako jinde. Palice ze stánků a miniher tu výsledek nemění.
+- Stejný vzhled bran a brka používá i minihra Schody do Valhaly, modely jsou společné.
+
 ## 5. UI
 
 Styl: neonový vývěsní štít na nočním sídlišti. **[volba]** Tmavě fialový základ a barvy hráčů (oranžová, tyrkysová) zůstávají, protože se podle nich hráči poznají.
@@ -135,7 +151,7 @@ Volí se tajně a bez mluvení. PC ukáže obě volby najednou. Mluvení hra neh
 | 12 | **Koloběžky** (`kolobezky`) | Švihem měň pruh, nahoru skoč | Dvě souběžné noční ulice s kanály, psy a popelnicemi | Dál po 35 s |
 | 13 | **Popelnice** (`popelnice`) | Švihem házej pytle, směr a síla podle prstu | Dva balkony a kontejner, který jezdí po dvoře | Víc zásahů za 30 s |
 | 14 | **Holubí nálet** (`nalet`) | Joystick řídí holuba, tlačítko pouští náklad | Sídliště shora, auta, prádlo a chodci s různými body | Víc bodů za 35 s |
-| 15 | **Schody** (`schody`) | Klepni vlevo nebo vpravo podle dalšího schodu. Chyba znamená pád o pár schodů | Řez panelákem, dvě figurky běží vedle sebe, výtah nejede | První v 10. patře, nebo výš v čase |
+| 15 | **Schody do Valhaly** (`valhala`) | Klepni vlevo nebo vpravo podle dalšího schodu. Chyba znamená pád o pár schodů | Dvě figurky běží po schodišti v oblacích. Prvnímu nahoře se otevřou brány a za nimi stojí obří brko s trávou **[zadání 28. 12.]** | První u brány vyhrává a dostane 1 Palici navíc. Když nikdo nedojde včas, vyhrává ten výš, ale bez Palice |
 | 16 | **Okna** (`okna`) | Klepej na okna, která se rozsvítí. Naštvaný soused bod bere | Fasáda paneláku, okna se barví podle hráče | Víc oken za 35 s |
 | 17 | **Pašerák** (`paserak`) | Oba zároveň schovají zboží do jedné ze svých 3 tašek a na jednu ukážou, klidně falešně. Pak oba prohledají jednu soupeřovu | Celní kontrola u vchodu, rentgen | Víc bodů po 3 kolech |
 | 18 | **Kelímky** (`kelimky`) | Sleduj na PC míchání a klepni na správný kelímek | Stolek podvodníka, kelímky každé kolo rychlejší | Víc bodů z 5 kol. Bod za správný tip, při dvou správných navíc bod rychlejšímu |

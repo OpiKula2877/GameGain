@@ -28,6 +28,15 @@ func test_settle_table_every_round() -> void:
 		eq(s.players[1].money - 10, c[4], str(c))
 
 
+## Některé minihry dávají za výkon i Palici, třeba Schody do Valhaly za bránu.
+func test_minigame_can_give_a_club() -> void:
+	var s := GameState.create({}, 1)
+	Stake.settle(s, "huliva", "duel", {winner = 1, clubs = [0, 1]})
+	eq([s.players[0].clubs, s.players[1].clubs], [0, 1])
+	Stake.settle(s, "prachy", "duel", {winner = 0})
+	eq([s.players[0].clubs, s.players[1].clubs], [0, 1])
+
+
 func test_wins_counted() -> void:
 	var s := GameState.create({}, 1)
 	Stake.settle(s, "prachy", "duel", {winner = 1})

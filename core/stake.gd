@@ -24,6 +24,9 @@ static func settle(s: GameState, stake: String, kind: String, result: Dictionary
 	var out: Array[int] = []
 	var pay: Dictionary = PAY_EVERY_ROUND if s.settings.interval == 1 else PAY
 	var low := stake == "huliva"
+	var clubs: Array = result.get("clubs", [0, 0])
+	for i in 2:
+		s.players[i].clubs += clubs[i]
 	if kind == "coop":
 		if result.success:
 			for p in s.players:

@@ -157,13 +157,34 @@ func input(rng, view: Dictionary) -> Dictionary   # uvěřitelný vstup hráče 
 5. Snímky PC i telefonu ze začátku, průběhu a konce, autor je prohlédl a opravil. Scéna má vlastní prostředí, aspoň 2 vlastní nové modely, figurky reagují na dění a výsledek je poznat bez čtení.
 6. Aspoň 90 FPS, `bash testy/vse.sh` bez chyb, commit.
 
+### Task V1: Mapa Schody do Valhaly (kolo 2, přednostně)
+
+**Files:** Create `herna/valhalla.gd`, `herna/valhalla_geometry.gd` a pomocné soubory podle potřeby, `testy/test_valhalla.gd`, `ui/obrazky/mapa_valhala.webp`, modely `valhala_*`. Modify `herna/board_map.gd` (`create`), `herna/herna.gd` (událost `vrchol`), výběr mapy v nastavení, `testy/ukazka.gd`, `data/moderator.json`.
+
+**Interfaces:** Consumes: `BoardMap` z úkolu 1, `GameFlow.RACE_MAPS`, událost `vrchol {player, first}` a hned po ní `vitez {player}` (fáze `finale` se přeskočí). Produces: modely `valhala_brana_leva`, `valhala_brana_prava`, `valhala_brana_ram`, `valhala_brko`, `valhala_schod`, `valhala_pochoden` pro úkol V2 a `Valhalla.open_gates()` (await).
+
+- [ ] Testy: geometrie pro 30, 45 a 60 polí (stoupá, pole se nepřekrývají, kamera má volný výhled); brány jsou zavřené, po `open_gates()` otevřené, a otevřené jsou i po načtení partie s hráčem na vrcholu.
+- [ ] Společné modely bran a brka jako první, v samostatném commitu, čeká na ně úkol V2.
+- [ ] Scéna, otevření bran s obřím brkem, kouřem a zlatým světlem (nejvýš 5 s), texty moderátora pro tuhle mapu. V nastavení je u mapy napsáno, že vyhrává první na vrcholu.
+- [ ] Snímky `--mapa=valhala` včetně otevřených bran, ≥ 90 FPS, commit.
+
+### Task V2: Minihra Schody do Valhaly (kolo 2, místo Schodů z úkolu 7)
+
+**Files:** Create `minihry/valhala/{phone,pc}.gd`, `testy/hry/valhala.gd`. Pravidla a testy jsou hotové ve větvi `logika` (`minihry/valhala/logic.gd`, `testy/test_valhala.gd`).
+
+**Interfaces:** Consumes: modely z úkolu V1, `result().clubs`. Produces: nic.
+
+- [ ] Telefon předbíhá: klepnutí se ukáže hned, PC ho potvrdí. Dvě velké plochy, vidět je dalších 6 schodů.
+- [ ] PC: obě figurky pořád v záběru, i když je jedna o několik podest výš. Brány se otevřou jen tomu, kdo opravdu došel (`gate`), vítěz stojí u obřího brka.
+- [ ] Definice hotové minihry, commit.
+
 ### Tasks 6–20: Zbylých 27 miniher
 
 Pravidla, ovládání, scéna a podmínka výhry každé hry jsou v části 6 návrhu. Číslo úkolu, kolo a `id`:
 
 | Úkol | Kolo | Hry | Úkol | Kolo | Hry | Úkol | Kolo | Hry |
 |---|---|---|---|---|---|---|---|---|
-| 6 | 2 | `pizza`, `skvrny` | 7 | 2 | `plamenak`, `schody` | 8 | 2 | `kolobezky`, `nalet` |
+| 6 | 2 | `pizza`, `skvrny` | 7 | 2 | `plamenak`, `valhala` (viz V2) | 8 | 2 | `kolobezky`, `nalet` |
 | 9 | 3 | `sraz`, `cesta_domu` | 10 | 3 | `okna`, `popelnice` | 11 | 3 | `rozvoz`, `voziky` |
 | 12 | 4 | `tanecek`, `ohnostroj` | 13 | 4 | `pinec`, `rizky` | 14 | 4 | `stehovani`, `babka_okno` |
 | 15 | 5 | `holubi`, `kelimky` | 16 | 5 | `paserak`, `kosik` | 17 | 5 | `zachod`, `zabradli` |

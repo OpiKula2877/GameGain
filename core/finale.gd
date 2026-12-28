@@ -30,6 +30,12 @@ static func compute(s: GameState) -> Dictionary:
 	return {before = before, bonuses = bonuses, after = _table(s), winner = _winner(s)}
 
 
+## Závod na vrchol: vítěz je jasný hned, bonusy se nerozdávají.
+static func race(s: GameState, winner: int) -> Dictionary:
+	var table := _table(s)
+	return {before = table, bonuses = [], after = table, winner = winner}
+
+
 static func _winner(s: GameState) -> int:
 	var a := s.players[0]
 	var b := s.players[1]

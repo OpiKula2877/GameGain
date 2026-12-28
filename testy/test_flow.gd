@@ -233,6 +233,30 @@ func test_round_finishes_after_top() -> void:
 	eq(f.phase, "finale")
 
 
+## Schody do Valhaly: první na vrcholu vyhrává celou partii, i když je jinak pozadu.
+func test_first_in_valhalla_wins_at_once() -> void:
+	for seat in 2:
+		var rolls: Array[int] = [1, 3]
+		if seat == 0:
+			rolls = [3]
+		var f := _ready_to_roll(rolls, {map = "valhala"})
+		var top := f.state.board.top()
+		f.state.players[seat].pos = top - 2
+		f.state.players[1 - seat].clubs = 7
+		if seat == 1:
+			_roll(f)
+		var events := _roll(f)
+		eq(_kinds(events).slice(-2), ["vrchol", "vitez"])
+		eq(events[-1].player, seat)
+		eq(f.state.players[seat].clubs, 1, "a k tomu jedna Palice")
+		eq(f.phase, "huliva")
+		eq(f.view_for(1 - seat).screen, "huliva", "poražený hází finální Hulivou")
+		f.act(1 - seat, {a = "huliva_hod", step = f.step})
+		f.act(1 - seat, {a = "huliva_konec", stopka = false, step = f.step})
+		eq(f.view_for(seat).screen, "statistiky")
+		ok(f.view_for(seat).won and not f.view_for(1 - seat).won)
+
+
 func test_top_gives_one_club_only_to_first() -> void:
 	var f := _ready_to_roll([6, 6])
 	f.state.players[0].pos = 43
