@@ -1,0 +1,5 @@
+# Letící holub bez křídel; křídla přidá hra, aby mohla mávat. Letí proti ose Y
+telo = union([oblo(0, 0.02, 0, 0.085, 0.17, 0.08, 28), oblo(0, -0.15, 0.03, 0.05, 0.07, 0.05, 22)]) | mat("latka_holub", color=(0.62, 0.64, 0.76), roughness=0.9)
+krk = oblo(0, -0.12, 0.025, 0.056, 0.045, 0.056, 22) | mat("lak_krk", color=(0.18, 0.52, 0.42), roughness=0.3)
+zobak = cone(0.016, 0.003, 0.05, segs=12) | rot(92, 0, 0) | move(0, -0.235, 0.03) | mat("lak_zobak", color=(0.95, 0.62, 0.30), roughness=0.5)
+ocas = extrude2d([(-0.03, 0.12), (0.03, 0.12), (0.09, 0.3), (-0.09, 0.3)], -0.01, 0.01) | mat("latka_ocas", color=(0.26, 0.28, 0.38), roughness=0.9)

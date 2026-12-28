@@ -1,0 +1,3 @@
+# Křídlo holuba, kořen v počátku, míří po ose X
+kridlo = extrude2d(fillet2d([(0, -0.09), (0.18, -0.12), (0.4, -0.02), (0.36, 0.05), (0.2, 0.09), (0, 0.08)], r=0.03, segs=4), -0.008, 0.008) | mat("latka_kridlo", color=(0.62, 0.64, 0.76), roughness=0.9)
+pera = extrude2d(fillet2d([(0.17, -0.02), (0.41, -0.025), (0.37, 0.09), (0.2, 0.13)], r=0.02, segs=3), -0.006, 0.006) | move(0, 0, 0.004) | mat("latka_ocas", color=(0.26, 0.28, 0.38), roughness=0.9)

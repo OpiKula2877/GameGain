@@ -1,0 +1,9 @@
+# Kočka, co sedí a soudí; kouká proti ose Y
+telo = union([oblo(0, 0.05, 0.17, 0.13, 0.16, 0.18, 30), oblo(0, -0.05, 0.26, 0.095, 0.1, 0.16, 28)]) | mat("srst_kocka", color=(0.16, 0.13, 0.20), roughness=1)
+hlava = union([oblo(0, -0.08, 0.46, 0.115, 0.1, 0.095, 30)] + [cone(0.045, 0.004, 0.1, segs=14) | rot(0, k * 14, 0) | move(k * 0.066, -0.07, 0.565) for k in [-1, 1]]) | mat("srst_kocka", color=(0.16, 0.13, 0.20), roughness=1)
+oci = union([oblo(k * 0.045, -0.168, 0.475, 0.026, 0.014, 0.022, 18) for k in [-1, 1]]) | mat("lampion_kocka", color=(0.9, 1.0, 0.3), roughness=0.2, emissive=(0.62, 0.9, 0.12))
+zornice = union([box(0.008, 0.01, 0.036, at=(k * 0.045, -0.181, 0.475)) for k in [-1, 1]]) | mat("tma", color=(0.02, 0.02, 0.02), roughness=0.4)
+cumak = oblo(0, -0.178, 0.445, 0.012, 0.009, 0.009, 12) | mat("lak_cumak", color=(0.95, 0.5, 0.55), roughness=0.4)
+tlapky = union([oblo(k * 0.05, -0.13, 0.03, 0.036, 0.06, 0.03, 18) for k in [-1, 1]]) | mat("srst_tlapka", color=(0.92, 0.88, 0.86), roughness=1)
+nohy = union([koncetina([(k * 0.05, -0.07, 0.26), (k * 0.055, -0.12, 0.14), (k * 0.05, -0.11, 0.04)], 0.045, 0.03) for k in [-1, 1]]) | mat("srst_kocka", color=(0.16, 0.13, 0.20), roughness=1)
+ocas = koncetina([(0.05, 0.18, 0.05), (0.28, 0.2, 0.0), (0.3, -0.02, 0.05), (0.16, -0.08, 0.04)], 0.035, 0.026) | mat("srst_kocka", color=(0.16, 0.13, 0.20), roughness=1)

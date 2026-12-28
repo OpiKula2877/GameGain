@@ -7,7 +7,7 @@ func _state() -> GameState:
 
 func test_defaults() -> void:
 	var s := GameState.create({}, 1)
-	eq(s.settings, {length = 45, interval = 1, cap = 10, handicap = true})
+	eq(s.settings, {length = 45, interval = 1, cap = 10, handicap = true, map = "sidliste"})
 	eq(s.players.size(), 2)
 	eq(s.players[0].money, 10)
 

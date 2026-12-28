@@ -1,0 +1,4 @@
+# Metr podlahy lešení, hloubka 3,75 po ose Y, horní plocha v nule
+prkna = union([box(0.985, 0.232, 0.06, at=(0.006 * ((i * 7) % 3 - 1), -1.75 + 0.25 * i, -0.03 - 0.006 * ((i * 5) % 3))) | bevel(all, 0.01, segs=1) for i in range(15)]) | mat("drevo_leseni", color=(0.80, 0.56, 0.32), roughness=0.85)
+nosniky = union([box(1.0, 0.07, 0.1, at=(0, y, -0.12)) for y in [-1.8, 0, 1.8]]) | mat("kov_nosnik", color=(0.52, 0.54, 0.62), metallic=1, roughness=0.45)
+lista = box(1.0, 0.035, 0.15, at=(0, -1.89, 0.03)) | mat("lak_lista", color=(0.98, 0.72, 0.10), roughness=0.5)

@@ -17,8 +17,9 @@ var _follow := -1
 var _decor := RandomNumberGenerator.new()
 
 
+## Neznámá mapa se otevře jako kopec.
 static func create(id: String, board: Board) -> BoardMap:
-	return Hill.new(board)
+	return Estate.new(board) if id == "sidliste" else Hill.new(board)
 
 
 func _init(board: Board) -> void:
@@ -43,6 +44,16 @@ func _path(_length: int) -> PackedVector3Array:
 ## Vodorovný směr, kterým se políčko otáčí k divákovi. Čte se podle něj nápis a kouká figurka.
 func _outward(p: Vector3) -> Vector3:
 	return Vector3(p.x, 0, p.z).normalized()
+
+
+## Kterým směrem se rozestoupí dvě figurky na jednom políčku.
+func _beside(p: Vector3) -> Vector3:
+	return _outward(p)
+
+
+## Kam se u políčka p postaví stánek.
+func _stand_place(p: Vector3) -> Vector3:
+	return p - _outward(p)
 
 
 ## Obloha a terén, staví se před políčky.
@@ -83,7 +94,7 @@ func _process(delta: float) -> void:
 	_camera.basis = _camera.basis.slerp(want, w).orthonormalized()
 
 
-## player = -1 ukáže celý kopec.
+## player = -1 ukáže celou mapu.
 func follow(player: int) -> void:
 	_follow = player if player < _pawns.size() else -1
 
@@ -126,7 +137,7 @@ func _settle() -> void:
 func _spot(field: int, player: int, final: bool) -> Vector3:
 	var p := _points[field] + Vector3(0, 0.1, 0)
 	if final and _pawns.size() == 2 and _pos[0] == _pos[1]:
-		p += _outward(p) * (0.42 if player == 0 else -0.42)
+		p += _beside(p) * (0.42 if player == 0 else -0.42)
 	return p
 
 
@@ -143,6 +154,11 @@ func _build_fields(board: Board) -> void:
 		_field(p, kind)
 		if FIELD_TEXT[kind] != "":
 			var l := _text(FIELD_TEXT[kind], 64, Ui.NIGHT, 0)
+			if kind == "aktivita":
+				# Tmavý nápis by na fialové zanikl.
+				l.modulate = Color("fff3d6")
+				l.font_size = 96
+				l.outline_size = 14
 			l.position = p + Vector3(0, 0.125, 0)
 			var out := _outward(p)
 			l.basis = Basis(Vector3.UP.cross(out), -out, Vector3.UP)
@@ -172,7 +188,7 @@ func _field(p: Vector3, kind: String) -> void:
 ## Stánek s Palicí za cestou, čelem k divákovi.
 func _build_stand(p: Vector3) -> void:
 	var out := _outward(p)
-	var stand := Look.add(self, "stanek", p - out * 1.0, atan2(out.x, out.z), 0.78)
+	var stand := Look.add(self, "stanek", _stand_place(p), atan2(out.x, out.z), 0.78)
 	stand.set_meta("big", 0.9)
 	var prize := Look.add(stand, "palice", Vector3(0, 0.74, 0.12), 0.0, 1.15)
 	_prizes.append(prize)

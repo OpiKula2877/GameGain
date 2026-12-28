@@ -1,0 +1,6 @@
+# Satelitní parabola na trojnožce, míří proti ose Y vzhůru
+_mis = revolve([(0, 0), (0.18, 0.018), (0.36, 0.075), (0.5, 0.15), (0.515, 0.15), (0.51, 0.13), (0.37, 0.05), (0.18, -0.012), (0, -0.03)], segs=48)
+parabola = _mis | rot(62, 0, 0) | move(0, 0, 0.82) | mat("lak_parabola", color=(0.90, 0.88, 0.92), roughness=0.4)
+rameno = tube([(0, -0.02, 0.32), (0, -0.42, 0.72), (0, -0.52, 1.02)], r=0.018) | add(tube([(0, 0.02, 0.8), (0, 0.1, 0.62), (0, 0.04, 0.4)], r=0.03)) | mat("kov_stojan", color=(0.55, 0.55, 0.62), metallic=1, roughness=0.4)
+hlavice = cyl(0.055, 0.14, segs=22, axis="y", at=(0, -0.5, 1.06)) | bevel(all, 0.015, segs=2) | mat("lak_hlavice", color=(0.86, 0.22, 0.24), roughness=0.4)
+stojan = union([tube([(0, 0.02, 0.5), (0.34 * cos(a), 0.34 * sin(a) + 0.05, 0.0)], r=0.022) for a in [0.5, 2.64, 4.71]] + [cyl(0.035, 0.3, segs=18, at=(0, 0.03, 0.45))]) | mat("kov_stojan", color=(0.55, 0.55, 0.62), metallic=1, roughness=0.4)

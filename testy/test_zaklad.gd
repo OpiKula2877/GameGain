@@ -19,6 +19,9 @@ func test_maps_share_one_base() -> void:
 	ok(map is Hill)
 	ok(map is BoardMap)
 	map.free()
+	map = BoardMap.create("sidliste", Board.generate(30, random))
+	ok(map is Estate)
+	map.free()
 
 
 func test_heading_font_knows_czech() -> void:
