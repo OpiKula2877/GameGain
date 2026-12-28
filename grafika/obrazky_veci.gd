@@ -34,6 +34,7 @@ const THINGS := {
 	"vchod": ["cesta_vchod", 0.35, 0.2], "vykop": ["cesta_vykop", 0.4, 0.45], "hromada": ["cesta_hromada", 0.3, 0.3],
 	"bagr": ["cesta_bagr", 0.55, 0.25], "kaluz": ["cesta_kaluz", 0.3, 0.8],
 	"hodiny": ["sraz_hodiny", 0.35, 0.1], "pomnik": ["sraz_pomnik", 0.3, 0.12],
+	"kelimek": ["kelimky_kelimek", 0.0, 0.15],
 }
 
 
