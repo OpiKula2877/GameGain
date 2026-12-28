@@ -1,0 +1,5 @@
+# Stojan závory, rameno je zvlášť. Čep je v (0, -0.2, 0.95)
+stojan = box(0.5, 0.42, 1.1, at=(0, 0, 0.55)) | bevel(all, 0.06, segs=3) | mat("lak_zluta", color=(1.0, 0.78, 0.10), roughness=0.4)
+pata = box(0.7, 0.6, 0.12, at=(0, 0, 0.06)) | bevel(all, 0.03, segs=2) | mat("beton_pata", color=(0.80, 0.78, 0.80), roughness=0.9)
+cep = cyl(0.13, 0.12, segs=32, axis="y", at=(0, -0.24, 0.95)) | bevel(all, 0.02, segs=2) | mat("kov_cep", color=(0.75, 0.75, 0.82), metallic=1, roughness=0.3)
+pristroj = box(0.24, 0.03, 0.3, at=(0, -0.215, 0.58)) | bevel(all, 0.01, segs=1) | mat("guma_pristroj", color=(0.10, 0.09, 0.13), roughness=0.5)

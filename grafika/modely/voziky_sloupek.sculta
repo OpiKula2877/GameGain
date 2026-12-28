@@ -1,0 +1,6 @@
+# Parkovací sloupek: betonová pata a žlutočerný chránič, poloměr 0.4
+pata = cyl(0.4, 0.3, segs=48, at=(0, 0, 0.15)) | bevel(all, 0.06, segs=3) | mat("beton_pata", color=(0.80, 0.78, 0.80), roughness=0.9)
+zluta = union([cyl(0.25, 0.18, segs=40, at=(0, 0, 0.38 + 0.36 * i)) for i in range(3)]) | mat("lak_zluta", color=(1.0, 0.78, 0.10), roughness=0.4)
+cerna = union([cyl(0.252, 0.18, segs=40, at=(0, 0, 0.56 + 0.36 * i)) for i in range(2)]) | mat("guma_pruh", color=(0.10, 0.09, 0.13), roughness=0.6)
+hlavice = oblo(0, 0, 1.19, 0.25, 0.25, 0.13, 40) | mat("lak_zluta", color=(1.0, 0.78, 0.10), roughness=0.4)
+rany = union([box(0.1, 0.06, 0.16, at=(0.17, -0.2, 0.5)) | rot(0, 0, 12), box(0.14, 0.05, 0.06, at=(-0.1, -0.24, 0.9))]) | mat("kov_odreny", color=(0.60, 0.58, 0.62), metallic=1, roughness=0.5)

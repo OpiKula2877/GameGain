@@ -1,0 +1,11 @@
+# Prasátko na mince, předek míří proti ose Y, výška asi 1
+telo = union([oblo(0, 0.02, 0.5, 0.4, 0.5, 0.38, 48)]) | mat("lak_prase", color=(1.0, 0.52, 0.66), roughness=0.25)
+rypak = cyl(0.16, 0.16, segs=36, axis="y", at=(0, -0.52, 0.52)) | bevel(all, 0.04, segs=3) | mat("lak_rypak", color=(0.98, 0.38, 0.55), roughness=0.3)
+dirky = union([oblo(k * 0.06, -0.6, 0.53, 0.028, 0.02, 0.045, 18) for k in [-1, 1]]) | mat("guma_dirky", color=(0.35, 0.08, 0.18), roughness=0.6)
+nohy = union([cyl(0.1, 0.24, segs=26, at=(kx * 0.2, ky * 0.24 + 0.02, 0.12)) | bevel(all, 0.03, segs=2) for kx in [-1, 1] for ky in [-1, 1]]) | mat("lak_rypak", color=(0.98, 0.38, 0.55), roughness=0.3)
+usi = union([oblo(0, 0, 0, 0.12, 0.05, 0.16, 26) | rot(-24, k * 28, 0) | move(k * 0.24, -0.26, 0.86) for k in [-1, 1]]) | mat("lak_rypak", color=(0.98, 0.38, 0.55), roughness=0.3)
+bila = oci(0.14, -0.4, 0.67, 0.085)
+zor = union([oblo(k * 0.13, -0.475, 0.67, 0.04, 0.025, 0.045, 20) for k in [-1, 1]]) | mat("zornice", color=(0.03, 0.02, 0.04), roughness=0.05)
+ocas = koncetina([(0, 0.48, 0.56), (0.12, 0.6, 0.64), (-0.08, 0.64, 0.74), (0.04, 0.6, 0.8)], 0.032, 0.02) | mat("lak_rypak", color=(0.98, 0.38, 0.55), roughness=0.3)
+skvira = box(0.05, 0.3, 0.04, at=(0, 0.06, 0.875)) | bevel(all, 0.01, segs=1) | mat("guma_dirky", color=(0.35, 0.08, 0.18), roughness=0.6)
+penize = cyl(0.2, 0.05, segs=40, axis="x", at=(0, 0.06, 1.0)) | bevel(all, 0.012, segs=2) | mat("zlato", color=(1.0, 0.76, 0.16), metallic=0.45, roughness=0.32, emissive=(0.32, 0.2, 0.02))
