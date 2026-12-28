@@ -1,0 +1,12 @@
+# Pomník neznámého instalatéra: žulový sokl a bronzový hrdina se zvonem na odpad. Výška 2,6, kouká proti ose Y
+sokl = union([box(1.15, 1.15, 0.18, at=(0, 0, 0.09)), box(0.92, 0.92, 0.14, at=(0, 0, 0.24)), box(0.72, 0.72, 0.72, at=(0, 0, 0.62)), box(0.86, 0.86, 0.1, at=(0, 0, 1.0))]) | bevel(sharp, 0.022, segs=2) | mat("beton_zula", color=(0.72, 0.50, 0.48), roughness=0.8)
+deska = box(0.46, 0.03, 0.3, at=(0, -0.37, 0.64)) | bevel(all, 0.01, segs=2) | mat("kov_deska", color=(1.0, 0.74, 0.28), metallic=1, roughness=0.35)
+kapka = union([oblo(0, -0.388, 0.62, 0.05, 0.012, 0.05, 20), cone(0.045, 0.004, 0.1, segs=20) | scale(1, 0.26, 1) | move(0, -0.388, 0.69)]) | mat("tma", color=(0.30, 0.16, 0.10), roughness=0.6)
+_nohy = union([koncetina([(k * 0.09, 0, 1.42), (k * 0.11, 0, 1.25), (k * 0.12, 0, 1.10)], 0.085, 0.075) for k in [-1, 1]] + [oblo(k * 0.125, -0.05, 1.085, 0.075, 0.125, 0.05, 22) for k in [-1, 1]])
+_trup = union([oblo(0, 0, 1.55, 0.2, 0.15, 0.24, 32), oblo(0, -0.05, 1.50, 0.17, 0.15, 0.17, 28)])
+_hlava = union([oblo(0, -0.01, 1.89, 0.125, 0.125, 0.14, 28), oblo(0, -0.13, 1.87, 0.034, 0.045, 0.034, 16), oblo(-0.045, -0.115, 1.825, 0.05, 0.03, 0.022, 16), oblo(0.045, -0.115, 1.825, 0.05, 0.03, 0.022, 16)])
+_cepice = union([oblo(0, 0.01, 1.99, 0.145, 0.145, 0.07, 28), oblo(0, -0.12, 1.965, 0.1, 0.09, 0.018, 24)])
+_ruce = union([koncetina([(0.17, 0, 1.68), (0.32, -0.02, 1.80), (0.33, -0.05, 2.06)], 0.062, 0.05), koncetina([(-0.17, 0, 1.68), (-0.33, -0.02, 1.56), (-0.17, -0.12, 1.46)], 0.062, 0.05), oblo(0.33, -0.05, 2.08, 0.06, 0.06, 0.06, 20), oblo(-0.15, -0.13, 1.455, 0.06, 0.05, 0.055, 20)])
+_zvon = union([cyl(0.022, 0.5, segs=16, at=(0.33, -0.05, 2.24)), revolve([(0, 2.62), (0.15, 2.62), (0.15, 2.585), (0.115, 2.53), (0.04, 2.485), (0, 2.48)], segs=28) | move(0.33, -0.05, 0)])
+hrdina = union([_nohy, _trup, _hlava, _cepice, _ruce, _zvon]) | mat("kov_patina", color=(0.30, 0.66, 0.56), metallic=0.2, roughness=0.6)
+opasek = torus(0.178, 0.026, segs=32, rings=10) | scale(1, 0.92, 1) | move(0, -0.02, 1.42) | mat("kov_zlato", color=(1.0, 0.72, 0.26), metallic=1, roughness=0.35)
