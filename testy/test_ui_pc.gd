@@ -36,6 +36,32 @@ func test_result_shows_clubs_only_when_awarded() -> void:
 	dry.free()
 
 
+## Aktivitu hraje jeden, druhý jen fandí a „Připraveno“ u sebe nikdy neuvidí.
+func test_solo_rules_show_one_player_and_one_fan() -> void:
+	var s := UiSamples.state()
+	var info: Dictionary = MinigameRegistry.create("serif").info().merged({kind = "solo"}, true)
+	var r := RulesScreen.new(info, "prachy", s.players)
+	r.set_waiting([s.players[1].name])
+	eq([r._windows[0].state.text, r._windows[1].state.text], ["Fandí", "Čeká se"])
+	r.set_waiting([])
+	eq([r._windows[0].state.text, r._windows[1].state.text], ["Fandí", "Připraveno"])
+	eq([r._windows[0].check.visible, r._windows[1].check.visible], [false, true])
+	r.free()
+
+
+func test_solo_result_lights_stars_by_points() -> void:
+	var s := UiSamples.state()
+	for points in 4:
+		var e := {player = 1, info = {title = "Automat", kind = "solo"}, points = points, amount = points * 2}
+		var r := SoloResultScreen.new(e, s.players[1], "Hezký pokus.")
+		tree.root.add_child(r)
+		r.show_all()
+		eq(r.stars_lit(), points)
+		eq(r._gain.visible, points > 0, "nula prachů se neukazuje")
+		eq(r._gain.value, points * 2)
+		r.queue_free()
+
+
 func test_ready_check_sits_on_the_portrait() -> void:
 	var s := UiSamples.state()
 	var r := RulesScreen.new(MinigameRegistry.create("serif").info(), "prachy", s.players)

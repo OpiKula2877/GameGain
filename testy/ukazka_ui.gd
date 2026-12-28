@@ -54,7 +54,7 @@ func _phones() -> void:
 func _phone_shot(name: String, views: Array) -> void:
 	var row := Ui.row(12)
 	root.add_child(row)
-	views = views.slice(0, 3) if views.size() > 3 else views
+	views = views.slice(-3) if name == "pravidla" else views.slice(0, 3)
 	var flat := views.filter(func(v: Dictionary) -> bool: return v.get("landscape", false))
 	views = views.filter(func(v: Dictionary) -> bool: return not v.get("landscape", false))
 	for i in views.size() + (0 if views.is_empty() else 1):
@@ -141,6 +141,13 @@ func _pc() -> void:
 		if r.size() > 5:
 			e.clubs = r[5]
 		await _pc_shot("vysledek_" + r[0], func() -> Control: return ResultScreen.new(e, s.players, "Trpaslík Zdenda vítězí. Babka Bonga si jde sednout do kouta."), Callable(), [1.2])
+	for points in [0, 2, 3]:
+		var solo := {player = 1, info = {title = "Automat", kind = "solo"}, points = points, amount = points * 2}
+		await _pc_shot("aktivita_%d" % points, func() -> Control: return SoloResultScreen.new(solo, s.players[1], "Automat zabliká a tváří se, že tě nezná."),
+				func(c: SoloResultScreen) -> void: c.run(), [1.6])
+	var solo_info: Dictionary = MinigameRegistry.create("serif").info().merged({kind = "solo", title = "Automat"}, true)
+	await _pc_shot("pravidla_solo", func() -> Control: return RulesScreen.new(solo_info, "prachy", s.players),
+			func(c: RulesScreen) -> void: c.set_waiting([s.players[1].name]))
 	await _pc_shot("finale_pc", func() -> Control: return FinaleScreen.new(s.players),
 			func(c: FinaleScreen) -> void: c.run(UiSamples.finale()), [1.0, 5.5, 4.0])
 	await _pc_shot("statistiky_pc", func() -> Control: return StatsScreen.new(s, 0))

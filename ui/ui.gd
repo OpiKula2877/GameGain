@@ -14,6 +14,7 @@ const ROSE := Color("ef5d75")
 const GOLD := Color("ffcf4a")
 const PLAYER := [Color("ff8a3d"), Color("4fc3d9")]
 ## Čím se minihra ovládá, slovy pod ikonou.
+const KIND_NAMES := {"duel": "Proti sobě", "coop": "Spolu", "solo": "Jen pro jednoho"}
 const CONTROLS := {joystick = "Joystick", tlacitko = "Tlačítko", podrzeni = "Podrž a pusť", svih = "Švihni",
 		tah = "Kresli prstem", naklon = "Nakláněj telefon", vyber = "Vyber", kolecko = "Otáčej kolečkem",
 		posuvnik = "Posouvej", klepani = "Klepej"}
@@ -139,7 +140,11 @@ static func badge(text: String, color := ROSE, size := 20) -> Sticker:
 
 ## Štítek, jestli se hraje proti sobě, nebo spolu.
 static func kind_badge(kind: String, size := 20) -> Sticker:
-	return badge("Proti sobě" if kind == "duel" else "Spolu", ROSE if kind == "duel" else LEAF, size)
+	return badge(KIND_NAMES[kind], kind_color(kind), size)
+
+
+static func kind_color(kind: String) -> Color:
+	return {"duel": ROSE, "coop": LEAF, "solo": NEON}[kind]
 
 
 static func money(n: int, size := 34.0) -> Counter:

@@ -364,6 +364,19 @@ func _handlers() -> Dictionary:
 			_say("rvacka" if e.stake != "rozstrel" else "rozstrel")
 			await draw.run(),
 		"vysledek": _on_result,
+		"aktivita": func(e):
+			_hud.show_title("Aktivita: " + e.info.title, Ui.PLAYER[e.player])
+			await _pause_for(1.8),
+		"aktivita_konec": func(e):
+			_hud.visible = false
+			_hud.show_title("")
+			_hud.hush()
+			_refresh_hud()
+			var s := SoloResultScreen.new(e, flow.state.players[e.player])
+			_show(s)
+			await s.run()
+			_show(null)
+			_hud.visible = true,
 		"finale": func(e):
 			_hill.follow(-1)
 			_hud.show_title("GONG!", Ui.GOLD)

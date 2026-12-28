@@ -19,7 +19,8 @@ static func phone_views() -> Dictionary:
 				{rolled = true, value = 0, take = 0, text = "Zazpívej refrén poslední písničky, kterou si pamatuješ. Falešně to nevadí, potichu ano."}],
 		"pravidla": [rules, rules.merged({title = "Sumo na gauči", kind = "duel", stake = "O Hulivu", ready = false, landscape = true,
 				controls = ["joystick", "tlacitko"], rules = "Vystrkej soupeře z gauče. Dvě shození stačí."}, true),
-				rules.merged({title = "Minové pole", kind = "duel", rules = "Schovej 3 miny. Pak odkrývej soupeřovo pole: každé políčko je bod, mina bere všechno. Přestat jde kdykoli."}, true)],
+				rules.merged({title = "Minové pole", kind = "duel", rules = "Schovej 3 miny. Pak odkrývej soupeřovo pole: každé políčko je bod, mina bere všechno. Přestat jde kdykoli."}, true),
+				rules.merged({title = "Automat", kind = "solo", stake = "Až 6 prachů", controls = ["tlacitko"], rules = "Zastav válce. Tři stejné berou nejvíc."}, true)],
 		"finale": [{tie = false, text = "42 prachů, 3 Palice"}, {tie = true, text = "12 prachů, 1 Palice"}],
 		"statistiky": [{won = true, puffs = 7, wins = 5, earned = 64, spent = 40}, {won = false, puffs = 10, wins = 2, earned = 38, spent = 20}],
 	}

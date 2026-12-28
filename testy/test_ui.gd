@@ -20,13 +20,21 @@ func test_pieces_are_valid_nodes() -> void:
 		c.queue_free()
 
 
+func test_kind_badge_knows_every_kind() -> void:
+	var texts := {duel = "Proti sobě", coop = "Spolu", solo = "Jen pro jednoho"}
+	for kind: String in texts:
+		var b := Ui.kind_badge(kind)
+		ok(b.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == texts[kind]), kind)
+		b.free()
+
+
 func test_pictures_exist() -> void:
 	for name in CONTROLS:
 		ok(Ui.picture("ovladani_" + name).texture != null, name)
 		ok(Ui.CONTROLS.has(name), "popis " + name)
 	for p: Dictionary in Data.read("postavy"):
 		ok(Ui.picture("portret_" + p.id).texture != null, p.id)
-	for name in ["mince", "palice", "brko", "kostka", "ctyrsten", "koukej", "kaktus", "houba", "konopi", "revolver", "gauc",
+	for name in ["mince", "palice", "brko", "kostka", "ctyrsten", "koukej", "hvezda", "kaktus", "houba", "konopi", "revolver", "gauc",
 			"mina", "sud", "cednik", "koule", "baret", "lucerna", "chata", "kapr", "babka", "kamen"]:
 		ok(Ui.picture(name).texture != null, name)
 
