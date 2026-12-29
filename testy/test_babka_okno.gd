@@ -498,3 +498,24 @@ func test_two_scolds_do_not_cover_each_other() -> void:
 	ok(absf(heights[0] - heights[1]) / screen > 0.07, "nápisy přes sebe: %s z %.0f" % [heights, screen])
 	s.queue_free()
 	await tree.process_frame
+
+
+func test_scold_fits_the_screen_even_at_the_start() -> void:
+	# Nejdelší výčitka je třetí v pořadí, s dalším chycením se točí dokola.
+	for spec: Array in [[0, 3.0], [1, 3.0], [1, 98.0]]:
+		_start()
+		_wait_for("kouka")
+		g._pos[spec[0]] = spec[1]
+		g._catches[spec[0]] = 2
+		var s := _open_scene()
+		g._catch(spec[0])
+		s.show_view(_pc())
+		var shout: Label3D = s.world.get_children().filter(func(n: Node) -> bool: return n is Label3D)[0]
+		var half := shout.font.get_string_size(shout.text, HORIZONTAL_ALIGNMENT_LEFT, -1, shout.font_size).x * shout.pixel_size / 2.0
+		var screen: Vector2 = s.camera.get_viewport().get_visible_rect().size
+		for side: float in [-half, half]:
+			# Přepočet na televizi 16 : 9, okno ve zkoušce je čtvercové.
+			var edge := 0.5 + (s.camera.unproject_position(shout.position + Vector3(side, 0, 0)).x - screen.x / 2.0) / screen.y * 9.0 / 16.0
+			ok(edge > 0.01 and edge < 0.99, "„%s“ má okraj na %.2f" % [shout.text, edge])
+		s.queue_free()
+		await tree.process_frame

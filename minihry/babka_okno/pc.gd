@@ -70,7 +70,10 @@ func _scold(p: int, count: int) -> void:
 	shake(0.6)
 	var at := _sneakers[p].position
 	# Zadnímu se nadává o patro výš, ať se dvě výčitky nepřekryjí.
-	pop(at + Vector3(0, 3.3 if p == 0 else 2.4, 0.3), SCOLDS[count % SCOLDS.size()], Ui.ROSE, 0.5)
+	# Dlouhá výčitka na kraji dvora se posune, ať je vidět celá.
+	var words := SCOLDS[count % SCOLDS.size()]
+	var edge := 7.2 - words.length() * 0.21
+	pop(Vector3(clampf(at.x, -edge, edge), at.y + (3.3 if p == 0 else 2.4), at.z + 0.3), words, Ui.ROSE, 0.5)
 	Look.burst(world, at + Vector3(0, 0.8, 0), [Color("7fb23a"), Color("4f8a2a"), Color("e8413a")] as Array[Color], 30, 3.4, 0.1)
 
 
