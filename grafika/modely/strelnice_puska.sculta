@@ -1,0 +1,5 @@
+# Vzduchovka, hlaveň proti ose Y, úchop v počátku
+hlaven = cyl(0.045, 1.0, segs=24, axis="y", at=(0, -0.7, 0.06)) | mat("kov_hlaven", color=(0.34, 0.35, 0.44), metallic=1, roughness=0.35)
+usti = cyl(0.065, 0.12, segs=24, axis="y", at=(0, -1.16, 0.06)) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.4)
+pazba = extrude2d(fillet2d([(-0.62, 0.02, 0.02), (0.1, 0.05, 0.03), (0.62, -0.04, 0.04), (0.64, -0.3, 0.05), (0.2, -0.12, 0.06), (-0.08, -0.08, 0.04), (-0.62, -0.06, 0.02)], segs=4), -0.055, 0.055, plane="yz") | bevel(sharp, 0.02, segs=2) | mat("drevo_pazba", color=(0.74, 0.42, 0.20), roughness=0.5)
+muska = box(0.02, 0.04, 0.07, at=(0, -1.12, 0.14)) | mat("kov_hlaven", color=(0.34, 0.35, 0.44), metallic=1, roughness=0.35)

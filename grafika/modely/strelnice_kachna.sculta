@@ -1,0 +1,9 @@
+# Plechová kachna na tyči, z boku, plave doprava. Střed terče je v počátku, výška asi 1
+_telo = [(-0.62, 0.16), (-0.46, -0.08), (-0.3, -0.26), (0.1, -0.32), (0.38, -0.2), (0.46, 0.0), (0.4, 0.14), (0.44, 0.26), (0.5, 0.3), (0.72, 0.3), (0.74, 0.36), (0.55, 0.44), (0.5, 0.56), (0.36, 0.64), (0.2, 0.6), (0.12, 0.46), (0.14, 0.3), (0.08, 0.18), (-0.2, 0.14), (-0.42, 0.18)]
+telo = extrude2d(fillet2d([(p[0], p[1], 0.05) for p in _telo], segs=4), -0.05, 0.05, plane="xz") | bevel(sharp, 0.015, segs=2) | mat("lak_kachna", color=(1.0, 0.78, 0.12), roughness=0.3)
+zobak = extrude2d([(0.5, 0.31), (0.78, 0.29), (0.8, 0.37), (0.53, 0.45)], -0.065, 0.065, plane="xz") | bevel(sharp, 0.015, segs=2) | mat("lak_zobak", color=(1.0, 0.38, 0.08), roughness=0.3)
+terc = cyl(0.22, 0.13, segs=36, axis="y", at=(-0.02, 0, -0.06)) | mat("lak_bila", color=(1.0, 0.96, 0.88), roughness=0.4)
+terc2 = cyl(0.15, 0.145, segs=36, axis="y", at=(-0.02, 0, -0.06)) | mat("lak_cervena", color=(0.90, 0.13, 0.13), roughness=0.4)
+terc3 = cyl(0.07, 0.16, segs=30, axis="y", at=(-0.02, 0, -0.06)) | mat("lak_bila", color=(1.0, 0.96, 0.88), roughness=0.4)
+oko = cyl(0.045, 0.13, segs=24, axis="y", at=(0.38, 0, 0.47)) | mat("zornice", color=(0.03, 0.02, 0.04), roughness=0.1)
+tyc = cyl(0.035, 0.9, segs=16, at=(0, 0.08, -0.6)) | mat("kov_tyc", color=(0.6, 0.6, 0.68), metallic=1, roughness=0.4)
