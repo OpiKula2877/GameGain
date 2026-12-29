@@ -1,0 +1,12 @@
+# Gauč po tetě: délka 2,2 podél X, hloubka 0,86, sedí na podlaze, opěradlo na +Y. Má za sebou tři stěhování a jednu kočku
+_LAT = "latka_potah"
+ram = box(2.1, 0.8, 0.26, at=(0, 0, 0.25)) | bevel(all, 0.07, segs=4) | mat("latka_ram", color=(0.62, 0.25, 0.10), roughness=0.95)
+sedaky = union([box(0.84, 0.64, 0.2) | bevel(all, 0.075, segs=5) | rot(0, k * 2, 0) | move(k * 0.43, -0.09, 0.45) for k in [-1, 1]]) | mat("latka_potah", color=(0.95, 0.52, 0.16), roughness=0.95)
+operadlo = union([box(0.86, 0.24, 0.52) | bevel(all, 0.1, segs=5) | rot(-10, k * 1.5, 0) | move(k * 0.43, 0.29, 0.68) for k in [-1, 1]]) | mat("latka_potah", color=(0.95, 0.52, 0.16), roughness=0.95)
+rucky = union([(box(0.24, 0.8, 0.42, at=(0, 0, 0.42)) | bevel(all, 0.07, segs=4)) | add(cyl(0.155, 0.84, segs=30, axis="y", at=(0, 0, 0.64))) | move(k * 0.96, 0, 0) for k in [-1, 1]]) | mat("latka_ram", color=(0.62, 0.25, 0.10), roughness=0.95)
+knofliky = union([sphere(0.032, segs=16, rings=8, at=(k * 0.43 + dx, 0.155, 0.7)) for k in [-1, 1] for dx in [-0.2, 0.2]] + [cyl(0.07, 0.02, segs=24, axis="y", at=(k * 0.96, -0.425, 0.64)) for k in [-1, 1]]) | mat("lak_knoflik", color=(1.0, 0.80, 0.36), roughness=0.4)
+pruhy = union([box(0.07, 0.655, 0.206) | bevel(all, 0.03, segs=2) | move(k * 0.43 + dx, -0.09, 0.4505) for k in [-1, 1] for dx in [-0.22, 0, 0.22]]) | mat("latka_pruh", color=(0.99, 0.80, 0.42), roughness=0.95)
+nohy = union([cone(0.05, 0.035, 0.14, segs=18, at=(x, y, 0.07)) for x in [-0.92, 0.92] for y in [-0.3, 0.3]]) | mat("drevo_noha", color=(0.34, 0.17, 0.09), roughness=0.5)
+paska = box(0.3, 0.02, 0.08) | rot(0, 24, 0) | move(-0.3, -0.408, 0.26) | add(box(0.3, 0.02, 0.08) | rot(0, -30, 0) | move(-0.3, -0.412, 0.26)) | mat("kov_paska", color=(0.72, 0.72, 0.70), metallic=0.3, roughness=0.4)
+pero = sweep(circle2d(0.011, segs=8), [(0.62 + 0.045 * cos(i * 0.7), -0.16 + 0.045 * sin(i * 0.7), 0.53 + 0.0045 * i) for i in range(46)]) | mat("kov_pero", color=(0.80, 0.78, 0.72), metallic=1, roughness=0.3)
+polstarek = box(0.36, 0.13, 0.36) | bevel(all, 0.06, segs=4) | rot(-16, 40, 8) | move(-0.62, 0.05, 0.72) | mat("vlna_polstarek", color=(0.24, 0.52, 0.46), roughness=1)
