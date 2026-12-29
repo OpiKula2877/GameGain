@@ -1,0 +1,4 @@
+# Lopata na sníh zapíchnutá šikmo, spodek ve výšce 0
+nasada = cylinder(0.028, 1.15, at=(0, 0, 0.85), segs=18) | mat("drevo_nasada", color=(0.86, 0.58, 0.34), roughness=0.8)
+drzadlo = koncetina([(-0.13, 0, 1.42), (-0.06, 0, 1.47), (0.06, 0, 1.47), (0.13, 0, 1.42)], 0.03, 0.03) | mat("guma_drzadlo", color=(0.95, 0.30, 0.24), roughness=0.4)
+list = box(0.46, 0.05, 0.46, at=(0, 0, 0.18)) | bevel(sharp, 0.02, segs=2) | mat("lak_lopata", color=(0.95, 0.30, 0.24), roughness=0.4)

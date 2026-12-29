@@ -1,0 +1,13 @@
+# Velký rentgen na zavazadla, šířka 3,2, hloubka 1,8, výška 2,5 bez monitoru. Tunel kouká do kamery
+skrin = box(3.2, 1.8, 2.1) | bevel(all, 0.14, segs=4) | move(0, 0, 1.2) | cut(box(1.7, 3, 1.15, at=(0, 0, 1.3))) | mat("lak_skrin", color=(0.88, 0.91, 0.90), roughness=0.4)
+sokl = box(3.0, 1.7, 0.22, at=(0, 0, 0.11)) | mat("lak_sokl", color=(0.16, 0.24, 0.26), roughness=0.5)
+pas = box(1.62, 2.7, 0.12) | bevel(sharp, 0.05, segs=3) | move(0, -0.3, 0.76) | mat("guma_pas", color=(0.12, 0.14, 0.15), roughness=0.8)
+boky = union([box(0.1, 2.76, 0.24) | bevel(sharp, 0.03, segs=2) | move(k * 0.86, -0.3, 0.72) for k in [-1, 1]]) | mat("lak_pruh", color=(0.08, 0.50, 0.50), roughness=0.4)
+nohy = union([box(0.12, 0.12, 0.66, at=(k * 0.76, -1.5, 0.33)) for k in [-1, 1]]) | mat("kov_noha", color=(0.44, 0.50, 0.52), metallic=1, roughness=0.45)
+tma = box(1.7, 0.1, 1.15, at=(0, 0.5, 1.3)) | mat("neon_tma", color=(0.10, 0.60, 0.56), roughness=0.6, emissive=(0.02, 0.42, 0.38))
+trasne = union([box(0.19, 0.03, 0.8, at=(-0.72 + 0.205 * i, -0.8 - 0.02 * (i % 2), 1.44)) for i in range(8)]) | mat("guma_trasne", color=(0.20, 0.26, 0.28), roughness=0.7)
+pruh = union([box(3.24, 0.03, 0.12, at=(0, -0.9, 0.42)), box(3.24, 0.03, 0.05, at=(0, -0.9, 0.56))]) | mat("lak_pruh", color=(0.08, 0.50, 0.50), roughness=0.4)
+vystraha = union([extrude2d([(-0.24, -0.2), (0.24, -0.2), (0, 0.22)], -0.02, 0.02, plane="xz") | move(k * 1.22, -0.91, 1.62) for k in [-1, 1]]) | mat("lak_vystraha", color=(1.0, 0.78, 0.10), roughness=0.4)
+znak = union([extrude2d([(0, 0)] + [(0.12 * cos(pi * (a + 10 * i) / 180), 0.12 * sin(pi * (a + 10 * i) / 180)) for i in range(7)], -0.02, 0.02, plane="xz") | move(k * 1.22, -0.92, 1.58) for k in [-1, 1] for a in [60, 180, 300]]) | mat("lak_znak", color=(0.08, 0.08, 0.10), roughness=0.5)
+kontrolky = union([cyl(0.05, 0.04, segs=20, axis=y, at=(k * 1.22 + 0.16 * i, -0.91, 1.18)) for k in [-1, 1] for i in [-1, 0, 1]]) | mat("neon_kontrolka", color=(0.5, 1.0, 0.6), roughness=0.4, emissive=(0.15, 0.9, 0.35))
+stojan = union([box(0.16, 0.16, 0.4, at=(k * 0.9, 0, 2.4)) for k in [-1, 1]]) | mat("kov_noha", color=(0.44, 0.50, 0.52), metallic=1, roughness=0.45)

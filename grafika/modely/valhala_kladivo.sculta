@@ -1,0 +1,7 @@
+# Zlaté Thorovo kladivo nad políčkem s aktivitou, střed v počátku, výška 0,85
+hlavice = box(0.62, 0.27, 0.27, at=(0, 0, 0.23)) | bevel(all, 0.055, segs=3) | mat("lak_kladivo", color=(1.0, 0.74, 0.16), roughness=0.3, emissive=(0.62, 0.32, 0.02))
+cela = union([box(0.09, 0.32, 0.32, at=(k * 0.29, 0, 0.23)) | bevel(all, 0.035, segs=3) for k in [-1, 1]]) | mat("lak_celo", color=(1.0, 0.84, 0.36), roughness=0.3, emissive=(0.55, 0.32, 0.04))
+blesk = union([extrude2d([(0.02, 0.12), (-0.09, -0.02), (-0.015, -0.02), (-0.03, -0.12), (0.09, 0.03), (0.01, 0.03), (0.06, 0.12)], y - 0.012, y + 0.012, plane="xz") | move(0, 0, 0.23) for y in [-0.14, 0.14]]) | mat("neon_blesk", color=(0.45, 1.0, 0.95), roughness=0.3, emissive=(0.30, 1.0, 0.92))
+drik = cyl(0.05, 0.42, segs=18, at=(0, 0, -0.08)) | mat("kuze_drik", color=(0.52, 0.20, 0.12), roughness=0.6)
+omotky = union([torus(0.053, 0.014, segs=20, rings=8) | rot(12, 0, 0) | move(0, 0, -0.2 + 0.075 * i) for i in range(4)]) | mat("lak_celo", color=(1.0, 0.84, 0.36), roughness=0.3, emissive=(0.55, 0.32, 0.04))
+hruska = torus(0.062, 0.024, segs=22, rings=10) | rot(90, 0, 0) | move(0, 0, -0.33) | mat("lak_celo", color=(1.0, 0.84, 0.36), roughness=0.3, emissive=(0.55, 0.32, 0.04))

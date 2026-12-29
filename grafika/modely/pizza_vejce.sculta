@@ -1,0 +1,5 @@
+# Volské oko, šířka 1
+_tvar = [((0.44 + 0.045 * sin(3 * a * pi / 24) + 0.03 * cos(5 * a * pi / 24)) * cos(a * pi / 24), (0.4 + 0.045 * sin(3 * a * pi / 24) + 0.03 * cos(5 * a * pi / 24)) * sin(a * pi / 24)) for a in range(48)]
+bilek = extrude2d(_tvar, 0, 0.08) | bevel(sharp, 0.032, segs=4) | mat("lak_bilek", color=(1.0, 0.98, 0.93), roughness=0.25)
+kraj = extrude2d([(p[0] * 1.045, p[1] * 1.045) for p in _tvar], 0, 0.028) | mat("kuze_kraj", color=(0.80, 0.52, 0.20), roughness=0.6)
+zloutek = oblo(0.04, -0.03, 0.08, 0.185, 0.185, 0.13, 44) | mat("lak_zloutek", color=(1.0, 0.62, 0.04), roughness=0.1)

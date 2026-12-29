@@ -133,12 +133,32 @@ func test_stand_refused() -> void:
 	eq(f.state.current, 1)
 
 
-func test_cannot_afford_stand_passes() -> void:
+func test_stand_stops_even_without_money() -> void:
+	var f := _ready_to_roll([6])
+	f.state.players[0].pos = 5
+	eq(_kinds(_roll(f)), ["hod", "posun", "stanek"])
+	eq(f.phase, "stanek")
+	eq(f.state.players[0].pos, 9)
+	eq(f.view_for(0).missing, 10, "chybí 10 z 20 prachů")
+
+
+func test_stand_without_money_sells_nothing() -> void:
 	var f := _ready_to_roll([6])
 	f.state.players[0].pos = 5
 	_roll(f)
-	eq(f.state.players[0].pos, 11)
-	eq(f.phase, "hod")
+	var ev := f.act(0, {a = "koupit", ano = true, step = f.step})
+	eq(ev[0], {e = "bez_nakupu", player = 0, missing = 10})
+	eq(f.state.players[0].clubs, 0)
+	eq(f.state.players[0].pos, 11, "zbytek hodu se dojde")
+	eq(f.state.current, 1)
+
+
+func test_stand_with_money_misses_nothing() -> void:
+	var f := _ready_to_roll([6])
+	f.state.players[0].pos = 5
+	f.state.players[0].money = 25
+	_roll(f)
+	eq(f.view_for(0).missing, 0)
 
 
 func test_toll_moves_actual_amount() -> void:
@@ -211,6 +231,30 @@ func test_round_finishes_after_top() -> void:
 	eq(f.state.current, 1)
 	_roll(f)
 	eq(f.phase, "finale")
+
+
+## Schody do Valhaly: první na vrcholu vyhrává celou partii, i když je jinak pozadu.
+func test_first_in_valhalla_wins_at_once() -> void:
+	for seat in 2:
+		var rolls: Array[int] = [1, 3]
+		if seat == 0:
+			rolls = [3]
+		var f := _ready_to_roll(rolls, {map = "valhala"})
+		var top := f.state.board.top()
+		f.state.players[seat].pos = top - 2
+		f.state.players[1 - seat].clubs = 7
+		if seat == 1:
+			_roll(f)
+		var events := _roll(f)
+		eq(_kinds(events).slice(-2), ["vrchol", "vitez"])
+		eq(events[-1].player, seat)
+		eq(f.state.players[seat].clubs, 1, "a k tomu jedna Palice")
+		eq(f.phase, "huliva")
+		eq(f.view_for(1 - seat).screen, "huliva", "poražený hází finální Hulivou")
+		f.act(1 - seat, {a = "huliva_hod", step = f.step})
+		f.act(1 - seat, {a = "huliva_konec", stopka = false, step = f.step})
+		eq(f.view_for(seat).screen, "statistiky")
+		ok(f.view_for(seat).won and not f.view_for(1 - seat).won)
 
 
 func test_top_gives_one_club_only_to_first() -> void:

@@ -1,0 +1,6 @@
+# Celnická čepice s kšiltem, počátek je na temeni hlavy
+dno = loft([(0.0, [(0.27 * cos(pi * i / 16), 0.27 * sin(pi * i / 16)) for i in range(32)]), (0.14, [(0.38 * cos(pi * i / 16), 0.36 * sin(pi * i / 16) - 0.03) for i in range(32)]), (0.2, [(0.34 * cos(pi * i / 16), 0.32 * sin(pi * i / 16) - 0.03) for i in range(32)])]) | mat("latka_cepice", color=(0.10, 0.40, 0.42), roughness=0.9)
+pas = cyl(0.278, 0.1, segs=44, at=(0, 0, -0.03)) | mat("latka_pas", color=(0.05, 0.16, 0.20), roughness=0.9)
+snura = torus(0.28, 0.016, segs=44, rings=8, at=(0, 0, 0.015)) | mat("kov_zlato", color=(1.0, 0.76, 0.25), metallic=1, roughness=0.3)
+ksilt = oblo(0, -0.25, -0.06, 0.22, 0.17, 0.028, 34) | rot(0, 0, 0) | mat("lak_ksilt", color=(0.04, 0.05, 0.07), roughness=0.2)
+odznak = union([cyl(0.065, 0.03, segs=28, axis=y, at=(0, -0.33, 0.1)), extrude2d([(0.1 * cos(pi * i / 5 + pi / 2) * (1 if i % 2 == 0 else 0.55), 0.1 * sin(pi * i / 5 + pi / 2) * (1 if i % 2 == 0 else 0.55)) for i in range(10)], -0.012, 0.012, plane="xz") | move(0, -0.325, 0.1)]) | mat("kov_zlato", color=(1.0, 0.76, 0.25), metallic=1, roughness=0.3)

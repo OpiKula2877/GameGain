@@ -2,9 +2,13 @@ class_name GameFlow
 ## Průběh partie. Přijímá akce hráčů, mění stav a vrací události pro animace na PC.
 ## Prázdné pole událostí znamená, že se akce zahodila.
 
+## Na těchhle mapách vyhrává celou partii ten, kdo je první na vrcholu. Palice se nesčítají.
+const RACE_MAPS := ["valhala"]
 const TOLL := 3
 const PAYDAY := 3
 const FINE := 3
+## Prachy za aktivitu podle bodů.
+const ACTIVITY_PAY: Array[int] = [0, 2, 4, 6]
 
 var state: GameState
 var phase := "figurky"
@@ -26,13 +30,18 @@ var _after_huliva := ""
 var _huliva := {}
 var _factory: Callable
 var _ids: Array[String] = []
+var _activities: Array[String] = []
+## Kdo hraje aktivitu sám, jinak -1.
+var _solo := -1
 var _confirmed: Array[bool] = [false, false]
 
 
-func _init(s: GameState, minigame_factory := Callable(), minigame_ids: Array[String] = []) -> void:
+func _init(s: GameState, minigame_factory := Callable(), minigame_ids: Array[String] = [],
+		activity_ids: Array[String] = []) -> void:
 	state = s
 	_factory = minigame_factory
 	_ids = minigame_ids
+	_activities = activity_ids
 	if s.round > 0:
 		phase = "hod"
 
@@ -70,7 +79,7 @@ func act(player: int, action: Dictionary) -> Array[Dictionary]:
 		["pravidla", "pripraven"]:
 			return _confirm(player)
 		["minihra", "vstup"]:
-			if action.get("data") is Dictionary:
+			if action.get("data") is Dictionary and _solo in [-1, player]:
 				minigame.handle_input(player, action.data)
 				var out: Array[Dictionary] = [{e = "vstup", player = player}]
 				return out + _check_result()
@@ -131,7 +140,7 @@ func _phase_view(who: int) -> Dictionary:
 		"stanek":
 			if who == state.current:
 				return {screen = "stanek", price = Economy.stand_price(state, _stand),
-						money = me.money}
+						money = me.money, missing = Economy.missing(state, who, _stand)}
 			return _wait("Koukej na PC", "%s smlouvá u stánku." % player_name(state.current))
 		"huliva":
 			if who == _pending[0]:
@@ -139,12 +148,16 @@ func _phase_view(who: int) -> Dictionary:
 						value = _huliva.get("value", 0), take = _huliva.get("take", 0),
 						text = _huliva.get("text", "")}
 			return _wait("Huliva", "Hází %s. Tvař se soucitně." % player_name(_pending[0]))
+		"pravidla", "minihra" when _solo == 1 - who:
+			return _wait("Koukej na PC", "%s má aktivitu. Přej štěstí, nebo aspoň dělej, že jo." % player_name(_solo))
 		"pravidla":
 			var info := minigame.info()
 			return {screen = "pravidla", title = info.title, rules = info.rules, kind = info.kind,
-					stake = Stake.NAMES[stake], ready = _confirmed[maxi(who, 0)]}
+					stake = Stake.NAMES[stake], ready = _confirmed[maxi(who, 0)],
+					controls = info.get("controls", []), landscape = info.get("landscape", false), tip = _tip(who, info.id)}
 		"minihra":
-			return {screen = "minihra", id = minigame.info().id, game = minigame.view_for(who)}
+			return {screen = "minihra", id = minigame.info().id, game = minigame.view_for(who),
+					landscape = minigame.info().get("landscape", false)}
 		"finale":
 			return {screen = "finale", tie = finale.winner == -1, won = finale.winner == who,
 					text = _summary(me)}
@@ -152,6 +165,13 @@ func _phase_view(who: int) -> Dictionary:
 			return {screen = "statistiky", won = finale.winner == who, puffs = me.puffs,
 					wins = me.wins, earned = me.earned, spent = me.spent}
 	return _wait("Koukej na PC", "")
+
+
+## Proti botovi: podle čeho se s ním sehrát.
+func _tip(who: int, id: String) -> String:
+	if state.tokens[1 - maxi(who, 0)] != Seats.BOT or _solo >= 0 or not MinigameBot.exists(id):
+		return ""
+	return MinigameBot.of(id, 0, 1.0, 0).tip()
 
 
 func _wait(title: String, text: String) -> Dictionary:
@@ -179,6 +199,13 @@ func huliva_player() -> int:
 
 func huliva_rolled() -> bool:
 	return not _huliva.is_empty()
+
+
+## Nadpis u stánku. Kdo na Palici nemá, uvidí, kolik mu chybí.
+func stand_text() -> String:
+	var missing := Economy.missing(state, state.current, _stand)
+	var who := player_name(state.current)
+	return "%s u stánku" % who if missing == 0 else "%s u stánku: do Palice chybí %d" % [who, missing]
 
 
 ## Kolik má hráč na řadě potáhnout, nebo jaký má suchý trest.
@@ -251,7 +278,8 @@ func _move() -> Array[Dictionary]:
 	var from := p.pos
 	var to := mini(from + _left, state.board.top())
 	for stand in state.board.stands_between(from, to):
-		if not Economy.can_buy(state, me, stand):
+		# U stánku se zastaví každý, i když na Palici nemá.
+		if state.stand_bought[stand].has(me):
 			continue
 		p.pos = state.board.stands[stand]
 		_left -= p.pos - from
@@ -271,7 +299,8 @@ func _answer_stand(yes: bool) -> Array[Dictionary]:
 	if yes and Economy.buy(state, state.current, _stand):
 		out.append({e = "nakup", player = state.current, stand = _stand})
 	else:
-		out.append({e = "bez_nakupu", player = state.current})
+		out.append({e = "bez_nakupu", player = state.current,
+				missing = Economy.missing(state, state.current, _stand)})
 	_stand = -1
 	return out + _move()
 
@@ -286,6 +315,9 @@ func _land() -> Array[Dictionary]:
 		if not other.at_top:
 			p.clubs += 1
 		out.append({e = "vrchol", player = me, first = not other.at_top})
+		if state.settings.get("map") in RACE_MAPS:
+			finale = Finale.race(state, me)
+			return out + _crown()
 		return out + _end_turn()
 	if other.pos == p.pos:
 		var toll := Economy.lose(other, TOLL)
@@ -293,6 +325,10 @@ func _land() -> Array[Dictionary]:
 			Economy.gain(p, toll)
 			out.append({e = "mytne", player = me, amount = toll})
 	var field := state.board.fields[p.pos]
+	if field == "aktivita":
+		if not _activities.is_empty():
+			return out + _land_on_activity()
+		field = "vyplata"
 	var amount := 0
 	match field:
 		"vyplata":
@@ -326,6 +362,28 @@ func _end_round() -> Array[Dictionary]:
 	return _next_round()
 
 
+## Kdo na políčko stoupl, zahraje si sám krátkou hru o prachy.
+func _land_on_activity() -> Array[Dictionary]:
+	stake = "aktivita"
+	minigame = _factory.call(MinigameDeck.draw(state.used_activities, _activities, state.rng))
+	_solo = state.current
+	_confirmed = [true, true]
+	_confirmed[_solo] = false
+	_enter("pravidla")
+	return [{e = "aktivita", player = _solo, info = minigame.info()}]
+
+
+func _finish_activity(points: int) -> Array[Dictionary]:
+	var me := _solo
+	var amount := ACTIVITY_PAY[clampi(points, 0, 3)]
+	Economy.gain(state.players[me], amount)
+	var out: Array[Dictionary] = [{e = "aktivita_konec", player = me, info = minigame.info(),
+			points = clampi(points, 0, 3), amount = amount}]
+	minigame = null
+	_solo = -1
+	return out + _end_turn()
+
+
 ## Poslední šluk: jedno kolo Šerifa, dokud se nerozhodne.
 func _open_showdown() -> Array[Dictionary]:
 	stake = "rozstrel"
@@ -353,7 +411,7 @@ func _confirm(player: int) -> Array[Dictionary]:
 	var id: String = minigame.info().id
 	var data: Dictionary = {rounds = 1} if stake == "rozstrel" \
 			else state.minigame_memory.get_or_add(id, {})
-	minigame.setup({rng = state.rng, handicap = Handicap.factors(state), data = data})
+	minigame.setup({rng = state.rng, handicap = Handicap.factors(state), data = data, player = maxi(_solo, 0)})
 	_enter("minihra")
 	return [{e = "minihra", id = id}]
 
@@ -362,6 +420,8 @@ func _check_result() -> Array[Dictionary]:
 	var result := minigame.result()
 	if result.is_empty():
 		return []
+	if _solo >= 0:
+		return _finish_activity(result.points)
 	if stake == "rozstrel":
 		finale.winner = result.winner
 		return _open_showdown() if result.winner == -1 else _crown()
@@ -369,7 +429,8 @@ func _check_result() -> Array[Dictionary]:
 	var before := [state.players[0].money, state.players[1].money]
 	var rollers := Stake.settle(state, stake, info.kind, result)
 	var out: Array[Dictionary] = [{e = "vysledek", info = info, stake = stake, result = result,
-			gains = [state.players[0].money - before[0], state.players[1].money - before[1]]}]
+			gains = [state.players[0].money - before[0], state.players[1].money - before[1]],
+			clubs = result.get("clubs", [0, 0])}]
 	minigame = null
 	if rollers.is_empty():
 		return out + _next_round()

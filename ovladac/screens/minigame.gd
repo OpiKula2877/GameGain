@@ -13,4 +13,5 @@ func show_view(view: Dictionary) -> void:
 		_game.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_game.input.connect(func(data: Dictionary): action.emit({a = "vstup", data = data}))
 		column.add_child(_game)
-	_game.show_view(view.game)
+	# Číslo hráče potřebují hry, kde pohled ukazuje oba.
+	_game.show_view(view.game.merged({me = view.player}))

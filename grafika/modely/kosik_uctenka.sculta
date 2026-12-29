@@ -1,0 +1,6 @@
+# Účtenka na zdi: tiskárna nahoře, papír visí dolů 3,2. Počátek je u štěrbiny, papír v rovině XZ
+def _zub(n, w) = [(-w / 2 + w * i / n, -3.2 if i % 2 == 0 else -3.08) for i in range(n + 1)]
+papir = extrude2d([(0.72, 0), (-0.72, 0)] + _zub(14, 1.44), -0.02, 0.02, plane="xz") | mat("papir_uctenka", color=(1.0, 0.99, 0.95), roughness=0.9)
+tiskarna = box(1.84, 0.62, 0.52) | bevel(all, 0.1, segs=4) | move(0, 0.05, 0.2) | mat("lak_tiskarna", color=(0.24, 0.28, 0.28), roughness=0.4)
+barva = box(1.5, 0.05, 0.22) | bevel(all, 0.02, segs=2) | move(0, -0.27, 0.24) | mat("pole", color=(0.9, 0.9, 0.9), roughness=0.6)
+sloup = union([box(0.14, 0.14, 3.7, at=(k * 0.62, 0.22, -1.7)) for k in [-1, 1]] + [box(1.7, 0.7, 0.12, at=(0, 0.22, -3.52))]) | mat("kov_sloup", color=(0.70, 0.74, 0.74), metallic=1, roughness=0.4)

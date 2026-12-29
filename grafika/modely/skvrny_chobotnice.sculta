@@ -1,0 +1,9 @@
+# Chobotnice, šířka 1,4, výška 1,2, čelem proti ose Y
+hlava = oblo(0, 0.04, 0.82, 0.36, 0.33, 0.38, 48) | smooth_add(oblo(0, 0, 0.45, 0.28, 0.25, 0.2, 40), 0.1, voxel_size=0.016) | mat("lak_chobotnice", color=(0.56, 0.30, 0.84), roughness=0.3)
+def _r(k, x, z) = koncetina([(k * 0.1, -0.05, 0.46), (k * x * 0.45, -0.1, 0.2), (k * x * 0.85, -0.1, 0.06 + z * 0.15), (k * x, -0.1, z)], 0.105, 0.04)
+ramena = union([_r(k, x, z) for k in [-1, 1] for (x, z) in [(0.4, 0.04), (0.72, 0.14), (0.86, 0.5)]]) | mat("lak_chobotnice", color=(0.56, 0.30, 0.84), roughness=0.3)
+prisavky = union([oblo(k * x, y, z, 0.03, 0.025, 0.03, 16) for k in [-1, 1] for (x, y, z) in [(0.34, -0.165, 0.17), (0.44, -0.16, 0.17), (0.54, -0.15, 0.2)]]) | mat("lak_prisavky", color=(1.0, 0.70, 0.86), roughness=0.3)
+bile = oci(0.15, -0.23, 0.78, 0.1)
+zornice = zorna(0.15, -0.23, 0.78, 0.1)
+vic = vicka(0.15, -0.23, 0.78, 0.1, -10) | mat("lak_vicka", color=(0.44, 0.20, 0.70), roughness=0.35)
+usta = torus(0.05, 0.022, segs=24, rings=10) | rot(90, 0, 0) | move(0, -0.27, 0.56) | mat("lak_vicka", color=(0.44, 0.20, 0.70), roughness=0.35)

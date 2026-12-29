@@ -1,0 +1,8 @@
+# Stojan s ovocem, šířka 2, hloubka 1,2, výška 1,3, čelo proti ose Y
+bedny = union([box(0.94, 0.62, 0.3) | cut(box(0.84, 0.52, 0.3, at=(0, 0, 0.06))) | bevel(sharp, 0.02, segs=1) | rot(24, 0, 0) | move(x, -0.28 + 0.52 * j, 0.55 + 0.4 * j) for x in [-0.49, 0.49] for j in range(2)]) | mat("drevo_bedna", color=(0.80, 0.54, 0.30), roughness=0.85)
+nohy = union([box(0.09, 0.09, 0.5 + 0.4 * j, at=(k * 0.9, -0.45 + 0.85 * j, 0.25 + 0.2 * j)) for k in [-1, 1] for j in range(2)] + [box(1.9, 0.9, 0.07, at=(0, 0, 0.3))]) | mat("drevo_noha", color=(0.50, 0.30, 0.16), roughness=0.85)
+def _hromada(x, j) = union([sphere(0.125, segs=20, rings=12, at=(-0.27 + 0.18 * a, -0.15 + 0.17 * b, 0.1 + 0.05 * ((a * 3 + b * 5) % 3))) for a in range(4) for b in range(3)]) | rot(24, 0, 0) | move(x, -0.28 + 0.52 * j, 0.6 + 0.4 * j)
+jablka = _hromada(-0.49, 0) | mat("lak_jablko", color=(0.90, 0.16, 0.12), roughness=0.3)
+pomerance = _hromada(0.49, 0) | mat("lak_pomeranc", color=(1.0, 0.54, 0.06), roughness=0.4)
+hrusky = _hromada(-0.49, 1) | mat("lak_hruska", color=(0.66, 0.84, 0.16), roughness=0.4)
+svestky = _hromada(0.49, 1) | mat("lak_svestka", color=(0.40, 0.20, 0.62), roughness=0.3)

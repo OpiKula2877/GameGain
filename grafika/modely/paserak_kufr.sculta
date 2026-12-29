@@ -1,0 +1,10 @@
+# Cestovní kufr, šířka 1,1, výška 1,1, stojí na z = 0. Cedulka má barvu majitele
+telo = box(1.08, 0.46, 0.78) | bevel(all, 0.09, segs=4) | move(0, 0, 0.42) | mat("kuze_kufr", color=(0.86, 0.30, 0.20), roughness=0.55)
+zebra = union([box(0.05, 0.5, 0.8) | bevel(all, 0.02, segs=2) | move(-0.3 + 0.2 * i, 0, 0.42) for i in range(4)]) | mat("kuze_zebro", color=(0.66, 0.18, 0.14), roughness=0.55)
+rohy = union([sphere(0.11, segs=24, rings=12, at=(x * 0.475, y * 0.17, 0.42 + z * 0.325)) for x in [-1, 1] for y in [-1, 1] for z in [-1, 1]]) | mat("kov_roh", color=(1.0, 0.80, 0.40), metallic=1, roughness=0.35)
+lem = box(1.1, 0.04, 0.8) | bevel(all, 0.018, segs=2) | move(0, 0, 0.42) | mat("kov_roh", color=(1.0, 0.80, 0.40), metallic=1, roughness=0.35)
+drzadlo = koncetina([(-0.2, 0, 0.8), (-0.2, 0, 1.02), (0.2, 0, 1.02), (0.2, 0, 0.8)], 0.045, 0.045) | mat("guma_drzadlo", color=(0.16, 0.12, 0.14), roughness=0.6)
+zamky = union([box(0.13, 0.05, 0.14) | bevel(all, 0.02, segs=2) | move(k * 0.4, -0.24, 0.72) for k in [-1, 1]]) | mat("kov_roh", color=(1.0, 0.80, 0.40), metallic=1, roughness=0.35)
+nalepky = union([cyl(0.13, 0.012, segs=30, axis=y, at=(0.2, -0.252, 0.33)), box(0.24, 0.012, 0.15) | rot(0, 14, 0) | move(-0.22, -0.252, 0.55)]) | mat("lak_nalepka", color=(0.98, 0.90, 0.66), roughness=0.5)
+slunce = union([cyl(0.075, 0.02, segs=24, axis=y, at=(0.2, -0.254, 0.33)), box(0.18, 0.02, 0.05) | rot(0, 14, 0) | move(-0.22, -0.254, 0.55)]) | mat("lak_slunce", color=(0.98, 0.52, 0.12), roughness=0.5)
+cedulka = box(0.24, 0.05, 0.34) | bevel(all, 0.03, segs=2) | rot(0, -10, 0) | move(0.36, -0.29, 0.94) | mat("pole", color=(0.9, 0.9, 0.9), roughness=0.6)

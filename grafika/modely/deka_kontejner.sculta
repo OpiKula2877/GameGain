@@ -1,0 +1,5 @@
+# Kontejner na zachráněné věci, 3 x 1,7, výška 1
+vana = extrude2d([(-1.25, 0.12), (1.25, 0.12), (1.6, 1.0), (-1.6, 1.0)], -0.85, 0.85, plane="xz") | cut(extrude2d([(-1.15, 0.24), (1.15, 0.24), (1.52, 1.2), (-1.52, 1.2)], -0.76, 0.76, plane="xz")) | mat("kov_kontejner", color=(0.96, 0.62, 0.10), metallic=0.2, roughness=0.5)
+zebra = union([box(0.09, 1.82, 0.72, at=(x, 0, 0.56)) | cut(box(1, 1.7, 2)) for x in [-0.8, -0.27, 0.27, 0.8]]) | mat("kov_zebra", color=(0.80, 0.46, 0.08), metallic=0.2, roughness=0.5)
+lem = box(3.3, 1.86, 0.1, at=(0, 0, 1.0)) | cut(box(3.02, 1.58, 1, at=(0, 0, 1))) | bevel(sharp, 0.02, segs=2) | mat("kov_zebra", color=(0.80, 0.46, 0.08), metallic=0.2, roughness=0.5)
+kola = union([cyl(0.12, 0.1, segs=22, axis="x", at=(k, y, 0.12)) for k in [-1.0, 1.0] for y in [-0.6, 0.6]]) | mat("guma_kola", color=(0.08, 0.08, 0.1), roughness=0.8)

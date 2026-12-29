@@ -1,0 +1,7 @@
+# Kočárek zaparkovaný na chodbě. Půdorys 0,56 x 0,6, výška 1, rukojeť na +Y
+korba = oblo(0, -0.02, 0.5, 0.26, 0.29, 0.2, 40) | cut(box(2, 2, 1, at=(0, 0, 1.02))) | mat("latka_korba", color=(0.16, 0.50, 0.54), roughness=0.95)
+boudicka = (sphere(1, segs=40, rings=20) | scale(0.27, 0.3, 0.32) | cut(box(2, 2, 1, at=(0, 0, -0.5))) | cut(box(2, 1, 2, at=(0, -0.5, 0)))) | move(0, 0, 0.53) | mat("latka_boudicka", color=(0.96, 0.66, 0.22), roughness=0.95)
+perinka = oblo(0, -0.1, 0.52, 0.21, 0.18, 0.08, 32) | mat("vlna_perinka", color=(1.0, 0.92, 0.78), roughness=1)
+kola = union([torus(0.115, 0.026, segs=30, rings=12) | rot(0, 90, 0) | move(kx * 0.235, ky * 0.2, 0.14) for kx in [-1, 1] for ky in [-1, 1]]) | mat("guma_kolo", color=(0.14, 0.12, 0.12), roughness=0.9)
+draty = union([cyl(0.014, 0.5, segs=12, axis="x", at=(0, ky * 0.2, 0.14)) for ky in [-1, 1]] + [koncetina([(kx * 0.2, 0.2, 0.14), (kx * 0.22, 0.05, 0.28), (kx * 0.2, -0.2, 0.14)], 0.015, 0.015) for kx in [-1, 1]] + [koncetina([(kx * 0.2, 0.2, 0.42), (kx * 0.2, 0.3, 0.7), (kx * 0.2, 0.36, 0.88)], 0.015, 0.015) for kx in [-1, 1]]) | mat("kov_drat", color=(0.86, 0.84, 0.78), metallic=1, roughness=0.3)
+rukojet = cyl(0.026, 0.46, segs=16, axis="x", at=(0, 0.36, 0.88)) | mat("guma_kolo", color=(0.14, 0.12, 0.12), roughness=0.9)

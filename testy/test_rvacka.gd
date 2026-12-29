@@ -59,7 +59,7 @@ func test_input_forwarded_and_result_settled() -> void:
 	eq(game.inputs, [[1, {x = 1}]])
 	eq(f.act(1, {a = "vstup", data = 5, step = f.step}).size(), 0, "nesmysl se zahodí")
 	f.act(0, {a = "vstup", data = {win = true}, step = f.step})
-	eq(f.state.players[0].money, 10)
+	eq(f.state.players[0].money, 6)
 	eq(f.phase, "huliva")
 	eq(f.view_for(1).screen, "huliva")
 	f.act(1, {a = "huliva_hod", step = f.step})

@@ -1,0 +1,4 @@
+# Páka odpalovače ve tvaru T, počátek je dole na tyči, madlo ve výšce 0,95. Madlo má barvu hráče
+tyc = cyl(0.05, 0.95, segs=24, at=(0, 0, 0.475)) | mat("kov_tyc", color=(0.82, 0.82, 0.86), metallic=1, roughness=0.3)
+madlo = cyl(0.085, 0.78, segs=32, axis="x", at=(0, 0, 0.95)) | bevel(sharp, 0.03, segs=3) | mat("pole", color=(0.95, 0.90, 0.80), roughness=0.5)
+hlava = oblo(0, 0, 0.95, 0.13, 0.12, 0.12, 28) | mat("kov_tyc", color=(0.82, 0.82, 0.86), metallic=1, roughness=0.3)

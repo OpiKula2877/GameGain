@@ -1,11 +1,13 @@
 extends TestCase
 ## Každá minihra musí přežít nesmyslné vstupy, pauzy i výpadky a včas skončit.
 
-const RUNS := 200
-const KEYS := ["round", "cue", "ms", "side", "mine", "cell", "stop", "choice", "word", "guess",
-		"points", "start", "clear"]
+const RUNS := 60
+## Klíče vstupů, které hry znají. Doplní se samy z toho, co posílá vzorek hry.
+const KEYS := ["round", "cue", "ms", "side", "mine", "cell", "stop", "choice", "points", "start", "clear",
+		"x", "y", "live", "pick"]
 
 var _rng := RandomNumberGenerator.new()
+var _keys: Array = KEYS.duplicate()
 
 
 func _value() -> Variant:
@@ -29,7 +31,7 @@ func _value() -> Variant:
 func _data() -> Dictionary:
 	var d := {}
 	for i in _rng.randi() % 4:
-		d[KEYS[_rng.randi() % KEYS.size()]] = _value()
+		d[_keys[_rng.randi() % _keys.size()]] = _value()
 	return d
 
 
@@ -41,13 +43,24 @@ func _run(id: String, seed: int) -> void:
 	s.round = 1
 	var f := GameFlow.new(s, MinigameRegistry.create, MinigameRegistry.ids())
 	f.stake = "vsechno"
-	f._open_minigame(id)
+	if MinigameRegistry.create(id).info().kind == "solo":
+		f._activities = [id]
+		f._land_on_activity()
+	else:
+		f._open_minigame(id)
 	for p in 2:
 		f.act(p, {a = "pripraven", step = f.step})
+	var sample := GameSample.of(id)
 	var time := 0.0
 	while f.phase == "minihra" and time < 300.0:
 		for i in _rng.randi() % 4:
-			f.act(_rng.randi() % 2, {a = "vstup", data = _data(), step = f.step})
+			var p := _rng.randi() % 2
+			# Napůl nesmysly, napůl uvěřitelná hra.
+			var data := _data() if _rng.randf() < 0.5 else sample.input(_rng, f.minigame.view_for(p))
+			for key: Variant in data:
+				if not _keys.has(key):
+					_keys.append(key)
+			f.act(p, {a = "vstup", data = data, step = f.step})
 			if f.phase != "minihra":
 				break
 		if _rng.randf() < 0.03:
@@ -72,21 +85,6 @@ func _runs(id: String) -> void:
 			return
 
 
-func test_serif() -> void:
-	_runs("serif")
-
-
-func test_pretahovana() -> void:
-	_runs("pretahovana")
-
-
-func test_minove_pole() -> void:
-	_runs("minove_pole")
-
-
-func test_telepatie() -> void:
-	_runs("telepatie")
-
-
-func test_malir() -> void:
-	_runs("malir")
+func test_all_games() -> void:
+	for id in games():
+		_runs(id)

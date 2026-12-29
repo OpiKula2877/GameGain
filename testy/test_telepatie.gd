@@ -5,40 +5,45 @@ const Logic := preload("res://minihry/telepatie/logic.gd")
 var g: Minigame
 
 
-func _new() -> void:
+func _new(seed := 2) -> void:
 	g = Logic.new()
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 2
+	rng.seed = seed
 	g.setup({rng = rng})
 
 
+## Zvolí obrázky podle pořadí na PC. Záporné číslo znamená bez volby.
 func _answer(a: int, b: int) -> void:
+	var options: Array = g.view_for(Minigame.PC).options
 	if a >= 0:
-		g.handle_input(0, {choice = a})
+		g.handle_input(0, {choice = options[a]})
 	if b >= 0:
-		g.handle_input(1, {choice = b})
+		g.handle_input(1, {choice = options[b]})
 	if a < 0 or b < 0:
 		g.tick(12.1)
 
 
 func test_choice_hidden() -> void:
 	_new()
-	g.handle_input(0, {choice = 2})
+	var pick: String = g.view_for(0).options[2]
+	g.handle_input(0, {choice = pick})
 	ok(not g.view_for(1).has("choices"))
 	ok(not g.view_for(Minigame.PC).has("choices"))
 	ok(not g.view_for(1).has("mine"))
-	eq(g.view_for(0).mine, 2)
+	eq(g.view_for(0).mine, pick)
 	eq(g.view_for(Minigame.PC).answered, [true, false])
 
 
-func test_answer_locked() -> void:
+func test_choice_is_final_and_checked() -> void:
 	_new()
-	g.handle_input(0, {choice = 2})
-	g.handle_input(0, {choice = 3})
-	g.handle_input(1, {choice = 9})
-	eq(g.view_for(0).answered, [true, false])
+	var options: Array = g.view_for(0).options
+	g.handle_input(0, {choice = options[2]})
+	g.handle_input(0, {choice = options[3]})
+	g.handle_input(1, {choice = "ponorka"})
 	g.handle_input(1, {choice = 2})
-	eq(g.view_for(1).choices, [2, 2])
+	eq(g.view_for(0).answered, [true, false])
+	g.handle_input(1, {choice = options[2]})
+	eq(g.view_for(1).choices, [options[2], options[2]] as Array[String])
 	eq(g.view_for(1).matches, 1)
 
 
@@ -66,29 +71,30 @@ func test_no_answer_is_miss() -> void:
 	eq(g.view_for(0).matches, 0)
 	g.tick(3.1)
 	_answer(-1, -1)
-	eq(g.view_for(0).matches, 0, "dvě chybějící odpovědi nejsou shoda")
+	eq(g.view_for(0).matches, 0, "dvě chybějící volby nejsou shoda")
 
 
-func test_questions_do_not_repeat_across_games() -> void:
-	var memory := {}
-	var seen := []
-	for game in 4:
-		g = Logic.new()
-		var rng := RandomNumberGenerator.new()
-		rng.seed = game
-		g.setup({rng = rng, data = memory})
-		for i in 5:
-			var q: String = g.view_for(0).q
-			ok(not seen.has(q), q)
-			seen.append(q)
-			_answer(0, 0 if i in [0, 4] else 1)
-			g.tick(3.1)
-			if not g.result().is_empty():
-				break
+func test_no_question_only_pictures() -> void:
+	for seed in 20:
+		_new(seed)
+		var v := g.view_for(0)
+		ok(not v.has("q"), "žádná otázka")
+		eq(v.options.size(), 4)
+		for id: String in v.options:
+			ok(Logic.PICTURES.has(id), id)
+			eq(v.options.count(id), 1, "každý obrázek jednou")
 
 
-func test_data() -> void:
-	var all: Array = Data.read("telepatie")
-	ok(all.size() >= 40, "aspoň 40 otázek")
-	for q: Dictionary in all:
-		eq(q.a.size(), 4, q.q)
+func test_position_does_not_give_a_match() -> void:
+	var same := 0
+	for seed in 400:
+		_new(seed)
+		var a: Array = g.view_for(0).options
+		var b: Array = g.view_for(1).options
+		same += 1 if a[0] == b[0] else 0
+		a = a.duplicate()
+		b = b.duplicate()
+		a.sort()
+		b.sort()
+		eq(a, b, "stejné obrázky v jiném pořadí")
+	ok(same < 140, "první obrázek bývá na telefonech jiný (%d ze 400 stejný)" % same)

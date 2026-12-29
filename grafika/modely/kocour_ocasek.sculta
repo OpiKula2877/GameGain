@@ -1,0 +1,2 @@
+# Myší ocásek, kořen v počátku, míří dozadu (+Y)
+ocas = koncetina([(0, 0, 0), (0.05, 0.4, -0.28), (-0.22, 0.6, -0.02), (0.08, 0.95, 0.24)], 0.038, 0.014) | mat("plet_ocas", color=(1.0, 0.58, 0.64), roughness=0.6)

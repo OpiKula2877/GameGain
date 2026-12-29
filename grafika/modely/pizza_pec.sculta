@@ -1,0 +1,12 @@
+# Zděná pec s ohněm, šířka 5, výška 4,6. Ústí proti ose Y, dno ústí ve výšce 1,2
+sokl = box(4.9, 2.6, 1.15, at=(0, 0.4, 0.575)) | cut(box(1.7, 1.2, 0.8, at=(0, -0.7, 0.45)) | bevel(all, 0.1, segs=3)) | mat("cihly_sokl", color=(0.90, 0.52, 0.36), roughness=0.95)
+rimsa = box(5.2, 2.9, 0.16, at=(0, 0.35, 1.2)) | bevel(all, 0.04, segs=3) | mat("beton_rimsa", color=(0.86, 0.80, 0.70), roughness=0.9)
+_usti = cyl(1.05, 2.4, segs=56, axis=y, at=(0, -0.7, 1.5)) | add(box(2.1, 2.4, 0.6, at=(0, -0.7, 1.42))) | intersect(box(4, 4, 3, at=(0, -0.7, 2.75)))
+klenba = oblo(0, 0.5, 1.2, 2.3, 1.75, 2.35, 64) | cut(box(9, 9, 4, at=(0, 0, -0.75))) | cut(_usti) | mat("omitka_klenba", color=(1.0, 0.90, 0.74), roughness=0.95)
+_kamen = box(0.34, 0.5, 0.42) | bevel(all, 0.05, segs=3)
+oblouk = union([_kamen | move(0, 0, 1.28) | rot(0, -84 + 21 * i, 0) | move(0, -1.12, 1.5) for i in range(9)]) | mat("cihly_oblouk", color=(0.95, 0.40, 0.24), roughness=0.95)
+vnitrek = cyl(1.02, 0.1, segs=48, axis=y, at=(0, 0.45, 1.5)) | mat("popel_vnitrek", color=(0.16, 0.08, 0.06), roughness=1)
+polena = union([cyl(0.12, 1.1, segs=18, axis=x) | rot(0, 0, 16 * k) | move(0.1 * k, 0.05 + 0.18 * k, 1.42 + 0.02 * k) for k in [-1, 0, 1]]) | mat("kura_polena", color=(0.34, 0.18, 0.10), roughness=1)
+zar = union([oblo(-0.5 + 0.25 * i, 0.0 + 0.1 * (i % 2), 1.36, 0.16, 0.16, 0.07, 18) for i in range(5)]) | mat("zar", color=(1.0, 0.36, 0.06), roughness=0.8, emissive=(1.0, 0.30, 0.04))
+komin = cyl(0.42, 3.2, segs=36, at=(0, 0.7, 4.7)) | mat("kov_komin", color=(0.80, 0.42, 0.24), metallic=1, roughness=0.4)
+prstence = union([torus(0.43, 0.05, segs=36, rings=10, at=(0, 0.7, z)) for z in [3.7, 4.6]]) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.3)

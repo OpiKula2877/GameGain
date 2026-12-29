@@ -1,0 +1,16 @@
+# Zadní stěna bytu 15 x 0,3, výška 2,1, líc v rovině y = 0. Čtyři okna do dvora, za nimi stojí sousedi
+_ox = [-3.1, -1.85, 1.85, 3.7]
+_okna = union([box(0.92, 2, 1.0, at=(x, 0, 1.45)) for x in _ox])
+def _pas(x0, x1) = box(x1 - x0, 0.3, 2.1, at=((x0 + x1) / 2, 0.15, 1.05)) | cut(_okna)
+kuchyn = _pas(-7.5, -2.6) | mat("lak_kachle", color=(0.95, 0.84, 0.56), roughness=0.4)
+obyvak = _pas(-2.6, 2.6) | mat("papir_obyvak", color=(0.66, 0.30, 0.26), roughness=0.95)
+loznice = _pas(2.6, 7.5) | mat("papir_loznice", color=(0.42, 0.40, 0.72), roughness=0.95)
+spary = union([box(0.03, 0.05, 2.1, at=(-7.3 + 0.35 * i, -0.002, 1.05)) for i in range(14) if -7.3 + 0.35 * i < -3.62 or -7.3 + 0.35 * i > -2.6] + [box(1.0 + 2.85, 0.05, 0.03, at=(-5.55, -0.002, 0.35 * i)) for i in range(1, 6)]) | mat("lak_spara", color=(0.70, 0.52, 0.34), roughness=0.6)
+pruhy = union([box(0.14, 0.03, 2.1, at=(x, -0.006, 1.05)) for x in [-2.45, -1.15, -0.77, -0.38, 0, 0.38, 0.77, 1.15, 2.45]]) | mat("papir_pruh", color=(0.92, 0.58, 0.34), roughness=0.95)
+puntiky = union([cyl(0.07, 0.03, segs=18, axis="y", at=(4.45 + 0.4 * i, -0.004, 0.3 + 0.36 * j + 0.18 * (i % 2))) for i in range(8) for j in range(5)]) | mat("papir_puntik", color=(0.80, 0.76, 0.98), roughness=0.95)
+ramy = union([box(1.1, 0.12, 1.18, at=(x, -0.03, 1.45)) | cut(box(0.86, 1, 0.94, at=(x, 0, 1.45))) for x in _ox]) | bevel(sharp, 0.015, segs=2) | mat("omitka_ram", color=(0.98, 0.95, 0.88), roughness=0.5)
+parapety = union([box(1.2, 0.24, 0.07, at=(x, -0.09, 0.87)) for x in _ox]) | bevel(sharp, 0.015, segs=2) | mat("omitka_ram", color=(0.98, 0.95, 0.88), roughness=0.5)
+zavesy = union([union([cyl(0.055, 1.22, segs=16, at=(x + k * (0.44 + 0.075 * i), -0.12 - 0.02 * (i % 2), 1.44)) for i in range(3)]) for x in _ox for k in [-1, 1]]) | mat("latka_zaves", color=(0.96, 0.70, 0.30), roughness=1)
+garnyze = union([cyl(0.025, 1.36, segs=14, axis="x", at=(x, -0.13, 2.05)) for x in _ox]) | mat("kov_mosaz", color=(1.0, 0.72, 0.28), metallic=1, roughness=0.3)
+lista = box(15, 0.05, 0.14, at=(0, -0.015, 0.07)) | mat("drevo_lista", color=(0.44, 0.24, 0.15), roughness=0.6)
+vrch = box(15.1, 0.36, 0.07, at=(0, 0.14, 2.13)) | bevel(sharp, 0.015, segs=2) | mat("drevo_vrch", color=(0.56, 0.32, 0.20), roughness=0.6)

@@ -1,0 +1,12 @@
+# Krk a hlava nafukovacího plameňáka, počátek v patě krku, výška 1,45, kouká proti ose Y
+krk = koncetina([(0, 0.0, -0.05), (0, 0.16, 0.42), (0, 0.24, 0.86), (0, 0.05, 1.12), (0, -0.1, 1.16)], 0.235, 0.15) | mat("guma_plamenak", color=(1.0, 0.36, 0.56), roughness=0.22)
+krouzky = union([torus(0.17, 0.026, segs=36, rings=10) | rot(-16, 0, 0) | move(0, 0.12, 0.42)]) | mat("guma_svar", color=(0.82, 0.16, 0.38), roughness=0.3)
+hlava = oblo(0, -0.18, 1.18, 0.21, 0.27, 0.215, 44) | mat("guma_plamenak", color=(1.0, 0.36, 0.56), roughness=0.22)
+zobak = koncetina([(0, -0.38, 1.16), (0, -0.58, 1.13), (0, -0.7, 1.0)], 0.13, 0.085) | mat("guma_zobak", color=(1.0, 0.90, 0.78), roughness=0.3)
+spicka = koncetina([(0, -0.655, 1.06), (0, -0.72, 0.98), (0, -0.725, 0.87)], 0.092, 0.035) | mat("guma_spicka", color=(0.08, 0.06, 0.10), roughness=0.25)
+bile = oci(0.15, -0.25, 1.27, 0.092)
+duhovky = duha(0.15, -0.25, 1.27, 0.092)
+zornice = zorna(0.15, -0.25, 1.27, 0.092)
+odlesk = lesk(0.15, -0.25, 1.27, 0.092)
+vic = vicka(0.15, -0.25, 1.27, 0.092, -34) | mat("guma_vicka", color=(0.92, 0.20, 0.44), roughness=0.3)
+chochol = union([oblo(0, 0, 0.1, 0.035, 0.05, 0.12, 20) | rot(-20 - 28 * i, 0, 0) | move(0, -0.12 + 0.07 * i, 1.36 - 0.02 * i) for i in range(3)]) | mat("guma_kridla", color=(1.0, 0.20, 0.42), roughness=0.25)

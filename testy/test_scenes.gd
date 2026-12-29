@@ -14,7 +14,7 @@ func _close(s: SceneScreen) -> void:
 
 
 func test_cast_and_hill_rendering() -> void:
-	for id in MinigameRegistry.ids():
+	for id in games():
 		var s := _scene(id)
 		eq(s.pawns.map(func(p: Pawn) -> String: return p.id), ["zdenda", "kapr"], id)
 		ok(tree.root.disable_3d, "kopec za scénou se nekreslí")
@@ -72,30 +72,21 @@ func test_minefield() -> void:
 
 func test_telepathy() -> void:
 	var s := _scene("telepatie")
-	var view := {phase = "otazka", q = "Co?", options = ["a", "b", "c", "d"], index = 0, matches = 0,
+	var view := {phase = "vyber", options = ["kaktus", "sud", "kapr", "mina"], index = 0, matches = 0,
 			left = 9.0, answered = [true, false]}
 	s.show_view(view)
-	eq(s.option_texts(), ["a", "b", "c", "d"])
+	eq(s.shown(), ["kaktus", "sud", "kapr", "mina"])
 	ok(not s.connected())
-	view.merge({phase = "odhaleni", choices = [2, 2], matches = 1}, true)
+	view.merge({phase = "odhaleni", choices = ["kapr", "kapr"], matches = 1}, true)
 	s.show_view(view)
 	ok(s.connected(), "shoda propojí cedníky")
 	await _close(s)
 
 
-func test_painter_sits_on_the_right_side() -> void:
-	for painter in 2:
-		var s := _scene("malir")
-		s.show_view({phase = "kresleni", left = 9.0, twist = "", painter = painter, guesses = [],
-				strokes = [PackedVector2Array([Vector2(0.2, 0.2), Vector2(0.6, 0.5)])]})
-		eq(s.painter_id(), ["zdenda", "kapr"][painter])
-		await _close(s)
-
-
 func test_replacing_scene_keeps_hill_off() -> void:
 	var a := _scene("serif")
 	a.queue_free()
-	var b := _scene("malir")
+	var b := _scene("telepatie")
 	await tree.process_frame
 	ok(tree.root.disable_3d, "druhá scéna běží, kopec zůstává vypnutý")
 	await _close(b)

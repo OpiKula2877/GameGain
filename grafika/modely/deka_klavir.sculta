@@ -1,0 +1,10 @@
+# Pianino, šířka 1,5, výška 1,25
+skrin = box(1.5, 0.42, 1.2, at=(0, 0.18, 0.62)) | bevel(all, 0.035, segs=3) | mat("lak_klavir", color=(0.20, 0.07, 0.09), roughness=0.12)
+viko = box(1.58, 0.52, 0.07, at=(0, 0.16, 1.24)) | bevel(all, 0.025, segs=3) | mat("lak_klavir", color=(0.20, 0.07, 0.09), roughness=0.12)
+stul = box(1.46, 0.38, 0.12, at=(0, -0.18, 0.62)) | bevel(all, 0.025, segs=3) | mat("lak_klavir", color=(0.20, 0.07, 0.09), roughness=0.12)
+bile = union([box(0.082, 0.28, 0.05, at=(-0.63 + 0.09 * i, -0.2, 0.7)) for i in range(15)]) | mat("lak_bile", color=(0.98, 0.96, 0.90), roughness=0.2)
+cerne = union([box(0.045, 0.17, 0.05, at=(-0.585 + 0.09 * i, -0.13, 0.735)) for i in range(14) if i % 7 != 2 and i % 7 != 6]) | mat("lak_cerne", color=(0.04, 0.03, 0.05), roughness=0.2)
+nohy = union([cone(0.05, 0.075, 0.58, segs=20, at=(k * 0.65, -0.28, 0.29)) for k in [-1, 1]]) | mat("lak_klavir", color=(0.20, 0.07, 0.09), roughness=0.12)
+pedaly = union([oblo(k * 0.1, -0.1, 0.1, 0.035, 0.12, 0.02, 18) for k in [-1, 0, 1]]) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.25)
+noty = box(0.56, 0.03, 0.36) | rot(-12, 0, 0) | move(0, -0.09, 0.98) | mat("papir_noty", color=(0.98, 0.95, 0.86), roughness=0.9)
+svicny = union([cyl(0.03, 0.2, segs=16, at=(k * 0.56, -0.12, 1.02)) for k in [-1, 1]] + [cone(0.09, 0.05, 0.05, segs=22, at=(k * 0.56, -0.12, 0.92)) for k in [-1, 1]]) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.25)

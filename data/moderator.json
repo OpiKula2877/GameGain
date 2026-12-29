@@ -35,6 +35,27 @@
 		"Tři prachy. V téhle ekonomice skoro rohlík.",
 		"Výplata dorazila. Důvod neznáme, neptejte se."
 	],
+	"aktivita": [
+		"Aktivita! {hrac} má chvilku slávy. {souper} má chvilku klidu.",
+		"Sólo pro jednoho. Potlesk si obstarejte sami.",
+		"{hrac} na scénu! Bez zkoušky, bez talentu, bez obav.",
+		"Volnočasová aktivita. Doktor je doporučoval, tohle asi nemyslel.",
+		"Teď se ukáže, co v kom je. {souper}, drž palce, jak uznáš."
+	],
+	"aktivita_vyhra": [
+		"Tak vida. Skoro talent.",
+		"Prachy za pár vteřin práce. Tomu se říká podnikání.",
+		"{hrac} umí něco užitečného! Zapište datum.",
+		"Čistá práce. Nečisté svědomí.",
+		"Výborně. Životopis se právě prodloužil o řádek."
+	],
+	"aktivita_nic": [
+		"No. Hlavně že to nikdo nenatáčel.",
+		"Bída s nouzí, a nouze ještě byla ta lepší.",
+		"Příště možná zkusit číst návod.",
+		"{souper} se nesměje. {souper} si to jen pamatuje.",
+		"Snaha byla. Někde. Asi."
+	],
 	"pokuta": [
 		"Pokuta. Za co? Však ty víš.",
 		"Tři prachy pryč. Úředník si koupí nový razítko.",
@@ -69,6 +90,13 @@
 		"Bez nákupu. I výloha se urazila.",
 		"Rozumné rozhodnutí. Takové tu nemáme rádi.",
 		"Tak nic. Palice pláče."
+	],
+	"bez_penez": [
+		"Koukat je zadarmo. Zatím.",
+		"Na Palici to nestačí. Na soucit taky ne.",
+		"Obchodník se směje. Peněženka brečí.",
+		"Máš vkus. Prachy ne.",
+		"Na dluh? Tady? Obchodník taky není z cukru."
 	],
 	"huliva_pole": [
 		"Políčko Huliva. Bez soudu, bez obhájce.",
@@ -188,5 +216,61 @@
 		"{hrac} vyhrává. {souper} dostane ještě jednu ránu osudu.",
 		"Sláva! {hrac} zůstane v dějinách. Asi do rána.",
 		"Vítězí {hrac}. {souper}, nech tu klíče a odejdi."
+	],
+	"start_valhala": [
+		"Vítejte ve Valhale. Obvykle se sem chodí po smrti, dnes je den otevřených dveří.",
+		"Nahoře je zlatá brána. Za ní něco, co se do pokoje nevejde. Do vás možná ano.",
+		"Kdo je první nahoře, bere všechno. Druhý bere schody zpátky.",
+		"Žádné sčítání, žádné bonusy. Kdo dojde první, vyhrál. I Viking to pochopil.",
+		"Schody do nebe. Výtah je mimo provoz od roku devět set devadesát."
+	],
+	"kolo_valhala": [
+		"Další kolo. Bohové si vsadili a smějí se.",
+		"Schody se samy nevyjdou. Zkoušel to Odin, a ten měl osminohého koně.",
+		"Pokračujeme. Valkýry mají po směně a čekají jen na vás.",
+		"Nové kolo. Sochy se nehýbou. Jen se tak tváří.",
+		"Jede se dál. Mrtví předbíhají, mají to blíž."
+	],
+	"vrchol_valhala": [
+		"{hrac} je u brány! Otevřete, voní to až sem.",
+		"Brány Valhaly se otevírají. Topit nepřestali, jen začali jinak.",
+		"{hrac} došlapuje na poslední schod. {souper} zatím počítá ty zbylé.",
+		"Hle, svaté brko! Bohové balili tisíc let. A jak poctivě.",
+		"Valhala má otevřeno. {hrac} jde dál, {souper} si počká na jaro."
+	],
+	"vitez_valhala": [
+		"{hrac} vládne Valhale! Rohatá přilba se vrací do šatny.",
+		"Konec. {hrac} hoduje s bohy, {souper} myje rohy od medoviny.",
+		"Vítěz: {hrac}. Ragnarök se odkládá, nikdo se nezvedne z gauče.",
+		"{hrac} dostává věčnou slávu. {souper} dostává čtyřstěn. Taky věčný.",
+		"Nový hrdina ság: {hrac}. Skladatel usnul u druhé sloky."
+	],
+	"pokuta_valhala": [
+		"Pokuta. Za kouření v posvátných prostorách. Jako by to šlo jinak.",
+		"Tři prachy pro Lokiho. Účtenku nevydává.",
+		"Zaplať. Odin přišel o oko, tak neremcej kvůli drobným.",
+		"Pokuta za chůzi po schodech bez přilby.",
+		"Tři prachy pryč. Vikingové tomu říkali obchod."
+	],
+	"klid_valhala": [
+		"Nic. Jen mlha a tvoje rozhodnutí.",
+		"Ticho. Socha mrkla. Nebo ne.",
+		"Prázdný schod. Nejhezčí z celého schodiště.",
+		"Klid. Fjord šumí, svědomí taky.",
+		"Tady se nic neděje už od doby železné."
+	],
+	"huliva_pole_valhala": [
+		"Políčko Huliva. Runy to věděly předem.",
+		"Oběť bohům. Bohové berou jen kouř.",
+		"Huliva. Socha vedle uznale přivřela oči. Ještě víc.",
+		"Norny upředly osud. Je zelený a trochu lepí.",
+		"Tady se neptáme proč. Tady kouří i kameny."
+	],
+	"vitez_sidliste": [
+		"{hrac} je Král sídliště! Koruna je z alobalu, jako všechno tady.",
+		"Král sídliště: {hrac}. Království: jedna střecha, jeden gauč, dva drobky.",
+		"{hrac} vyhrává. {souper} dostane ještě jednu ránu osudu.",
+		"Sláva! {hrac} zůstane v dějinách. Asi do rána, pak jede uklízecí četa.",
+		"Vítězí {hrac}. {souper}, nech tu klíče od vchodu a odejdi."
 	]
 }

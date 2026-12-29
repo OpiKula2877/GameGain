@@ -1,0 +1,7 @@
+# Králičí bačkory bez majitele, šířka 0,45
+def _bota(x, a) = union([oblo(0, 0, 0.075, 0.105, 0.2, 0.09, 32)]) | cut(oblo(0, 0.09, 0.15, 0.075, 0.11, 0.09, 28)) | cut(box(1, 1, 0.2, at=(0, 0, -0.1))) | rot(0, 0, a) | move(x, 0, 0)
+boty = union([_bota(-0.13, 8), _bota(0.14, -22)]) | mat("vlna_bota", color=(0.98, 0.94, 0.96), roughness=1)
+def _usi(x, a) = union([oblo(k * 0.045, -0.1, 0.24, 0.026, 0.02, 0.1, 18) for k in [-1, 1]]) | rot(0, 0, a) | move(x, 0, 0)
+usi = union([_usi(-0.13, 8), _usi(0.14, -22)]) | mat("vlna_usi", color=(1.0, 0.62, 0.74), roughness=1)
+def _tvar(x, a) = union([sphere(0.017, segs=14, rings=8, at=(k * 0.05, -0.175, 0.115)) for k in [-1, 1]]) | rot(0, 0, a) | move(x, 0, 0)
+ocka = union([_tvar(-0.13, 8), _tvar(0.14, -22)]) | mat("lak_ocka", color=(0.10, 0.07, 0.14), roughness=0.2)

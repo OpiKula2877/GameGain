@@ -1,0 +1,4 @@
+# Zahradnický stůl, deska 4,9 x 2,1, výška 1,1
+prkna = union([box(4.9, 0.4, 0.12, at=(0, -0.84 + 0.42 * i, 1.04)) | bevel(all, 0.025, segs=2) for i in range(5)]) | mat("drevo_prkna", color=(0.90, 0.62, 0.34), roughness=0.75)
+lub = union([box(4.6, 0.1, 0.24, at=(0, k * 0.9, 0.88)) for k in [-1, 1]] + [box(0.1, 1.8, 0.24, at=(k * 2.25, 0, 0.88)) for k in [-1, 1]]) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.6)
+nohy = union([koncetina([(kx * 2.1, ky * 0.78, 0.95), (kx * 2.12, ky * 0.8, 0.5), (kx * 2.16, ky * 0.82, 0.06)], 0.12, 0.09) for kx in [-1, 1] for ky in [-1, 1]]) | mat("drevo_nohy", color=(0.62, 0.38, 0.20), roughness=0.8)

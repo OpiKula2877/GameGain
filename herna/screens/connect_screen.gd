@@ -1,45 +1,54 @@
 class_name ConnectScreen
-extends Control
-## PC před hrou: adresy, dvě sedadla a rada k firewallu.
+extends PcScreen
+## PC před hrou: vývěsní štít, dvě sedadla, adresy a rada k firewallu. Kdo je sám, může hrát proti botovi.
 
-var _seats: Array[Label] = []
+signal bot_wanted
+
+var bot_button: Button
+
+var _seats: Array[Dictionary] = []
 var _address: Label
 
 
 func _init() -> void:
-	Ui.fill(self)
-	var bg := ColorRect.new()
-	bg.color = Color(Ui.NIGHT, 0.6)
-	add_child(Ui.fill(bg))
-	var center := CenterContainer.new()
-	add_child(Ui.fill(center))
-	var col := Ui.column(22)
-	col.custom_minimum_size.x = 820
-	center.add_child(col)
-	var title := Ui.label("HULIVA", 130, Ui.LEAF)
-	title.add_theme_constant_override("outline_size", 26)
-	title.add_theme_color_override("font_outline_color", Ui.NIGHT)
-	col.add_child(title)
-	col.add_child(Ui.label("Otevřete appku v telefonech. PC si najdou samy.", 28))
-	var seats := Ui.row(24)
-	col.add_child(seats)
+	super(880.0, 0.62)
+	column.add_child(Ui.sign("HULIVA", 170, Ui.LEAF))
+	column.add_child(Ui.label("Otevřete appku v telefonech. PC si najdou samy.", 30))
+	var seats := Ui.row(28)
+	column.add_child(seats)
 	for i in 2:
-		var l := Ui.label("", 28, Ui.PLAYER[i])
-		_seats.append(l)
-		var p := Ui.panel(l)
-		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		p.custom_minimum_size.y = 120
-		seats.add_child(p)
-	_address = Ui.label("", 24, Ui.GOLD)
-	col.add_child(_address)
-	col.add_child(Ui.label("Windows se ptá na firewall? Povol soukromé sítě. "
+		var line := Ui.row(18)
+		line.alignment = BoxContainer.ALIGNMENT_CENTER
+		var phone := Ui.picture("telefon", 110.0)
+		line.add_child(phone)
+		var texts := Ui.column(2)
+		texts.alignment = BoxContainer.ALIGNMENT_CENTER
+		texts.add_child(Ui.number("Hráč %d" % (i + 1), 34, Ui.PLAYER[i]))
+		var state := Ui.label("", 24)
+		state.autowrap_mode = TextServer.AUTOWRAP_OFF
+		texts.add_child(state)
+		line.add_child(texts)
+		var panel := Ui.neon_panel(line, Ui.PLAYER[i], 22, false)
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		seats.add_child(panel)
+		_seats.append({panel = panel, phone = phone, state = state})
+	bot_button = Ui.button("Hrát proti botovi", Ui.LEAF, 84)
+	bot_button.pressed.connect(func() -> void: bot_wanted.emit())
+	column.add_child(bot_button)
+	_address = Ui.label("", 26, Ui.GOLD)
+	column.add_child(_address)
+	column.add_child(Ui.label("Windows se ptá na firewall? Povol soukromé sítě. "
 			+ "Telefony a PC musí být na stejné Wi-Fi.", 20, Ui.MUTED))
 	set_seats([false, false])
 
 
 func set_seats(taken: Array) -> void:
+	bot_button.visible = taken.count(true) == 1
 	for i in 2:
-		_seats[i].text = "Hráč %d\n%s" % [i + 1, "sedí" if taken[i] else "čekáme…"]
+		var seat := _seats[i]
+		seat.state.text = "sedí a čeká" if taken[i] else "zatím nikde"
+		seat.phone.modulate = Color.WHITE if taken[i] else Color(0.45, 0.4, 0.6)
+		seat.panel.add_theme_stylebox_override("panel", Ui.neon(Ui.PLAYER[i], Color(Ui.NIGHT, 0.94), 22, taken[i]))
 
 
 func set_addresses(list: Array[String]) -> void:

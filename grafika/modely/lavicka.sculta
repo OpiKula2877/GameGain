@@ -1,0 +1,3 @@
+# Parková lavička, sedí se čelem proti ose Y
+prkna = union([box(1.5, 0.1, 0.045, at=(0, -0.17 + 0.125 * i, 0.4)) | bevel(all, 0.014, segs=2) for i in range(3)] + [box(1.5, 0.04, 0.1) | bevel(all, 0.014, segs=2) | rot(-12, 0, 0) | move(0, 0.2 + 0.035 * i, 0.56 + 0.135 * i) for i in range(2)]) | mat("drevo_lavka", color=(0.74, 0.42, 0.20), roughness=0.8)
+boky = union([box(0.12, 0.46, 0.08, at=(x, -0.02, 0.34)) | bevel(all, 0.02, segs=2) for x in [-0.56, 0.56]] + [box(0.12, 0.1, 0.36, at=(x, y, 0.17)) | bevel(all, 0.02, segs=2) for x in [-0.56, 0.56] for y in [-0.18, 0.14]] + [box(0.1, 0.07, 0.45) | bevel(all, 0.02, segs=2) | rot(-12, 0, 0) | move(x, 0.25, 0.55) for x in [-0.56, 0.56]]) | mat("beton_lavka", color=(0.62, 0.60, 0.62), roughness=0.95)

@@ -28,7 +28,7 @@ var _message := ""
 
 
 func info() -> Dictionary:
-	return {id = "serif", title = "Šerif", kind = "duel",
+	return {id = "serif", title = "Šerif", kind = "duel", controls = ["klepani"],
 			rules = "Klepni, až se objeví TEĎ. Falešné povely jsou past. Kdo klepne brzy, prohrává kolo."}
 
 

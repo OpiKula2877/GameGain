@@ -1,0 +1,4 @@
+# Kanálový poklop
+ram = pipe(0.4, 0.33, 0.05, segs=48, at=(0, 0, 0.02)) | mat("beton_ram", color=(0.45, 0.43, 0.48), roughness=0.95)
+poklop = cyl(0.33, 0.04, segs=48, at=(0, 0, 0.02)) | cut(union([box(0.045, 0.2, 0.2, at=(0.2 * cos(k * pi / 4), 0.2 * sin(k * pi / 4), 0.05)) | rot(0, 0, 0) for k in range(8)])) | mat("kov_litina", color=(0.32, 0.31, 0.36), metallic=1, roughness=0.6)
+zar = cyl(0.3, 0.01, segs=40, at=(0, 0, 0.006)) | mat("okno_kanal", color=(0.5, 1.0, 0.45), roughness=0.5, emissive=(0.25, 0.9, 0.3))

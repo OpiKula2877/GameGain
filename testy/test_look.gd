@@ -1,7 +1,15 @@
 extends TestCase
 
 const SCENERY := ["jedle", "strom", "ker", "kamen", "houba", "konopi", "chata", "panelak", "stanek",
-		"palice", "gauc", "pole", "lucerna", "plot", "kostka", "ctyrsten"]
+		"palice", "gauc", "pole", "lucerna", "plot", "kostka", "ctyrsten",
+		"auto", "autobus", "zastavka", "garaz", "kontejner", "popelnice", "klepadlo", "lavicka", "prolezacka",
+		"piskoviste", "pradlo", "houpacka", "budka", "vozik", "lampa", "kanal", "automat", "satelit",
+		"strojovna", "vetrak", "vecerka", "zastavarna", "bar", "leseni_podlaha", "holub", "holub_leti",
+		"holub_kridlo", "kocka", "michacka", "pytle", "zabrana", "trafacka", "panelak_velky", "pole_neon",
+		"neon_pivo", "silueta", "plachta", "kvetinac",
+		"valhala_brana_leva", "valhala_brana_prava", "valhala_brana_ram", "valhala_brko", "valhala_schod",
+		"valhala_pochoden", "valhala_pole", "valhala_kladivo", "valhala_socha", "valhala_runa", "valhala_vlajka",
+		"valhala_mrak", "valhala_drakkar", "valhala_hora", "valhala_skala"]
 
 
 func _ids() -> Array:

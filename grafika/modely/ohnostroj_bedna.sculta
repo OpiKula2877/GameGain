@@ -1,0 +1,10 @@
+# Pivní přepravka s velkou lahví, ze které startuje raketa. Hrdlo je ve výšce 1,12
+prepravka = box(1.1, 0.86, 0.6, at=(0, 0, 0.32)) | cut(box(0.96, 0.72, 0.6, at=(0, 0, 0.42))) | cut(union([box(0.4, 2, 0.13, at=(0, 0, 0.48)), box(2, 0.32, 0.13, at=(0, 0, 0.48))])) | bevel(sharp, 0.025, segs=2) | mat("lak_prepravka", color=(0.78, 0.14, 0.10), roughness=0.5)
+prepazky = union([box(0.03, 0.72, 0.3, at=(x, 0, 0.27)) for x in [-0.25, 0.25]] + [box(0.96, 0.03, 0.3, at=(0, y, 0.27)) for y in [-0.18, 0.2]]) | mat("lak_prepravka", color=(0.78, 0.14, 0.10), roughness=0.5)
+stitek = box(0.62, 0.02, 0.22, at=(0, -0.435, 0.2)) | bevel(sharp, 0.008, segs=1) | mat("papir_stitek", color=(1.0, 0.90, 0.62), roughness=0.8)
+korunka = union([box(0.3, 0.02, 0.05, at=(0, -0.45, 0.15))] + [extrude2d([(-0.05, 0), (0.05, 0), (0, 0.1)], -0.01, 0.01, plane="xz") | move(x, -0.45, 0.17) for x in [-0.1, 0, 0.1]]) | mat("lak_korunka", color=(0.70, 0.12, 0.08), roughness=0.5)
+def _lahev(x, y, m) = revolve([(0, 0.04), (0.105, 0.04), (0.11, 0.08), (0.11, 0.42), (0.045, 0.56), (0.042, 0.68), (0, 0.68)], segs=28) | scale(m) | move(x, y, 0)
+lahve = union([_lahev(x, y, 1.0) for (x, y) in [(-0.37, 0.27), (0.37, 0.27), (-0.37, -0.27), (0.37, -0.02)]]) | mat("lak_lahev", color=(0.36, 0.17, 0.06), roughness=0.12)
+vicka = union([cyl(0.052, 0.04, segs=20, at=(x, y, 0.69)) for (x, y) in [(-0.37, 0.27), (0.37, 0.27), (-0.37, -0.27), (0.37, -0.02)]]) | mat("kov_vicko", color=(1.0, 0.78, 0.30), metallic=1, roughness=0.35)
+velka = revolve([(0, 0.06), (0.2, 0.06), (0.21, 0.12), (0.21, 0.66), (0.1, 0.9), (0.09, 1.08), (0.105, 1.09), (0.105, 1.14), (0.066, 1.14), (0.06, 0.9), (0, 0.8)], segs=44) | mat("lak_velka", color=(0.08, 0.30, 0.14), roughness=0.08)
+etiketa = pipe(0.216, 0.2, 0.3, segs=44, at=(0, 0, 0.72)) | cut(box(1, 1, 1, at=(0, 0.52, 0.7))) | mat("papir_stitek", color=(1.0, 0.90, 0.62), roughness=0.8)

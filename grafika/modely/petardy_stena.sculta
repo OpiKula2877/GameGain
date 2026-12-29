@@ -1,0 +1,15 @@
+# Zadní stěna sklepa se čtyřmi kójemi, šířka 17,6, výška 2,7, líc v y = 0. Dvířka jsou nízká, dá se přes ně koukat
+_x = [-5.4, -1.8, 1.8, 5.4]
+zed = box(17.6, 0.4, 2.7, at=(0, 0.2, 1.35)) | cut(union([box(2.3, 2, 2.0, at=(x, 0.2, 1.0)) for x in _x])) | mat("cihly_zed", color=(0.62, 0.40, 0.42), roughness=0.95)
+sokl = union([box(1.24, 0.5, 0.5, at=(x, 0.17, 0.25)) | bevel(all, 0.04, segs=2) for x in [-3.6, 0, 3.6]] + [box(2.2, 0.5, 0.5, at=(k * 7.68, 0.17, 0.25)) | bevel(all, 0.04, segs=2) for k in [-1, 1]]) | mat("beton_sokl", color=(0.42, 0.40, 0.50), roughness=0.95)
+zadek = box(17.6, 0.1, 2.7, at=(0, 2.0, 1.35)) | mat("omitka_zadek", color=(0.30, 0.22, 0.34), roughness=1)
+pricky = union([box(1.2, 1.7, 2.7, at=(x, 1.2, 1.35)) for x in [-3.6, 0, 3.6]] + [box(2.1, 1.7, 2.7, at=(k * 7.65, 1.2, 1.35)) for k in [-1, 1]]) | mat("omitka_zadek", color=(0.36, 0.26, 0.38), roughness=1)
+zarubne = union([box(0.13, 0.5, 2.05, at=(x + k * 1.14, 0.17, 1.02)) | bevel(all, 0.02, segs=2) for x in _x for k in [-1, 1]] + [box(2.5, 0.5, 0.14, at=(x, 0.17, 2.03)) | bevel(all, 0.02, segs=2) for x in _x]) | mat("drevo_zaruben", color=(0.34, 0.20, 0.12), roughness=0.8)
+def _dvirka(x) = union([box(0.2, 0.06, 0.78) | bevel(all, 0.015, segs=2) | move(x - 0.96 + 0.32 * i, 0.0, 0.42) for i in range(7)])
+dvirka = union([_dvirka(x) for x in _x]) | mat("drevo_dvirka", color=(0.36, 0.56, 0.50), roughness=0.85)
+svlaky = union([box(2.16, 0.07, 0.11, at=(x, -0.06, z)) | bevel(all, 0.015, segs=2) for x in _x for z in [0.24, 0.62]]) | mat("drevo_svlak", color=(0.26, 0.42, 0.38), roughness=0.85)
+stitky = union([box(0.46, 0.05, 0.32, at=(x, -0.09, 2.36)) | bevel(all, 0.02, segs=2) for x in _x]) | mat("lak_stitek", color=(1.0, 0.88, 0.52), roughness=0.5)
+cisla = union([text3d(t, height=0.2, depth=0.03) | rot(90, 0, 0) | align(x, center, x0) | align(z, center, 2.36) | align(y, max, -0.11) for (t, x0) in [("13", -5.4), ("14", -1.8), ("15", 1.8), ("16", 5.4)]]) | mat("lak_cislo", color=(0.14, 0.08, 0.10), roughness=0.5)
+roura = cyl(0.13, 17.6, segs=24, axis=x, at=(0, -0.17, 2.72)) | mat("kov_roura", color=(0.66, 0.44, 0.34), metallic=0.6, roughness=0.6)
+roura2 = cyl(0.075, 17.6, segs=20, axis=x, at=(0, -0.13, 2.98)) | mat("kov_roura2", color=(0.60, 0.66, 0.72), metallic=1, roughness=0.4)
+objimky = union([torus(0.15, 0.03, segs=24, rings=8) | rot(0, 90, 0) | move(-8.1 + 1.8 * i, -0.17, 2.72) for i in range(10)]) | mat("kov_objimka", color=(0.40, 0.42, 0.48), metallic=1, roughness=0.5)

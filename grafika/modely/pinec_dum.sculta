@@ -1,0 +1,28 @@
+# Panelák ve dvoře, díl 8 široký a 7 vysoký, čelo v rovině y = 0. Přízemí, dvě patra lodžií, vchod uprostřed
+_lx = [-2.7, 2.7]
+_lz = [2.6, 5.0]
+telo = box(8, 1.8, 7.0, at=(0, 0.9, 3.5)) | cut(union([box(2.1, 2.2, 1.95, at=(x, 0, z + 0.98)) for x in _lx for z in _lz])) | cut(box(1.7, 0.9, 2.3, at=(0, 0, 1.15))) | cut(union([box(1.0, 0.3, 1.2, at=(0, 0, z + 1.05)) for z in _lz])) | mat("omitka_fasada", color=(0.88, 0.74, 0.52), roughness=0.9)
+spary = union([box(8.02, 0.06, 0.05, at=(0, 0.0, z)) for z in [2.42, 4.82]] + [box(0.05, 0.06, 7.0, at=(x, 0.0, 3.5)) for x in [-3.98, -1.3, 1.3, 3.98]]) | mat("omitka_spara", color=(0.72, 0.50, 0.32), roughness=0.95)
+sokl = box(8.04, 0.12, 0.62, at=(0, -0.02, 0.31)) | cut(box(1.9, 1, 3, at=(0, 0, 1))) | cut(union([box(0.7, 1, 0.26, at=(x, 0, 0.36)) for x in [-3.1, -2.0, 2.0, 3.1]])) | mat("cihly_sokl", color=(0.74, 0.36, 0.24), roughness=0.9)
+sklepy = union([box(0.7, 0.04, 0.26, at=(x, -0.01, 0.36)) for x in [-3.1, -2.0, 2.0, 3.1]]) | mat("lak_tma", color=(0.12, 0.10, 0.14), roughness=0.4)
+mrize = union([box(0.025, 0.03, 0.26, at=(x + 0.14 * i, -0.05, 0.36)) for x in [-3.1, -2.0, 2.0, 3.1] for i in range(-2, 3)]) | mat("kov_mriz", color=(0.40, 0.38, 0.42), metallic=1, roughness=0.6)
+# Lodžie: barevné zábradlí, dveře a okno v zadní stěně
+zabradli_a = union([box(2.16, 0.09, 0.78, at=(x, -0.05, z + 0.41)) for (x, z) in [(-2.7, 2.6), (2.7, 5.0)]]) | bevel(sharp, 0.02, segs=2) | mat("omitka_oranz", color=(0.92, 0.42, 0.16), roughness=0.8)
+zabradli_b = union([box(2.16, 0.09, 0.78, at=(x, -0.05, z + 0.41)) for (x, z) in [(2.7, 2.6), (-2.7, 5.0)]]) | bevel(sharp, 0.02, segs=2) | mat("omitka_zelena", color=(0.36, 0.60, 0.34), roughness=0.8)
+madla = union([box(2.24, 0.14, 0.07, at=(x, -0.05, z + 0.83)) for x in _lx for z in _lz]) | bevel(sharp, 0.02, segs=2) | mat("omitka_ram", color=(0.99, 0.95, 0.86), roughness=0.6)
+zadni = union([box(0.8, 0.05, 1.7, at=(x - 0.5, 1.06, z + 0.9)) for x in _lx for z in _lz] + [box(0.9, 0.05, 0.95, at=(x + 0.48, 1.06, z + 1.25)) for x in _lx for z in _lz] + [box(1.0, 0.04, 1.2, at=(0, 0.13, z + 1.05)) for z in _lz]) | mat("lak_sklo", color=(0.42, 0.62, 0.70), roughness=0.1)
+ramy = union([box(0.07, 0.09, 1.7, at=(x - 0.5 + d, 1.03, z + 0.9)) for x in _lx for z in _lz for d in [-0.4, 0.4]] + [box(0.07, 0.09, 0.95, at=(x + 0.48 + d, 1.03, z + 1.25)) for x in _lx for z in _lz for d in [-0.45, 0, 0.45]] + [box(1.12, 0.12, 1.32, at=(0, 0.0, z + 1.05)) | cut(box(0.92, 1, 1.12, at=(0, 0, z + 1.05))) for z in _lz] + [box(0.06, 0.08, 1.2, at=(0, 0.07, z + 1.05)) for z in _lz]) | mat("omitka_ram", color=(0.99, 0.95, 0.86), roughness=0.6)
+zaclony = union([oblo(k * 0.34, 0.1, z + 1.05, 0.15, 0.04, 0.58, 16) for z in _lz for k in [-1, 1]]) | mat("latka_zaclona", color=(1.0, 0.86, 0.72), roughness=0.9)
+truhliky = union([box(0.9, 0.2, 0.18, at=(x, -0.2, z + 0.78)) for (x, z) in [(-2.4, 2.6), (2.4, 5.0)]]) | bevel(sharp, 0.03, segs=2) | mat("hlina_truhlik", color=(0.70, 0.32, 0.18), roughness=0.9)
+kytky = union([icosphere(0.11 + 0.02 * (i % 2), subdiv=2, at=(x - 0.36 + 0.18 * i, -0.2, z + 0.93 + 0.03 * (i % 2))) for (x, z) in [(-2.4, 2.6), (2.4, 5.0)] for i in range(5)]) | mat("listi_kytky", color=(0.30, 0.52, 0.18), roughness=0.9)
+kvety = union([sphere(0.06, segs=12, rings=8, at=(x - 0.4 + 0.13 * i, -0.29 + 0.03 * (i % 2), z + 0.98 + 0.05 * (i % 3))) for (x, z) in [(-2.4, 2.6), (2.4, 5.0)] for i in range(7)]) | mat("lak_kvet", color=(0.94, 0.18, 0.28), roughness=0.5)
+deka = sheet([[(1.95 + 0.075 * i, -0.13 - 0.02 * (i % 2), 3.46), (1.95 + 0.075 * i, -0.15 - 0.025 * (i % 2), 3.1), (1.95 + 0.075 * i, -0.14 - 0.035 * (i % 2), 2.72)] for i in range(13)], t=0.03) | mat("latka_deka", color=(0.86, 0.22, 0.30), roughness=1)
+prouzky = union([box(0.94, 0.09, 0.07, at=(2.4, -0.135, z)) for z in [2.9, 3.1, 3.3]]) | mat("latka_prouzek", color=(1.0, 0.90, 0.66), roughness=1)
+# Vchod
+dvere = union([box(0.78, 0.07, 2.1, at=(k * 0.41, 0.4, 1.06)) | cut(box(0.5, 1, 1.3, at=(k * 0.41, 0.4, 1.3))) for k in [-1, 1]]) | bevel(sharp, 0.015, segs=2) | mat("lak_dvere", color=(0.52, 0.18, 0.12), roughness=0.5)
+skla = union([box(0.52, 0.03, 1.32, at=(k * 0.41, 0.41, 1.3)) for k in [-1, 1]]) | mat("lak_sklo", color=(0.42, 0.62, 0.70), roughness=0.1)
+kliky = union([box(0.05, 0.08, 0.3, at=(k * 0.1, 0.33, 1.05)) for k in [-1, 1]]) | mat("kov_klika", color=(0.95, 0.80, 0.46), metallic=1, roughness=0.3)
+striska = box(2.5, 1.0, 0.14, at=(0, -0.4, 2.36)) | bevel(sharp, 0.04, segs=2) | mat("beton_strecha", color=(0.72, 0.64, 0.58), roughness=0.9)
+schod = box(2.2, 0.8, 0.12, at=(0, -0.35, 0.06)) | bevel(sharp, 0.03, segs=2) | mat("beton_strecha", color=(0.72, 0.64, 0.58), roughness=0.9)
+zvonky = box(0.26, 0.05, 0.5, at=(1.08, -0.03, 1.35)) | mat("kov_mriz", color=(0.70, 0.70, 0.72), metallic=1, roughness=0.5)
+rimsa = box(8.1, 2.1, 0.3, at=(0, 0.85, 7.1)) | bevel(sharp, 0.05, segs=2) | mat("beton_rimsa", color=(0.74, 0.56, 0.42), roughness=0.9)

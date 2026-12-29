@@ -1,0 +1,9 @@
+# Umyvadlo se zrcadlem, šířka 1,5, výška 3,3, záda v y = 0
+sloup = revolve([(0, 0), (0.32, 0), (0.24, 0.12), (0.17, 0.5), (0.24, 1.0), (0, 1.0)], segs=40) | smooth(50) | move(0, -0.45, 0) | mat("lak_smalt", color=(0.97, 0.97, 0.94), roughness=0.15)
+misa = extrude2d(rect2d(1.5, 0.95, r=0.3, segs=12), 0.95, 1.25) | bevel(sharp, 0.09, segs=4) | move(0, -0.5, 0) | cut(oblo(0, -0.54, 1.3, 0.56, 0.32, 0.24, 48)) | mat("lak_smalt", color=(0.97, 0.97, 0.94), roughness=0.15)
+kohout = koncetina([(0, -0.12, 1.22), (0, -0.12, 1.55), (0, -0.2, 1.62), (0, -0.4, 1.5)], 0.05, 0.045) | add(union([oblo(k * 0.26, -0.13, 1.32, 0.07, 0.07, 0.07, 18) for k in [-1, 1]])) | mat("kov_mosaz", color=(1.0, 0.72, 0.28), metallic=1, roughness=0.3)
+ram = extrude2d(rect2d(1.3, 1.6, r=0.6, segs=14), 0, 0.12) | bevel(sharp, 0.04, segs=3) | rot(90, 0, 0) | move(0, 0, 2.6) | mat("lak_ram", color=(0.98, 0.60, 0.68), roughness=0.3)
+zrcadlo = extrude2d(rect2d(1.08, 1.38, r=0.5, segs=14), 0.1, 0.135) | rot(90, 0, 0) | move(0, 0, 2.6) | mat("kov_zrcadlo", color=(0.82, 0.93, 0.95), metallic=1, roughness=0.12)
+kelimek = cyl(0.1, 0.24, segs=26, at=(0.55, -0.24, 1.37)) | mat("lak_kelimek", color=(0.36, 0.76, 0.80), roughness=0.3)
+kartacky = union([koncetina([(0.52 + 0.06 * i, -0.24, 1.42), (0.5 + 0.09 * i, -0.24, 1.6), (0.48 + 0.12 * i, -0.24, 1.78)], 0.022, 0.022) for i in range(2)]) | mat("lak_ram", color=(0.98, 0.60, 0.68), roughness=0.3)
+mydlo = box(0.24, 0.16, 0.1, at=(-0.55, -0.28, 1.3)) | bevel(all, 0.04, segs=3) | mat("lak_mydlo", color=(0.60, 0.86, 0.50), roughness=0.4)

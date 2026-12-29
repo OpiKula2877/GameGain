@@ -18,7 +18,7 @@ var _done: Array[bool] = [false, false]
 
 
 func info() -> Dictionary:
-	return {id = "minove_pole", title = "Minové pole", kind = "duel",
+	return {id = "minove_pole", title = "Minové pole", kind = "duel", controls = ["vyber"],
 			rules = "Schovej 3 miny. Pak odkrývej soupeřovo pole: každé políčko je bod, mina bere všechno. Přestat jde kdykoli."}
 
 

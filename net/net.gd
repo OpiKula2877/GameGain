@@ -11,8 +11,11 @@ signal connected
 signal disconnected
 
 const GAME_PORT := 47810
-const PROTO := 1
+const PROTO := 2
 const RETRY_SECONDS := 1.0
+
+## Port, na kterém se hraje. Zkoušky přes testy/play.gd si ho mění, aby jich běželo víc naráz.
+static var game_port := GAME_PORT
 
 var seats := Seats.new()
 
@@ -20,9 +23,13 @@ var _hosting := false
 var _joining := false
 var _address := ""
 var _token := ""
-var _port := GAME_PORT
+var _port := game_port
 var _proto := PROTO
 var _retry_in := -1.0
+## Herna ohlásila, že bude chvíli mlčet.
+var _patient := false
+## Pořadí poslední dlouhé práce, konec té předchozí už nic neruší.
+var _freeze := 0
 
 
 func _ready() -> void:
@@ -40,7 +47,7 @@ func _process(delta: float) -> void:
 			_connect_now()
 
 
-func host(port := GAME_PORT) -> Error:
+func host(port := game_port) -> Error:
 	close()
 	var peer := ENetMultiplayerPeer.new()
 	var err := peer.create_server(port, 8)
@@ -52,7 +59,7 @@ func host(port := GAME_PORT) -> Error:
 	return OK
 
 
-func join(address: String, token: String, port := GAME_PORT, proto := PROTO) -> Error:
+func join(address: String, token: String, port := game_port, proto := PROTO) -> Error:
 	close()
 	_address = address
 	_token = token
@@ -71,7 +78,7 @@ func close() -> void:
 
 func send_view(player: int, view: Dictionary) -> void:
 	var peer := seats.peer_of(player)
-	if _hosting and peer != 0:
+	if _hosting and peer > 0:
 		s2c.rpc_id(peer, {t = "pohled", view = view})
 
 
@@ -107,7 +114,13 @@ func c2s(msg: Dictionary) -> void:
 @rpc("authority", "call_remote", "reliable")
 func s2c(msg: Dictionary) -> void:
 	match msg.get("t"):
+		"strpeni":
+			_patient = true
+			_set_patience(1, 20000, 30000)
 		"pohled":
+			if _patient:
+				_patient = false
+				_set_patience(1, 6000, 9000)
 			view_received.emit(msg.view)
 		"odmitnuto":
 			close.call_deferred()
@@ -160,10 +173,44 @@ func _drop_peer() -> void:
 
 
 func _on_peer_connected(id: int) -> void:
-	# Ztracený telefon se pozná do 5 sekund.
+	# Ztracený telefon pozná Herna do 5 sekund. Telefon na Hernu čeká déle, občas staví scénu.
+	_patient = false
+	if _hosting:
+		_set_patience(id, 2000, 4500)
+	elif id == 1:
+		_set_patience(id, 6000, 9000)
+
+
+func _set_patience(id: int, shortest: int, longest: int) -> void:
 	var peer := multiplayer.multiplayer_peer as ENetMultiplayerPeer
-	if peer and (_hosting or id == 1):
-		peer.get_peer(id).set_timeout(32, 2000, 4500)
+	if peer and multiplayer.get_peers().has(id):
+		peer.get_peer(id).set_timeout(32, shortest, longest)
+
+
+## Herna se chystá na dlouhou práci bez obsluhy sítě. Telefony kvůli tomu neodpojí a předem jim to řekne.
+func expect_freeze() -> void:
+	var peer := multiplayer.multiplayer_peer as ENetMultiplayerPeer
+	if not _hosting or peer == null:
+		return
+	_freeze += 1
+	for id in multiplayer.get_peers():
+		_set_patience(id, 20000, 30000)
+		s2c.rpc_id(id, {t = "strpeni"})
+	# Zpráva musí odejít ještě před zamrznutím.
+	peer.host.flush()
+
+
+## Dlouhá práce skončila, za chvíli zase platí běžná trpělivost.
+func freeze_over() -> void:
+	var mine := _freeze
+	# Dlouhý snímek by časovač přeskočil, proto se odpočítává až po něm.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().create_timer(3.0, true, false, true).timeout
+	if mine != _freeze:
+		return
+	for id in multiplayer.get_peers():
+		_set_patience(id, 2000, 4500)
 
 
 func _on_peer_disconnected(id: int) -> void:

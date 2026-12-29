@@ -10,10 +10,31 @@ func test_settle_table() -> void:
 			["vsechno", "coop", {success = true}, 8, 8, []],
 			["prachy", "coop", {success = false}, 0, 0, []],
 			["huliva", "coop", {success = false}, 0, 0, [0, 1]]]:
-		var s := GameState.create({}, 1)
+		var s := GameState.create({interval = 2}, 1)
 		eq(Stake.settle(s, c[0], c[1], c[2]), c[5], str(c))
 		eq(s.players[0].money - 10, c[3], str(c))
 		eq(s.players[1].money - 10, c[4], str(c))
+
+
+## Při rvačce po každém kole jsou odměny zhruba poloviční.
+func test_settle_table_every_round() -> void:
+	for c in [["prachy", "duel", {winner = 0}, 6, 2, []], ["vsechno", "duel", {winner = 0}, 6, 2, [1]],
+			["huliva", "duel", {winner = 1}, 1, 3, [0]], ["prachy", "duel", {winner = -1}, 3, 3, []],
+			["huliva", "coop", {success = true}, 2, 2, []], ["prachy", "coop", {success = true}, 4, 4, []],
+			["vsechno", "coop", {success = false}, 0, 0, [0, 1]]]:
+		var s := GameState.create({interval = 1}, 1)
+		eq(Stake.settle(s, c[0], c[1], c[2]), c[5], str(c))
+		eq(s.players[0].money - 10, c[3], str(c))
+		eq(s.players[1].money - 10, c[4], str(c))
+
+
+## Některé minihry dávají za výkon i Palici, třeba Schody do Valhaly za bránu.
+func test_minigame_can_give_a_club() -> void:
+	var s := GameState.create({}, 1)
+	Stake.settle(s, "huliva", "duel", {winner = 1, clubs = [0, 1]})
+	eq([s.players[0].clubs, s.players[1].clubs], [0, 1])
+	Stake.settle(s, "prachy", "duel", {winner = 0})
+	eq([s.players[0].clubs, s.players[1].clubs], [0, 1])
 
 
 func test_wins_counted() -> void:

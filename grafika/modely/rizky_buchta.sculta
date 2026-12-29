@@ -1,0 +1,5 @@
+# Buchta s mákem a cukrem, šířka 0,95, počátek uprostřed
+testo = oblo(0, 0, 0.0, 0.46, 0.38, 0.33, 48) | cut(box(2, 2, 0.4, at=(0, 0, -0.4))) | smooth(60) | mat("hlina_testo", color=(0.90, 0.52, 0.18), roughness=0.7)
+spodek = cyl(0.36, 0.05, segs=44, at=(0, 0, -0.2)) | scale(1.05, 0.84, 1) | mat("hlina_spodek", color=(0.62, 0.30, 0.10), roughness=0.8)
+cukr = oblo(0, 0, 0.1, 0.36, 0.3, 0.25, 40) | cut(box(2, 2, 1, at=(0, 0, -0.32))) | mat("omitka_cukr", color=(1.0, 0.97, 0.92), roughness=0.9)
+mak = union([oblo(0.44 * sin(0.35 + 0.06 * (i % 4)) * cos(i * 2.4), 0.365 * sin(0.35 + 0.06 * (i % 4)) * sin(i * 2.4), 0.1 + 0.235 * cos(0.35 + 0.06 * (i % 4)), 0.022, 0.016, 0.02, 8) for i in range(26)] + [oblo(-0.12 + 0.12 * i, -0.352 + 0.02 * abs(i - 1), 0.06 + 0.03 * (i % 2), 0.075, 0.04, 0.05, 18) for i in range(3)]) | mat("lak_mak", color=(0.13, 0.10, 0.18), roughness=0.6)

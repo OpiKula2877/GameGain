@@ -1,0 +1,7 @@
+# Prolézačka: železná raketa ze sedmdesátých let
+_r = [(0.0, 0.62), (0.45, 0.66), (0.9, 0.6), (1.3, 0.44)]
+zebra_a = union([tube([(r * cos(a), r * sin(a), z) for (z, r) in _r] + [(0, 0, 1.95)], r=0.03) for a in [k * pi / 4 for k in [0, 2, 4, 6]]]) | mat("lak_raketa", color=(0.90, 0.22, 0.20), roughness=0.4)
+zebra_b = union([tube([(r * cos(a), r * sin(a), z) for (z, r) in _r] + [(0, 0, 1.95)], r=0.03) for a in [k * pi / 4 for k in [1, 3, 5, 7]]]) | mat("lak_raketa_modra", color=(0.16, 0.46, 0.80), roughness=0.4)
+obruce = union([torus(r, 0.028, segs=40, rings=12, at=(0, 0, z)) for (z, r) in _r]) | mat("lak_raketa_zluta", color=(0.98, 0.76, 0.16), roughness=0.4)
+spicka = revolve([(0, 1.72), (0.17, 1.72), (0.13, 1.9), (0.05, 2.08), (0, 2.16)], segs=32) | mat("lak_raketa", color=(0.90, 0.22, 0.20), roughness=0.4)
+kridla = union([extrude2d(fillet2d([(0.55, 0.02), (1.05, 0.0), (0.98, 0.3), (0.6, 0.72)], r=0.05, segs=4), -0.03, 0.03, plane="xz") | rot(0, 0, 45 + 90 * i) for i in range(4)]) | mat("lak_raketa_zluta", color=(0.98, 0.76, 0.16), roughness=0.4)

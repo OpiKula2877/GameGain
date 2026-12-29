@@ -1,0 +1,7 @@
+# Kanystr: delší plamen. Výška 0,62
+telo = box(0.42, 0.2, 0.46, at=(0, 0, 0.25)) | bevel(all, 0.055, segs=4) | mat("lak_kanystr", color=(0.96, 0.42, 0.06), roughness=0.35)
+prolis = union([box(0.46, 0.02, 0.05) | bevel(all, 0.009, segs=2) | rot(0, 38 * s, 0) | move(0, k * 0.1, 0.25) for s in [-1, 1] for k in [-1]]) | mat("lak_prolis", color=(0.74, 0.26, 0.03), roughness=0.4)
+stitek = cyl(0.14, 0.03, segs=40, axis=y, at=(0, -0.108, 0.25)) | bevel(sharp, 0.008, segs=2) | mat("lak_stitek", color=(1.0, 0.95, 0.82), roughness=0.4)
+plamen = extrude2d([(0, 0.115), (0.03, 0.05), (0.07, 0.07), (0.085, -0.01), (0.06, -0.075), (0, -0.1), (-0.06, -0.075), (-0.085, -0.01), (-0.06, 0.03), (-0.04, 0.0), (-0.03, 0.06)], -0.14, -0.11, plane="xz") | move(0, 0, 0.25) | mat("lak_plamen", color=(0.92, 0.10, 0.05), roughness=0.4)
+ucho = union([cyl(0.022, 0.24, segs=14, axis=x, at=(-0.05, y, 0.55)) for y in [-0.05, 0.05]] + [cyl(0.022, 0.09, segs=14, at=(x, y, 0.51)) for x in [-0.16, 0.06] for y in [-0.05, 0.05]]) | mat("lak_prolis", color=(0.74, 0.26, 0.03), roughness=0.4)
+hrdlo = cyl(0.05, 0.14, segs=24) | rot(0, 28, 0) | move(0.17, 0, 0.52) | mat("kov_zlato", color=(1.0, 0.72, 0.22), metallic=1, roughness=0.3)

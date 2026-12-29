@@ -1,0 +1,9 @@
+# Závěsná lávka mytí oken, 2,2 široká, podlaha v z = 0, přední zábradlí 0,55 vysoké. Pruh pole má barvu hráče
+podlaha = box(2.2, 0.96, 0.09, at=(0, 0, -0.045)) | bevel(vertical, 0.05, segs=3) | mat("kov_lavka", color=(0.66, 0.70, 0.80), metallic=1, roughness=0.45)
+celo = box(2.24, 0.07, 0.3, at=(0, -0.48, 0.12)) | bevel(sharp, 0.02, segs=2) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.5)
+_tyc = union([koncetina([(-1.08, y, 0.0), (-1.08, y, 0.3), (-1.08, y, h)], 0.035, 0.035) for (y, h) in [(-0.45, 0.6), (0.45, 1.0)]])
+tyce = _tyc | add(_tyc | mirror(x)) | add(union([koncetina([(-1.08, -0.45, 0.6), (0, -0.45, 0.6), (1.08, -0.45, 0.6)], 0.038, 0.038), koncetina([(-1.08, 0.45, 1.0), (0, 0.45, 1.0), (1.08, 0.45, 1.0)], 0.035, 0.035)] + [koncetina([(k * 1.08, -0.45, 0.6), (k * 1.08, 0, 0.62), (k * 1.08, 0.45, 0.62)], 0.032, 0.032) for k in [-1, 1]])) | mat("lak_tyce", color=(1.0, 0.82, 0.16), roughness=0.4)
+oka = union([torus(0.08, 0.025, segs=24, rings=8) | rot(90, 0, 90) | move(k * 1.08, 0.45, 1.08) for k in [-1, 1]] + [box(0.2, 0.26, 0.3, at=(k * 1.08, 0.45, 0.72)) | bevel(all, 0.03, segs=2) for k in [-1, 1]]) | mat("kov_tmavy", color=(0.26, 0.28, 0.36), metallic=1, roughness=0.5)
+def _kbelik(x) = revolve([(0, 0), (0.13, 0), (0.17, 0.27), (0.15, 0.27), (0.13, 0.22), (0, 0.22)], segs=32) | move(x, -0.18, 0.0)
+kbeliky = union([_kbelik(-0.82), _kbelik(0.84)]) | mat("kov_kbelik", color=(0.80, 0.84, 0.92), metallic=1, roughness=0.35)
+barva = union([cyl(0.145, 0.03, segs=30, at=(x, -0.18, 0.235)) for x in [-0.82, 0.84]] + [koncetina([(x + 0.06, -0.33, 0.27), (x + 0.07, -0.355, 0.2), (x + 0.065, -0.34, 0.1)], 0.028, 0.02) for x in [-0.82, 0.84]]) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.5)

@@ -1,0 +1,4 @@
+# Šála kolem krku o poloměru 0,2, konec vlaje dozadu. Střed ve výšce 0
+kruh = torus(0.215, 0.07, segs=44, rings=16) | scale(1, 0.95, 1) | mat("pole", color=(1.0, 0.54, 0.24), roughness=1)
+konec = box(0.13, 0.4, 0.045, at=(0.09, 0.42, -0.05)) | bevel(sharp, 0.018, segs=2) | rot(-18, 0, 0) | mat("pole", color=(1.0, 0.54, 0.24), roughness=1)
+trasne = union([cylinder(0.014, 0.1, at=(0, 0, 0), segs=8) | rot(72, 0, 0) | move(0.045 + 0.03 * i, 0.625, -0.245) for i in range(4)]) | mat("vlna_lem", color=(0.98, 0.94, 0.86), roughness=1)

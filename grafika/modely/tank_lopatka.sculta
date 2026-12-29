@@ -1,0 +1,6 @@
+# Dětská lopatka zapíchnutá do písku, naležato podél osy Y
+_list = fillet2d([(-0.46, -1.0, 0.2), (0.46, -1.0, 0.2), (0.5, 0.05, 0.1), (-0.5, 0.05, 0.1)], segs=6)
+list = union([extrude2d(_list, 0.05, 0.12, plane="xy") | bevel(sharp, 0.02, segs=2)] + [box(0.08, 0.95, 0.26, at=(k * 0.47, -0.42, 0.2)) | bevel(all, 0.035, segs=2) for k in [-1, 1]] + [box(1.0, 0.08, 0.28, at=(0, 0.04, 0.2)) | bevel(all, 0.035, segs=2)]) | mat("lak_lopatka", color=(0.16, 0.52, 0.80), roughness=0.35)
+nasada = koncetina([(0, 0.02, 0.2), (0, 0.8, 0.3), (0, 1.5, 0.26)], 0.1, 0.09) | mat("lak_lopatka", color=(0.16, 0.52, 0.80), roughness=0.35)
+madlo = koncetina([(-0.3, 1.52, 0.26), (0, 1.6, 0.26), (0.3, 1.52, 0.26)], 0.09, 0.09) | mat("lak_madlo", color=(0.98, 0.80, 0.24), roughness=0.35)
+hromadka = union([oblo(0.02, -0.45, 0.1, 0.4, 0.42, 0.3), oblo(-0.12, -1.02, 0.0, 0.62, 0.3, 0.16)]) | mat("omitka_pisek", color=(0.93, 0.74, 0.44), roughness=1)

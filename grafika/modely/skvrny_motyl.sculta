@@ -1,0 +1,9 @@
+# Motýl, rozpětí 1,6, čelem proti ose Y
+_horni = [(0.03, 0.58), (0.2, 0.95), (0.55, 1.12), (0.8, 0.98), (0.76, 0.7), (0.5, 0.52), (0.05, 0.48)]
+_dolni = [(0.05, 0.5), (0.45, 0.5), (0.64, 0.32), (0.52, 0.06), (0.28, 0.08), (0.04, 0.36)]
+horni = union([extrude2d(fillet2d([(k * p[0], p[1]) for p in _horni], r=0.09, segs=7), -0.02, 0.03, plane="xz") for k in [-1, 1]]) | mat("lak_kridla", color=(1.0, 0.52, 0.10), roughness=0.4)
+dolni = union([extrude2d(fillet2d([(k * p[0], p[1]) for p in _dolni], r=0.09, segs=7), -0.012, 0.04, plane="xz") for k in [-1, 1]]) | mat("lak_dolni", color=(0.96, 0.26, 0.36), roughness=0.4)
+oka = union([cyl(r, 0.03, segs=30, axis=y, at=(k * x, -0.03, z)) for k in [-1, 1] for (x, z, r) in [(0.55, 0.86, 0.12), (0.38, 0.3, 0.09)]]) | mat("lak_oka", color=(0.20, 0.30, 0.76), roughness=0.3)
+body = union([cyl(r, 0.03, segs=24, axis=y, at=(k * x, -0.05, z)) for k in [-1, 1] for (x, z, r) in [(0.55, 0.86, 0.055), (0.38, 0.3, 0.04)]]) | mat("lak_body", color=(1.0, 0.92, 0.62), roughness=0.3)
+telo = oblo(0, -0.02, 0.5, 0.075, 0.08, 0.32, 30) | add(sphere(0.1, segs=30, rings=18, at=(0, -0.03, 0.86))) | mat("srst_telo", color=(0.26, 0.16, 0.26), roughness=1)
+tykadla = union([koncetina([(k * 0.03, -0.03, 0.92), (k * 0.08, -0.03, 1.1), (k * 0.2, -0.03, 1.2)], 0.016, 0.012) for k in [-1, 1]] + [sphere(0.032, segs=16, rings=10, at=(k * 0.2, -0.03, 1.2)) for k in [-1, 1]]) | mat("srst_telo", color=(0.26, 0.16, 0.26), roughness=1)

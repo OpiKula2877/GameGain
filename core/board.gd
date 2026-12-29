@@ -1,8 +1,8 @@
 class_name Board
 ## Cesta na kopec. Index 0 je start, poslední je vrchol.
 
-## Dočasné podíly: zbylé druhy políček přijdou v etapě 4.
-const WEIGHTS := {"vyplata": 58, "pokuta": 20, "klid": 15, "huliva": 7}
+## Podíly políček v procentech.
+const WEIGHTS := {"vyplata": 42, "pokuta": 20, "klid": 17, "huliva": 7, "aktivita": 14}
 const STANDS := {30: 3, 45: 4, 60: 6}
 
 var fields: Array[String] = []

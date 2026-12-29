@@ -1,7 +1,8 @@
 extends TestCase
 
-const PORT := 47990
-const SEARCH_PORT := 47991
+# Každý proces má svoje porty, takže se zkoušky puštěné zároveň neperou.
+var PORT := 49200 + OS.get_process_id() % 4000 * 2
+var SEARCH_PORT := PORT + 1
 
 var log: Array = []
 
@@ -104,6 +105,31 @@ func test_phone_retries_until_host_appears() -> void:
 	var h := _node("H")
 	h.host(PORT)
 	await _wait(["joined", 0], 8.0)
+	await _clean([a, h])
+
+
+## Na zatíženém PC trvá stavba mapy i přes deset vteřin a Herna mezitím síť neobsluhuje.
+func test_phone_survives_a_busy_host() -> void:
+	var h := _node("H")
+	var a := _node("A")
+	a.disconnected.connect(func(): log.append("ztraceno"))
+	h.host(PORT)
+	a.join("127.0.0.1", "a", PORT)
+	await _wait(["joined", 0])
+	await tree.create_timer(0.5).timeout
+	h.expect_freeze()
+	tree.multiplayer_poll = false
+	var end := Time.get_ticks_msec() + 13500
+	while Time.get_ticks_msec() < end:
+		a.multiplayer.poll()
+		await tree.process_frame
+	tree.multiplayer_poll = true
+	h.freeze_over()
+	await tree.create_timer(1.0).timeout
+	ok(not log.has("ztraceno"), "telefon na Hernu počkal")
+	ok(not log.has(["left", 0]), "Herna telefon nevyhodila")
+	h.send_view(0, {po = "stavbě"})
+	await _wait(["A", {po = "stavbě"}])
 	await _clean([a, h])
 
 

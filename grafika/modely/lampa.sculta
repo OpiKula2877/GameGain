@@ -1,0 +1,6 @@
+# Pouliční lampa, výložník míří proti ose Y, výška 2,3
+patka = cyl(0.13, 0.12, segs=28, at=(0, 0, 0.06)) | bevel(outer_rim, 0.03, segs=2) | mat("beton_patka", color=(0.5, 0.49, 0.52), roughness=0.95)
+sloup = sweep(circle2d(0.045, segs=20), bezier([(0, 0, 0), (0, 0, 1.2), (0, 0, 2.28), (0, -0.2, 2.3), (0, -0.52, 2.26)], segs=22), scales=[1.35, 1, 0.8], cap="round") | mat("lak_sloup", color=(0.24, 0.30, 0.42), roughness=0.5)
+dvirka = box(0.07, 0.03, 0.18, at=(0, -0.05, 0.42)) | bevel(all, 0.008, segs=1) | mat("lak_sloup", color=(0.18, 0.22, 0.32), roughness=0.5)
+hlava = extrude2d(fillet2d([(-0.2, 0.02), (0.2, 0.02), (0.13, 0.13), (-0.1, 0.13)], r=0.035, segs=4), -0.11, 0.11, plane="yz") | bevel(sharp, 0.02, segs=2) | move(0, -0.6, 2.2) | mat("lak_sloup", color=(0.24, 0.30, 0.42), roughness=0.5)
+svetlo = oblo(0, -0.6, 2.215, 0.09, 0.17, 0.05, 28) | mat("lampion_lampa", color=(1.0, 0.82, 0.50), roughness=0.3, emissive=(1.0, 0.66, 0.26))

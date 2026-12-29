@@ -1,0 +1,5 @@
+# Svíčka v plechovém svícnu s ouškem, výška 0,42, dno v počátku
+svicen = revolve([(0, 0), (0.15, 0), (0.18, 0.035), (0.165, 0.04), (0.14, 0.02), (0.06, 0.02), (0.06, 0.08), (0, 0.08)], segs=40) | mat("lak_svicen", color=(0.14, 0.50, 0.62), roughness=0.35)
+ousko = torus(0.05, 0.014, segs=26, rings=10) | rot(90, 0, 0) | move(0.2, 0, 0.05) | mat("lak_svicen", color=(0.14, 0.50, 0.62), roughness=0.35)
+vosk = cyl(0.045, 0.22, segs=24, at=(0, 0, 0.17)) | add(union([oblo(0.042 * cos(a), 0.042 * sin(a), z, 0.016, 0.016, 0.045, 12) for (a, z) in [(0.3, 0.24), (2.2, 0.22), (4.4, 0.25)]])) | mat("lampion_vosk", color=(1.0, 0.94, 0.78), roughness=0.5, emissive=(0.35, 0.22, 0.08))
+plamen = revolve([(0, 0.28), (0.03, 0.31), (0.034, 0.34), (0.018, 0.39), (0, 0.44)], segs=24) | mat("lampion_plamen", color=(1.0, 0.75, 0.25), roughness=0.4, emissive=(1.0, 0.62, 0.16))

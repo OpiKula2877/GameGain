@@ -14,7 +14,7 @@ var _over := -1.0
 
 
 func info() -> Dictionary:
-	return {id = "pretahovana", title = "Přetahovaná", kind = "duel",
+	return {id = "pretahovana", title = "Přetahovaná", kind = "duel", controls = ["klepani"],
 			rules = "Klepej střídavě vlevo a vpravo, co nejrychleji. Kdo prohraje, končí v kaluži."}
 
 

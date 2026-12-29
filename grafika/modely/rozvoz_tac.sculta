@@ -1,0 +1,6 @@
+# Otevřená krabice na pizzu, spodek ve výšce 0, čtverec 1,7. Víko je odklopené dopředu (proti ose Y)
+def _dno(a, h, t) = box(a, a, h, at=(0, 0, h / 2)) | cut(box(a - 2 * t, a - 2 * t, h, at=(0, 0, h / 2 + t)))
+krabice = _dno(1.72, 0.16, 0.04) | bevel(sharp, 0.012, segs=2) | mat("papir_krabice", color=(0.93, 0.82, 0.62), roughness=0.9)
+papir = box(1.6, 1.6, 0.01, at=(0, 0, 0.045)) | mat("papir_vlozka", color=(0.99, 0.96, 0.90), roughness=0.9)
+mastnota = union([oblo(x, y, 0.05, r, r * 0.8, 0.004, 26) for (x, y, r) in [(-0.3, 0.2, 0.3), (0.34, -0.26, 0.24), (0.1, 0.42, 0.16), (-0.4, -0.4, 0.14)]]) | mat("papir_mastny", color=(0.86, 0.68, 0.36), roughness=0.6)
+pruh = pipe(0.0, 0.0, 0.0) if False else union([box(1.74, 0.012, 0.07, at=(0, k * 0.862, 0.08)) for k in [-1, 1]] + [box(0.012, 1.74, 0.07, at=(k * 0.862, 0, 0.08)) for k in [-1, 1]]) | mat("lak_pruh", color=(0.88, 0.16, 0.16), roughness=0.6)

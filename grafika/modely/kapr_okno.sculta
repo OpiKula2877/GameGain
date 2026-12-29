@@ -1,0 +1,6 @@
+# Koupelnové okno s mléčným sklem a záclonkou, 2,4 x 2, střed v počátku, čelo proti ose Y
+ram = box(2.5, 0.2, 2.1) | cut(box(1.02, 1, 1.72, at=(-0.57, 0, 0))) | cut(box(1.02, 1, 1.72, at=(0.57, 0, 0))) | bevel(sharp, 0.03, segs=3) | mat("lak_ram", color=(0.99, 0.98, 0.94), roughness=0.4)
+sklo = box(2.3, 0.04, 1.9) | mat("okno_mlecne", color=(0.86, 0.95, 0.92), roughness=0.6, emissive=(0.86, 0.95, 0.84))
+parapet = box(2.7, 0.42, 0.1, at=(0, -0.2, -1.06)) | bevel(all, 0.035, segs=3) | mat("lak_ram", color=(0.99, 0.98, 0.94), roughness=0.4)
+zaclona = union([oblo(-1.12 + 0.172 * i, -0.17, 0.74 - 0.05 * (i % 2), 0.1, 0.05, 0.34, 18) for i in range(14)]) | mat("latka_zaclona", color=(1.0, 0.58, 0.62), roughness=0.9)
+garnyz = cyl(0.035, 2.8, segs=16, axis=x, at=(0, -0.17, 1.06)) | add(sphere(0.08, segs=18, rings=10, at=(-1.42, -0.17, 1.06))) | add(sphere(0.08, segs=18, rings=10, at=(1.42, -0.17, 1.06))) | mat("kov_mosaz", color=(1.0, 0.72, 0.28), metallic=1, roughness=0.3)

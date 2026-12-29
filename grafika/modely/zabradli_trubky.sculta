@@ -1,0 +1,7 @@
+# Zábradlí 10,8 dlouhé. Vršek horní trubky je v z = 0, stojí na z = -1,1. Zbytek výšky jsou sloupky a svislé pruty
+madlo = cyl(0.095, 10.8, segs=24, axis="x", at=(0, 0, -0.095)) | mat("lak_madlo", color=(1.0, 0.74, 0.12), roughness=0.35)
+_x = [-5.2, -3.9, -1.3, 0, 1.3, 3.9, 5.2]
+sloupky = union([cyl(0.065, 1.0, segs=18, at=(x, 0, -0.6)) for x in _x] + [cyl(0.13, 0.05, segs=22, at=(x, 0, -0.85)) for x in _x]) | mat("lak_madlo", color=(1.0, 0.74, 0.12), roughness=0.35)
+pricka = cyl(0.045, 10.6, segs=16, axis="x", at=(0, 0, -0.68)) | mat("lak_pricka", color=(0.98, 0.96, 0.90), roughness=0.4)
+pruty = union([cyl(0.026, 0.5, segs=10, at=(-5.0 + 0.26 * i, 0, -0.42)) for i in range(39)]) | mat("lak_pricka", color=(0.98, 0.96, 0.90), roughness=0.4)
+konce = union([sphere(0.14, segs=24, rings=12, at=(k * 5.42, 0, -0.095)) for k in [-1, 1]]) | mat("lak_konce", color=(0.94, 0.24, 0.26), roughness=0.3)

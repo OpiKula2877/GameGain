@@ -1,0 +1,12 @@
+# Bagřík, který tu někdo nechal. Délka 2,4, výška 1,75, lžíce proti ose Y
+pasy = union([box(0.32, 1.5, 0.36, at=(k * 0.46, 0.1, 0.19)) | bevel(outer_rim, 0.1, segs=4) for k in [-1, 1]]) | mat("guma_pas", color=(0.09, 0.08, 0.11), roughness=0.8)
+kola = union([cyl(0.13, 0.36, segs=24, axis=x, at=(k * 0.46, y, 0.19)) for k in [-1, 1] for y in [-0.42, 0.1, 0.62]]) | mat("kov_kolo", color=(0.62, 0.62, 0.70), metallic=0.6, roughness=0.5)
+podvozek = box(0.7, 0.9, 0.18, at=(0, 0.1, 0.36)) | mat("kov_podvozek", color=(0.26, 0.26, 0.32), metallic=0.4, roughness=0.6)
+telo = union([box(1.0, 1.15, 0.36, at=(0, 0.24, 0.64)) | bevel(all, 0.06, segs=3), box(0.94, 0.44, 0.42, at=(0, 0.6, 0.94)) | bevel(all, 0.09, segs=4)]) | mat("lak_bagr", color=(1.0, 0.66, 0.05), roughness=0.35)
+kabina = box(0.52, 0.62, 0.82, at=(-0.2, 0.06, 1.2)) | bevel(all, 0.05, segs=3) | cut(box(1, 0.44, 0.44, at=(-0.2, 0.06, 1.28))) | cut(box(0.36, 1, 0.5, at=(-0.2, -0.2, 1.24))) | mat("lak_bagr", color=(1.0, 0.66, 0.05), roughness=0.35)
+sedacka = union([box(0.32, 0.3, 0.1, at=(-0.2, 0.1, 0.92)), box(0.32, 0.08, 0.36, at=(-0.2, 0.26, 1.08))]) | bevel(all, 0.03, segs=2) | mat("latka_sedacka", color=(0.30, 0.20, 0.42), roughness=0.9)
+strecha = box(0.62, 0.74, 0.07, at=(-0.2, 0.05, 1.65)) | bevel(all, 0.025, segs=2) | mat("lak_strecha", color=(0.96, 0.94, 0.88), roughness=0.4)
+majak = union([cyl(0.075, 0.11, segs=22, at=(-0.2, 0.05, 1.73)), sphere(0.075, segs=22, rings=12, at=(-0.2, 0.05, 1.785))]) | mat("lampion_majak", color=(1.0, 0.52, 0.10), roughness=0.3, emissive=(1.0, 0.38, 0.04))
+rameno = union([sweep(rect2d(0.16, 0.2), bezier([(0.24, -0.2, 0.78), (0.24, -0.5, 1.6), (0.24, -1.05, 1.5)], segs=14)), sweep(rect2d(0.13, 0.15), bezier([(0.24, -1.02, 1.54), (0.24, -1.22, 1.1), (0.24, -1.2, 0.6)], segs=10))]) | mat("lak_rameno", color=(1.0, 0.60, 0.04), roughness=0.35)
+pisty = union([tube([(0.24, -0.3, 0.98), (0.24, -0.78, 1.4)], r=0.035), cyl(0.09, 0.26, segs=20, axis=x, at=(0.24, -1.05, 1.5)), cyl(0.07, 0.24, segs=20, axis=x, at=(0.24, -1.2, 0.6))]) | mat("kov_pist", color=(0.84, 0.86, 0.92), metallic=0.9, roughness=0.3)
+lzice = union([extrude2d([(-1.36, 0.16), (-1.02, 0.12), (-0.98, 0.42), (-1.1, 0.62), (-1.28, 0.6), (-1.12, 0.46), (-1.1, 0.24)], 0.02, 0.46, plane="yz")] + [box(0.05, 0.12, 0.05, at=(0.07 + 0.112 * i, -1.38, 0.17)) for i in range(4)]) | mat("kov_lzice", color=(0.44, 0.44, 0.52), metallic=0.6, roughness=0.5)

@@ -1,0 +1,10 @@
+# Zapnutá televize na skříňce, 2,0 x 0,6, výška 1,35, obrazovka proti −Y
+skrinka = box(2.0, 0.56, 0.44, at=(0, 0.02, 0.28)) | bevel(sharp, 0.02, segs=2) | mat("drevo_skrinka", color=(0.52, 0.30, 0.18), roughness=0.6)
+nozky = union([cone(0.05, 0.03, 0.1, segs=14) | rot(180, 0, 0) | move(kx * 0.85, ky * 0.18, 0.05) for kx in [-1, 1] for ky in [-1, 1]]) | mat("drevo_tmave", color=(0.30, 0.17, 0.10), roughness=0.5)
+dvirka = union([box(0.6, 0.04, 0.32, at=(k * 0.64, -0.27, 0.28)) for k in [-1, 1]]) | bevel(sharp, 0.012, segs=2) | mat("drevo_dvirka", color=(0.74, 0.46, 0.27), roughness=0.5)
+video = box(0.5, 0.36, 0.12, at=(0, -0.08, 0.28)) | mat("lak_video", color=(0.12, 0.12, 0.17), roughness=0.4)
+telo = box(1.1, 0.46, 0.76, at=(0, 0.04, 0.9)) | bevel(all, 0.07, segs=4) | mat("lak_televize", color=(0.80, 0.30, 0.20), roughness=0.4)
+obraz = box(0.74, 0.06, 0.56, at=(-0.12, -0.19, 0.9)) | bevel(all, 0.025, segs=3) | mat("okno_obraz", color=(0.55, 0.80, 1.0), roughness=0.2, emissive=(0.40, 0.70, 1.0))
+knofliky = union([cyl(0.045, 0.05, segs=20, axis=y, at=(0.4, -0.2, z)) for z in [1.08, 0.94]]) | mat("lak_knoflik", color=(0.98, 0.80, 0.34), roughness=0.3)
+anteny = union([koncetina([(0, 0.05, 1.26), (k * 0.1, 0.05, 1.4), (k * 0.2, 0.05, 1.52), (k * 0.3, 0.05, 1.64)], 0.014, 0.01) for k in [-1, 1]]) | mat("kov_antena", color=(0.80, 0.82, 0.88), metallic=1, roughness=0.3)
+kulicky = union([sphere(0.028, segs=14, rings=8, at=(k * 0.3, 0.05, 1.64)) for k in [-1, 1]]) | mat("kov_antena", color=(0.80, 0.82, 0.88), metallic=1, roughness=0.3)

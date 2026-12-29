@@ -39,6 +39,13 @@ static func add(parent: Node3D, name: String, pos := Vector3.ZERO, turn := 0.0, 
 	return node
 
 
+## Věc bez stínu. Ploché, svítící a vzdálené věci ho nepotřebují a stíny stojí nejvíc času.
+static func shadowless(node: Node3D) -> Node3D:
+	for m: GeometryInstance3D in node.find_children("*", "GeometryInstance3D", true, false):
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
+
+
 static func texture(name: String, map: String) -> Texture2D:
 	return load("res://assets/textury/%s_%s.webp" % [name, map])
 
@@ -54,7 +61,7 @@ static func _dress(source: StandardMaterial3D) -> StandardMaterial3D:
 static func surface(kind: String, source: StandardMaterial3D) -> StandardMaterial3D:
 	var m: StandardMaterial3D = source.duplicate()
 	if m.emission_enabled:
-		m.emission_energy_multiplier = {"zar": 2.6, "okno": 1.7, "lampion": 2.2}.get(kind, 1.0)
+		m.emission_energy_multiplier = {"zar": 2.6, "okno": 1.7, "lampion": 2.2, "neon": 3.2}.get(kind, 1.0)
 	match kind:
 		"plet":
 			m.rim_enabled = true
@@ -148,6 +155,54 @@ static func add_evening(parent: Node3D, fog := 0.0045) -> void:
 	parent.add_child(fill)
 
 
+## Noční obloha s měsícem, hvězdami a září města.
+static func night_sky() -> Sky:
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://herna/shadery/noc.gdshader")
+	mat.set_shader_parameter("clouds", _cloud_noise())
+	var s := Sky.new()
+	s.sky_material = mat
+	s.radiance_size = Sky.RADIANCE_SIZE_128
+	return s
+
+
+## Noc ve městě: měsíc, záře nad obzorem a tolik okolního světla, aby bylo všechno vidět.
+static func add_night(parent: Node3D, fog := 0.006) -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	env.sky = night_sky()
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("8593dc")
+	env.ambient_light_energy = 0.62
+	env.ambient_light_sky_contribution = 0.1
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.fog_enabled = true
+	env.fog_light_color = Color("4a3a70")
+	env.fog_density = fog
+	env.fog_sky_affect = 0.0
+	_finish(env)
+	env.glow_intensity = 0.7
+	env.glow_bloom = 0.06
+	_add_environment(parent, env)
+	# Měsíc svítí divákovi přes rameno, aby fasády a obličeje nezůstaly ve stínu.
+	var moon := DirectionalLight3D.new()
+	moon.light_color = Color("b4c4ff")
+	moon.light_energy = 1.15
+	moon.light_angular_distance = 0.8
+	moon.shadow_enabled = true
+	moon.shadow_blur = 1.4
+	moon.directional_shadow_max_distance = 55.0
+	moon.look_at_from_position(Vector3(-0.55, 0.8, 0.5), Vector3.ZERO)
+	parent.add_child(moon)
+	# Růžový odlesk města z druhé strany kreslí obrysy.
+	var city := DirectionalLight3D.new()
+	city.light_color = Color("ff8fb0")
+	city.light_energy = 0.35
+	city.light_specular = 0.3
+	city.look_at_from_position(Vector3(0.8, 0.35, -0.6), Vector3.ZERO)
+	parent.add_child(city)
+
+
 ## Uvnitř: tmavé pozadí, slabé okolní světlo. Lampy si přidá scéna.
 static func add_indoor(parent: Node3D, ambient: Color, energy := 0.4) -> void:
 	var env := Environment.new()
@@ -182,8 +237,8 @@ static func _add_environment(parent: Node3D, env: Environment) -> void:
 	parent.add_child(we)
 
 
-## Rovná plocha s texturou, která se opakuje podle souřadnic světa.
-static func plate(parent: Node3D, texture_name: String, size: Vector2, repeat: float, tint := Color.WHITE) -> MeshInstance3D:
+## Povrch s texturou, která se opakuje podle souřadnic světa.
+static func world_surface(texture_name: String, repeat: float, tint := Color.WHITE) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = tint
 	m.uv1_triplanar = true
@@ -197,11 +252,16 @@ static func plate(parent: Node3D, texture_name: String, size: Vector2, repeat: f
 	m.roughness_texture = texture(texture_name, "orm")
 	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
 	m.metallic_specular = 0.35
+	return m
+
+
+## Rovná plocha s texturou.
+static func plate(parent: Node3D, texture_name: String, size: Vector2, repeat: float, tint := Color.WHITE) -> MeshInstance3D:
 	var plane := PlaneMesh.new()
 	plane.size = size
 	var node := MeshInstance3D.new()
 	node.mesh = plane
-	node.material_override = m
+	node.material_override = world_surface(texture_name, repeat, tint)
 	parent.add_child(node)
 	return node
 
@@ -224,6 +284,26 @@ static func paint(node: Node3D, color: Color, glow := 0.0) -> void:
 		for i in mesh.mesh.get_surface_count():
 			if mesh.mesh.surface_get_material(i).resource_name == "pole":
 				mesh.set_surface_override_material(i, _materials[key])
+
+
+## Přebarví v modelu povrch daného jména, například lak auta. glow > 0 ho rozsvítí.
+static func tint(node: Node3D, surface_name: String, color: Color, glow := 0.0) -> void:
+	for mesh: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+		for i in mesh.mesh.get_surface_count():
+			var source: StandardMaterial3D = mesh.mesh.surface_get_material(i)
+			if source.resource_name != surface_name:
+				continue
+			var key := "%s %s %s" % [surface_name, color, glow]
+			if not _materials.has(key):
+				var own: StandardMaterial3D = source.duplicate()
+				own.albedo_color = color
+				var m := surface(surface_name.get_slice("_", 0), own)
+				if glow > 0.0:
+					m.emission_enabled = true
+					m.emission = color
+					m.emission_energy_multiplier = glow
+				_materials[key] = m
+			mesh.set_surface_override_material(i, _materials[key])
 
 
 ## Jednorázový výtrysk kapek, jisker nebo konfet. Sám po sobě uklidí.

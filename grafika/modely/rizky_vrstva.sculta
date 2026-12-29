@@ -1,0 +1,3 @@
+# Řízek naležato do věže, šířka 1,0, tloušťka 0,16, leží na z = 0. Je jich tam až padesát, proto je hrubší
+strouhanka = union([oblo(-0.2, 0.06, 0.08, 0.3, 0.27, 0.085, 20), oblo(0.18, 0.0, 0.08, 0.32, 0.3, 0.09, 20), oblo(0.0, -0.12, 0.08, 0.3, 0.24, 0.085, 20)]) | remesh(0.055) | deform("noise", amount=0.03, scale=8.0, octaves=2, seed=4) | smooth(70) | mat("hlina_strouhanka", color=(0.92, 0.56, 0.16), roughness=0.9)
+drobky = union([oblo(0.42 * cos(i * 2.4) * sqrt(i / 14), 0.3 * sin(i * 2.4) * sqrt(i / 14), 0.13, 0.05, 0.04, 0.05, 8) for i in range(5, 14)]) | mat("hlina_drobek", color=(0.70, 0.34, 0.08), roughness=0.9)

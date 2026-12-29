@@ -1,0 +1,9 @@
+# Karma, plynový ohřívač vody na zeď, šířka 1,1, výška 1,9, záda v y = 0, spodek v z = 0
+skrin = box(1.1, 0.6, 1.6, at=(0, -0.3, 0.95)) | bevel(all, 0.12, segs=5) | mat("lak_smalt", color=(0.97, 0.96, 0.90), roughness=0.2)
+okenko = cyl(0.2, 0.06, segs=40, axis=y, at=(0, -0.6, 0.62)) | mat("lak_okenko", color=(0.16, 0.10, 0.14), roughness=0.3)
+ramecek = torus(0.21, 0.035, segs=44, rings=12) | rot(90, 0, 0) | move(0, -0.62, 0.62) | mat("kov_ocel", color=(0.80, 0.82, 0.86), metallic=1, roughness=0.3)
+plamen = union([oblo(0.085 * i, -0.63, 0.58 + 0.03 * (i % 2), 0.035, 0.02, 0.085, 16) for i in range(-1, 2)]) | mat("neon_plamen", color=(0.30, 0.62, 1.0), roughness=0.5, emissive=(0.25, 0.55, 1.0))
+vetraky = union([box(0.6, 0.04, 0.04, at=(0, -0.6, 1.25 + 0.09 * i)) for i in range(4)]) | mat("lak_okenko", color=(0.16, 0.10, 0.14), roughness=0.3)
+knoflik = cyl(0.09, 0.12, segs=26, axis=y, at=(0.36, -0.62, 0.36)) | add(cyl(0.09, 0.12, segs=26, axis=y, at=(-0.36, -0.62, 0.36))) | mat("lak_knoflik", color=(0.90, 0.20, 0.20), roughness=0.3)
+komin = koncetina([(0, -0.3, 1.7), (0, -0.3, 2.3), (0, -0.3, 2.5), (0, 0.2, 2.6)], 0.2, 0.2) | mat("kov_ocel", color=(0.80, 0.82, 0.86), metallic=1, roughness=0.3)
+trubky = union([koncetina([(k * 0.3, -0.25, 0.2), (k * 0.3, -0.25, -0.3), (k * 0.3, -0.2, -0.5), (k * 0.3, -0.08, -0.6)], 0.05, 0.05) for k in [-1, 1]]) | mat("kov_mosaz", color=(1.0, 0.62, 0.36), metallic=1, roughness=0.3)

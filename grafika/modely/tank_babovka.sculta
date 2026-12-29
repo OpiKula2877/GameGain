@@ -1,0 +1,5 @@
+# Bábovka z písku
+_jadro = revolve([(0, 0), (0.62, 0), (0.6, 0.16), (0.46, 0.52), (0.36, 0.6), (0.18, 0.58), (0.12, 0.42), (0, 0.4)], segs=48)
+_zebra = union([koncetina([(0.6 * cos(i * 0.6283), 0.6 * sin(i * 0.6283), 0.02), (0.58 * cos(i * 0.6283), 0.58 * sin(i * 0.6283), 0.3), (0.3 * cos(i * 0.6283), 0.3 * sin(i * 0.6283), 0.56)], 0.15, 0.09) for i in range(10)]) | cut(box(3, 3, 1, at=(0, 0, -0.5)))
+telo = union([_jadro, _zebra]) | mat("omitka_babovka", color=(0.86, 0.66, 0.38), roughness=1)
+kamen = union([sphere(0.07, segs=14, rings=8, at=(0.3, -0.24, 0.6)), sphere(0.05, segs=14, rings=8, at=(-0.3, 0.2, 0.62))]) | mat("skala_kaminek", color=(0.55, 0.53, 0.58), roughness=0.9)

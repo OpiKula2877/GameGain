@@ -1,0 +1,5 @@
+# Kus chodby s dírou na dveře: zeď s pruhovanou tapetou 3,6 x 2,6, díra 1,04 x 2,12 od x = -0,5. Čelo proti ose Y
+zed = box(3.6, 0.16, 2.6, at=(0, 0.08, 1.3)) | cut(box(1.04, 1, 2.12, at=(0, 0, 1.06))) | mat("papir_tapeta", color=(0.42, 0.30, 0.52), roughness=0.95)
+pruhy = union([box(0.12, 0.17, 2.6, at=(x, 0.075, 1.3)) for x in [-1.65, -1.35, -1.05, -0.78, 0.78, 1.05, 1.35, 1.65]]) | mat("papir_pruh", color=(0.56, 0.38, 0.60), roughness=0.95)
+futra = box(1.3, 0.24, 2.26, at=(0, 0.06, 1.13)) | cut(box(1.04, 1, 2.12, at=(0, 0, 1.06))) | bevel(sharp, 0.015, segs=2) | mat("drevo_futra", color=(0.96, 0.84, 0.66), roughness=0.6)
+lista = union([box(1.15, 0.2, 0.16, at=(k * 1.225, 0.06, 0.08)) for k in [-1, 1]]) | mat("drevo_futra", color=(0.96, 0.84, 0.66), roughness=0.6)
