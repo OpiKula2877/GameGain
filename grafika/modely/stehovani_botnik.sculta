@@ -1,0 +1,6 @@
+# Botník, co se nevešel do bytu. 0,56 x 0,4 x 0,8, záda na +Y
+skrin = box(0.56, 0.36, 0.78, at=(0, 0.02, 0.41)) | cut(union([box(0.48, 0.36, 0.2, at=(0, -0.05, z)) for z in [0.17, 0.41, 0.65]])) | bevel(sharp, 0.01, segs=2) | mat("drevo_botnik", color=(0.66, 0.38, 0.18), roughness=0.7)
+def _bota(x, y, z) = oblo(x, y - 0.05, z + 0.045, 0.055, 0.11, 0.045, 22) | smooth_add(oblo(x, y + 0.04, z + 0.075, 0.05, 0.055, 0.075, 20), 0.03, voxel_size=0.01)
+cervene = union([_bota(-0.14, -0.08, 0.08), _bota(-0.02, -0.08, 0.08), _bota(0.13, -0.06, 0.32)]) | mat("lak_cervene", color=(0.80, 0.20, 0.14), roughness=0.4)
+modre = union([_bota(-0.15, -0.08, 0.32), _bota(0.03, -0.06, 0.56), _bota(0.16, -0.09, 0.56)]) | mat("latka_modre", color=(0.24, 0.50, 0.60), roughness=0.9)
+zlute = union([_bota(-0.12, -0.02, 0.8), _bota(0.02, -0.05, 0.8)]) | mat("latka_zlute", color=(0.97, 0.74, 0.24), roughness=0.9)

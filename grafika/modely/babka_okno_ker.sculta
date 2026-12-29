@@ -1,0 +1,6 @@
+# Převlek na plížení: keř v květináči s uchem, za který se figurka schová. Výška 1,1, předek proti ose Y
+kvetinac = revolve([(0, 0), (0.25, 0), (0.33, 0.3), (0.38, 0.3), (0.38, 0.4), (0.3, 0.4), (0.28, 0.34), (0, 0.34)], segs=56) | mat("omitka_terakota", color=(0.86, 0.42, 0.24), roughness=0.9)
+prouzek = revolve([(0.285, 0.12), (0.3, 0.12), (0.325, 0.2), (0.31, 0.2), (0.285, 0.12)], segs=56) | mat("lak_prouzek", color=(1.0, 0.86, 0.56), roughness=0.5)
+hlina = cyl(0.29, 0.03, segs=40, at=(0, 0, 0.345)) | mat("hlina", color=(0.26, 0.17, 0.12), roughness=1)
+listi = union([icosphere(r, subdiv=4, at=(x, y, z)) for (x, y, z, r) in [(0, 0, 0.66, 0.31), (0.25, 0, 0.58, 0.2), (-0.25, 0, 0.58, 0.2), (0.12, -0.08, 0.88, 0.19), (-0.13, 0.02, 0.9, 0.17), (0, -0.18, 0.6, 0.2)]]) | remesh(0.03) | deform("noise", amount=0.075, scale=6, octaves=3, seed=9) | smooth(80) | mat("listi_prevlek", color=(0.36, 0.58, 0.16), roughness=0.9)
+bobule = union([sphere(0.042, segs=20, rings=12, at=p) for p in [(-0.2, -0.2, 0.68), (0.24, -0.24, 0.74), (0.02, -0.32, 0.86), (0.3, -0.16, 0.5), (-0.1, -0.33, 0.52), (-0.22, -0.08, 0.9), (0.14, -0.22, 1.0)]]) | mat("lak_bobule", color=(0.92, 0.16, 0.20), roughness=0.25)

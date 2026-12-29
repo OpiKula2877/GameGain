@@ -1,0 +1,11 @@
+# Babka v okně bez hlavy: počátek je na parapetu, krk ve výšce 0,62, kouká proti ose Y. Lokty má na polštáři
+trup = oblo(0, 0.12, 0.2, 0.46, 0.3, 0.42, 48) | cut(box(3, 3, 1, at=(0, 0, -0.5))) | smooth_add(oblo(0, -0.08, 0.2, 0.33, 0.18, 0.17, 36), 0.08, voxel_size=0.016) | mat("latka_zupan", color=(0.86, 0.30, 0.42), roughness=0.95)
+puntiky = union([oblo(0.45 * sin(a) , 0.12 - 0.3 * cos(a) * 1.0, z, 0.028, 0.028, 0.028, 16) for (a, z) in [(-0.95, 0.3), (0.95, 0.3), (-1.2, 0.12), (1.2, 0.12)]]) | mat("latka_puntik", color=(1.0, 0.92, 0.80), roughness=0.95)
+limec = union([koncetina([(k * 0.2, 0.02, 0.6), (k * 0.17, -0.18, 0.5), (k * 0.03, -0.27, 0.36)], 0.062, 0.05) for k in [-1, 1]]) | mat("vlna_limec", color=(1.0, 0.90, 0.74), roughness=1)
+krk = cyl(0.1, 0.2, segs=28, at=(0, 0.02, 0.56)) | mat("plet", color=(0.96, 0.75, 0.60), roughness=0.55)
+korale = union([sphere(0.03, segs=18, rings=10, at=(0.15 * sin(a), -0.02 - 0.17 * cos(a), 0.5 - 0.05 * cos(a))) for a in [-1.3, -0.95, -0.6, -0.25, 0.1, 0.45, 0.8, 1.15]]) | mat("lak_korale", color=(0.16, 0.62, 0.60), roughness=0.3)
+rukavy = union([koncetina([(k * 0.36, 0.08, 0.44), (k * 0.62, -0.06, 0.22), (k * 0.5, -0.3, 0.12), (k * 0.26, -0.42, 0.13)], 0.13, 0.095) for k in [-1, 1]]) | mat("latka_zupan", color=(0.86, 0.30, 0.42), roughness=0.95)
+manzety = union([torus(0.085, 0.036, segs=28, rings=12) | rot(90, 0, k * 62) | move(k * 0.24, -0.43, 0.135) for k in [-1, 1]]) | mat("vlna_limec", color=(1.0, 0.90, 0.74), roughness=1)
+dlane = union([pest(k * 0.13, -0.47, 0.13) for k in [-1, 1]]) | mat("plet", color=(0.96, 0.75, 0.60), roughness=0.55)
+polstar = box(1.5, 0.46, 0.15) | bevel(all, 0.065, segs=5) | move(0, -0.32, 0.015) | mat("latka_polstar", color=(0.98, 0.80, 0.34), roughness=0.95)
+krizky = union([box(0.09, 0.02, 0.022) | rot(0, a, 0) | move(-0.6 + 0.2 * i, -0.553, 0.015) for i in range(7) for a in [45, -45]]) | mat("latka_vysivka", color=(0.80, 0.24, 0.20), roughness=1)
