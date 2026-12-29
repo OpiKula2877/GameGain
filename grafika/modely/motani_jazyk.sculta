@@ -1,0 +1,6 @@
+# Obří jazyk na násadě, špička jazyka v počátku na zemi, násada nahoru, výška 2,2
+jazyk = oblo(0, 0.0, 0.42, 0.3, 0.11, 0.44, 48) | smooth_add(oblo(0, 0.05, 0.85, 0.34, 0.14, 0.3, 40), 0.15, voxel_size=0.02) | cut(koncetina([(0, -0.16, 0.2), (0, -0.16, 0.5), (0, -0.14, 0.95)], 0.055, 0.055)) | smooth(60) | mat("plet_jazyk", color=(1.0, 0.40, 0.48), roughness=0.25)
+rty = torus(0.36, 0.13, segs=52, rings=20) | scale(1.15, 0.72, 1.0) | move(0, 0.06, 1.12) | mat("lak_rty", color=(0.88, 0.10, 0.20), roughness=0.2)
+tlama = oblo(0, 0.06, 1.13, 0.34, 0.2, 0.1, 32) | mat("usta", color=(0.28, 0.05, 0.08), roughness=0.5)
+zuby = union([box(0.15, 0.06, 0.12) | bevel(all, 0.025, segs=2) | move(-0.16 + 0.16 * i, -0.13, 1.17) for i in range(3)]) | mat("lak_zuby", color=(1, 0.98, 0.92), roughness=0.2)
+nasada = koncetina([(0, 0.1, 1.15), (0, 0.12, 1.6), (0, 0.14, 2.2)], 0.07, 0.07) | mat("drevo_nasada", color=(0.92, 0.70, 0.40), roughness=0.7)

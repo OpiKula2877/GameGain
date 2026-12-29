@@ -1,0 +1,8 @@
+# Stůl poroty s ubrusem a pohárem, šířka 5,2, výška 1,15
+deska = box(5.3, 1.0, 0.1, at=(0, 0, 1.1)) | bevel(all, 0.03, segs=3) | mat("latka_ubrus", color=(0.20, 0.52, 0.28), roughness=0.95)
+predek = box(5.2, 0.12, 1.08, at=(0, -0.42, 0.54)) | mat("latka_ubrus", color=(0.20, 0.52, 0.28), roughness=0.95)
+boky = union([box(0.12, 0.9, 1.08, at=(k * 2.54, 0, 0.54)) for k in [-1, 1]]) | mat("latka_ubrus", color=(0.20, 0.52, 0.28), roughness=0.95)
+krajka = union([oblo(-2.5 + 0.294 * i, -0.52, 1.0, 0.15, 0.05, 0.16, 22) for i in range(18)]) | mat("latka_krajka", color=(1.0, 0.96, 0.86), roughness=0.95)
+kokarda = union([union([oblo(0.2 * cos(2 * pi * i / 12), 0, 0.2 * sin(2 * pi * i / 12), 0.09, 0.05, 0.09, 16) for i in range(12)]) | move(x, -0.52, 0.48) for x in [-1.6, 0, 1.6]]) | mat("latka_stuha", color=(0.92, 0.22, 0.22), roughness=0.8)
+medaile = union([cyl(0.18, 0.12, segs=36, axis=y, at=(x, -0.56, 0.48)) for x in [-1.6, 0, 1.6]]) | mat("kov_zlato", color=(1.0, 0.74, 0.24), metallic=1, roughness=0.3)
+stuhy = union([box(0.12, 0.04, 0.34) | rot(0, k * 16, 0) | move(x + k * 0.08, -0.5, 0.2) for x in [-1.6, 0, 1.6] for k in [-1, 1]]) | mat("latka_stuha", color=(0.92, 0.22, 0.22), roughness=0.8)

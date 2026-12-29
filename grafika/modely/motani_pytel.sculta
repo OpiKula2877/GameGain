@@ -1,0 +1,7 @@
+# Pytel bylinek hrdlem dolů, hrdlo v počátku, výška 1,5
+pytel = revolve([(0, 0.02), (0.2, 0.0), (0.24, 0.06), (0.17, 0.2), (0.3, 0.42), (0.5, 0.8), (0.52, 1.1), (0.38, 1.4), (0, 1.48)], segs=48) | smooth(60) | deform("noise", amount=0.035, scale=4, octaves=2, seed=3) | mat("latka_pytel", color=(0.86, 0.68, 0.42), roughness=0.95)
+provaz = torus(0.185, 0.04, segs=36, rings=10, at=(0, 0, 0.2)) | mat("latka_provaz", color=(0.92, 0.30, 0.24), roughness=0.9)
+usi = union([oblo(k * 0.34, 0, 1.36, 0.1, 0.09, 0.15, 20) for k in [-1, 1]]) | mat("latka_pytel", color=(0.86, 0.68, 0.42), roughness=0.95)
+bylina = icosphere(0.19, subdiv=3) | scale(1, 1, 0.6) | deform("noise", amount=0.07, scale=9, octaves=2, seed=5) | mat("listi_kvet", color=(0.42, 0.62, 0.20), roughness=0.9)
+def _prst(d) = extrude2d([(0, 0), (0.1 * d, 0.3 * d), (0.11 * d, 0.55 * d), (0, d), (-0.11 * d, 0.55 * d), (-0.1 * d, 0.3 * d)], -0.03, 0.03, plane="xz")
+znak = union([_prst(0.4 * (1 - 0.13 * abs(i))) | rot(0, 33 * i, 0) for i in range(-3, 4)] + [box(0.04, 0.06, 0.16, at=(0, 0, -0.06))]) | rot(0, 180, 0) | rot(12, 0, 0) | move(0, -0.52, 0.98) | mat("lak_znak", color=(0.16, 0.50, 0.16), roughness=0.6)
