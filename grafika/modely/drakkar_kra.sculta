@@ -1,0 +1,4 @@
+# Ledová kra, poloměr asi 1, hladina ve výšce 0
+_kus = icosphere(1, subdiv=4) | scale(1.0, 0.95, 0.75) | deform("noise", amount=0.4, scale=1.3, octaves=3, seed=12)
+led = _kus | cut(box(6, 6, 2, at=(0, 0, 1.34))) | cut(box(6, 6, 2, at=(0, 0, -1.4))) | smooth(30) | mat("lak_led", color=(0.50, 0.80, 0.94), roughness=0.25)
+snih = union([oblo(0, 0, 0.34, 0.72, 0.66, 0.13, 32), oblo(0.3, 0.2, 0.42, 0.36, 0.32, 0.18, 28), oblo(-0.3, -0.12, 0.38, 0.32, 0.3, 0.14, 28)]) | mat("omitka_snih", color=(0.93, 0.97, 1.0), roughness=0.9)

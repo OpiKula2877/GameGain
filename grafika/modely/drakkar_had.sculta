@@ -1,0 +1,11 @@
+# Hlava mořského hada na krku, výška asi 3,4, čelem proti ose Y. Hladina ve výšce 0
+krk = koncetina([(0, 0.9, -0.6), (0, 1.0, 0.9), (0, 0.5, 1.7), (0, 0, 2.5)], 0.46, 0.38) | mat("supiny_had", color=(0.13, 0.62, 0.50), roughness=0.6)
+hlava = union([oblo(0, -0.1, 2.75, 0.58, 0.62, 0.5, 44), oblo(0, -0.72, 2.6, 0.42, 0.5, 0.28, 40)]) | mat("supiny_had", color=(0.15, 0.66, 0.53), roughness=0.6)
+celist = oblo(0, -0.6, 2.32, 0.36, 0.46, 0.15, 36) | rot(0, 0, 0) | mat("supiny_bricho", color=(0.92, 0.86, 0.52), roughness=0.7)
+zuby = union([cone(0.055, 0.008, 0.2, segs=12) | rot(180, 0, 0) | move(k * 0.24, -0.98, 2.42) for k in [-1, 1]]) | mat("zub", color=(1.0, 0.97, 0.88), roughness=0.3)
+nozdry = union([sphere(0.05, segs=14, rings=8, at=(k * 0.14, -1.17, 2.7)) for k in [-1, 1]]) | mat("zornice", color=(0.05, 0.10, 0.10), roughness=0.4)
+bile = oci(0.3, -0.42, 3.05, 0.2)
+duhovky = duha(0.3, -0.42, 3.05, 0.2)
+zornice = zorna(0.3, -0.42, 3.05, 0.2)
+ploutve = union([oblo(k * 0.62, 0.12, 2.85, 0.3, 0.06, 0.32, 24) | mat("lak_hreben", color=(1.0, 0.45, 0.20), roughness=0.4) for k in [-1, 1]])
+hrebeny = union([cone(0.15, 0.02, 0.45, segs=12, at=(0, 0.15, 3.35)), cone(0.13, 0.02, 0.4, segs=12) | rot(-40, 0, 0) | move(0, 0.42, 2.95), cone(0.12, 0.02, 0.36, segs=12) | rot(-70, 0, 0) | move(0, 0.62, 2.2)]) | mat("lak_hreben", color=(1.0, 0.45, 0.20), roughness=0.4)
