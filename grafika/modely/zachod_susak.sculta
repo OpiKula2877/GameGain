@@ -1,0 +1,9 @@
+# Skládací sušák 1,45 x 0,6, výška 0,95, přes něj ponožky, trenky a ručník
+nohy = union([tube([(k * 0.7, -0.28, 0.02), (k * 0.7, 0.24, 0.86)], r=0.026) for k in [-1, 1]] + [tube([(k * 0.7, 0.28, 0.02), (k * 0.7, -0.24, 0.86)], r=0.026) for k in [-1, 1]]) | mat("lak_susak", color=(0.98, 0.96, 0.92), roughness=0.4)
+pricky = union([cyl(0.02, 1.42, segs=14, axis="x", at=(0, -0.26 + 0.13 * i, 0.87)) for i in range(5)]) | mat("lak_susak", color=(0.98, 0.96, 0.92), roughness=0.4)
+rucnik = box(0.5, 0.045, 0.62, at=(-0.4, -0.285, 0.6)) | bevel(all, 0.02, segs=2) | mat("latka_rucnik", color=(0.98, 0.46, 0.40), roughness=1)
+pruh = box(0.505, 0.05, 0.07, at=(-0.4, -0.285, 0.4)) | mat("latka_pruh", color=(1.0, 0.92, 0.70), roughness=1)
+trenky = extrude2d(fillet2d([(-0.2, 0.36), (-0.24, 0), (-0.03, 0), (0, 0.13), (0.03, 0), (0.24, 0), (0.2, 0.36)], r=0.014, segs=2), -0.02, 0.02, plane="xz") | move(0.14, -0.285, 0.52) | mat("latka_trenky", color=(0.30, 0.62, 0.95), roughness=1)
+srdicka = union([oblo(0.14 + x, -0.31, 0.52 + z, 0.035, 0.01, 0.035, 14) for (x, z) in [(-0.12, 0.1), (-0.06, 0.24), (0.1, 0.22), (0.14, 0.08)]]) | mat("latka_srdicko", color=(0.98, 0.26, 0.36), roughness=1)
+def _pon(x) = extrude2d(fillet2d([(-0.05, 0.36), (-0.05, 0.09), (-0.16, 0.06), (-0.16, -0.01), (0.03, -0.01), (0.05, 0.07), (0.05, 0.36)], r=0.018, segs=2), -0.02, 0.02, plane="xz") | move(x, -0.285, 0.53)
+ponozky = union([_pon(0.5), _pon(0.66)]) | mat("latka_ponozka", color=(0.40, 0.76, 0.42), roughness=1)

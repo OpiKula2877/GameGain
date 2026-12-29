@@ -168,7 +168,7 @@ Prahy, které se od odhadu změnily podle simulace. Slušná dvojice v ní volí
 | # | Hra (`id`) | Co dělají telefony | Co ukazuje PC | Úspěch |
 |---|---|---|---|---|
 | 26 | **Rozvoz** (`rozvoz`) | Jeden točí volantem, druhý má plyn a brzdu | Skútr s pizzou v nočních ulicích | Dojet do 60 s se zbytkem pizzy |
-| 27 | **Cesta na záchod** (`zachod`) | Jeden vidí půdorys bytu, druhý jde joystickem. Mluvit se smí | Tma a jen malý kruh světla, po nárazu se budí máma | Dojít do 60 s s nejvýš 2 nárazy, třetí mámu probudí |
+| 27 | **Cesta na záchod** (`zachod`) | Jeden vidí půdorys bytu, druhý jde joystickem, po každé hře se vystřídají. Mluvit se smí | Tma a jen malý kruh světla, po nárazu se budí máma. Hračky na zemi v půdorysu nejsou a po bytě chodí kocour | Dojít do 60 s s nejvýš 2 nárazy, třetí mámu probudí. Tiché dotknutí se nepočítá a po nárazu je 1,5 s klid |
 | 28 | **Pojistky** (`pojistky`) | Jeden vidí skříň s dráty, druhý obrázkový návod. Mluvit se smí | Tmavý panelák, po každém modulu se rozsvítí patro | 3 moduly do 60 s, nejvýš 2 chyby |
 | 29 | **Stěhování gauče** (`stehovani`) | Každý joystickem nese jeden konec | Schodiště s ostrými rohy a sousedy | Donést gauč do 60 s s nejvýš 5 nárazy |
 | 30 | **Záchranná deka** (`deka`) | Každý posouvá svůj konec deky | Z oken padají věci, deka musí být pod nimi a napnutá | Chytit 8 z 12 |

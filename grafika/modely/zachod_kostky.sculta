@@ -1,0 +1,5 @@
+# Stavebnice na podlaze, noční můra bosých nohou. Průměr asi 0,55
+def _cihla(x, y, z, a) = union([box(0.22, 0.12, 0.1, at=(0, 0, 0.05)) | bevel(all, 0.008, segs=2)] + [cyl(0.03, 0.03, segs=16, at=(-0.055 + 0.11 * i, 0, 0.11)) for i in range(2)]) | rot(0, 0, a) | move(x, y, z)
+cervene = union([_cihla(-0.13, -0.05, 0, 25), _cihla(0.16, 0.14, 0, -30)]) | mat("lak_cervena", color=(0.96, 0.20, 0.20), roughness=0.25)
+modre = union([_cihla(0.12, -0.12, 0, 70), _cihla(-0.13, -0.05, 0.1, 100)]) | mat("lak_modra", color=(0.16, 0.46, 0.96), roughness=0.25)
+zlute = union([_cihla(-0.1, 0.17, 0, -12), _cihla(0.26, -0.02, 0, 10)]) | mat("lak_zluta", color=(1.0, 0.80, 0.14), roughness=0.25)
