@@ -1,0 +1,12 @@
+# Thorova koza, výška asi 1,2, čelem proti ose Y. Viděla už horší hody
+telo = oblo(0, 0.12, 0.6, 0.33, 0.52, 0.32, 44) | deform("noise", amount=0.05, scale=4, octaves=2, seed=4) | mat("vlna_koza", color=(0.93, 0.90, 0.84), roughness=1)
+krk = koncetina([(0, -0.25, 0.7), (0, -0.4, 0.8), (0, -0.46, 0.9), (0, -0.48, 1.0)], 0.17, 0.14) | mat("vlna_koza", color=(0.93, 0.90, 0.84), roughness=1)
+hlava = union([oblo(0, -0.52, 1.04, 0.17, 0.2, 0.17, 32), oblo(0, -0.7, 0.97, 0.11, 0.14, 0.1, 28)]) | mat("srst_hlava", color=(0.96, 0.92, 0.86), roughness=1)
+usi = union([oblo(0, 0, 0, 0.13, 0.05, 0.06, 20) | rot(0, 14 * k, 0) | move(k * 0.24, -0.46, 1.05) for k in [-1, 1]]) | mat("srst_ucho", color=(0.86, 0.66, 0.58), roughness=1)
+rohy = union([koncetina([(k * 0.08, -0.46, 1.16), (k * 0.12, -0.4, 1.34), (k * 0.17, -0.22, 1.42), (k * 0.22, -0.1, 1.3)], 0.06, 0.02) for k in [-1, 1]]) | mat("kuze_roh", color=(0.42, 0.34, 0.30), roughness=0.6)
+nohy = union([cyl(0.065, 0.36, segs=14, at=(k * 0.18, y, 0.22)) for k in [-1, 1] for y in [-0.18, 0.42]]) | mat("srst_noha", color=(0.88, 0.84, 0.78), roughness=1)
+kopyta = union([cyl(0.075, 0.09, segs=14, at=(k * 0.18, y, 0.045)) for k in [-1, 1] for y in [-0.18, 0.42]]) | mat("lak_kopyto", color=(0.16, 0.12, 0.12), roughness=0.5)
+bradka = cone(0.06, 0.01, 0.2, segs=14) | rot(180, 0, 0) | move(0, -0.72, 0.83) | mat("vlna_brada", color=(0.98, 0.96, 0.92), roughness=1)
+bile = oci(0.115, -0.6, 1.1, 0.07)
+zornice = union([oblo(k * 0.112, -0.664, 1.1, 0.045, 0.02, 0.016, 16) for k in [-1, 1]]) | mat("zornice", color=(0.03, 0.02, 0.04), roughness=0.05)
+zvonek = union([torus(0.165, 0.025, segs=28, rings=8) | rot(58, 0, 0) | move(0, -0.42, 0.84), sphere(0.06, segs=18, rings=10, at=(0, -0.58, 0.74))]) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
