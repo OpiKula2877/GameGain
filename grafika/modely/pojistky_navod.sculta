@@ -1,0 +1,6 @@
+# Rozevřený obrázkový návod, šířka 0,9, výška 0,62. Obálka kouká proti ose Y, stránky na druhou stranu. Počátek je dole ve hřbetu
+desky = union([box(0.46, 0.025, 0.62, at=(k * 0.23, 0, 0.31)) | rot(0, 0, k * 16) for k in [-1, 1]]) | bevel(sharp, 0.008, segs=2) | mat("papir_desky", color=(0.88, 0.22, 0.26), roughness=0.7)
+stranky = union([box(0.42, 0.04, 0.57, at=(k * 0.21, 0.03, 0.31)) | rot(0, 0, k * 16) for k in [-1, 1]]) | mat("papir_listy", color=(0.98, 0.95, 0.86), roughness=0.9)
+hrbet = cyl(0.03, 0.62, segs=18, at=(0, 0, 0.31)) | mat("papir_desky", color=(0.88, 0.22, 0.26), roughness=0.7)
+stitek = union([cyl(0.15, 0.012, segs=36) | rot(90, 0, 0) | move(0.23, -0.018, 0.34) | rot(0, 0, 16)]) | mat("lak_stitek", color=(1.0, 0.86, 0.22), roughness=0.5)
+blesk = extrude2d([(0.02, 0.12), (-0.07, -0.01), (-0.01, -0.01), (-0.04, -0.12), (0.07, 0.03), (0.01, 0.03), (0.05, 0.12)], -0.008, 0.008, plane="xz") | move(0.23, -0.03, 0.34) | rot(0, 0, 16) | mat("tma", color=(0.07, 0.04, 0.10), roughness=0.6)
