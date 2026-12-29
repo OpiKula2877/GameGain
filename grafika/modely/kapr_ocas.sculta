@@ -1,0 +1,3 @@
+# Ocas kapra, kořen v počátku, míří po ose Y, výška 1
+koren = oblo(0, 0.02, 0, 0.1, 0.16, 0.16, 28) | mat("supiny", color=(0.72, 0.50, 0.16), roughness=0.3)
+paprsky = union([oblo(0, 0, h * 0.5, 0.032, 0.085, h * 0.6, 22) | rot(-u, 0, 0) | move(0, 0.04, 0) for (u, h) in [(28, 0.62), (44, 0.62), (62, 0.5), (90, 0.4), (118, 0.5), (136, 0.62), (152, 0.62)]]) | mat("ploutev", color=(0.92, 0.32, 0.14), roughness=0.4)

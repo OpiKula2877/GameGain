@@ -1,0 +1,4 @@
+# Stolička do koupelny, výška 0,7, sedák 0,5 v poloměru
+sedak = cyl(0.62, 0.12, segs=52, at=(0, 0, 0.64)) | bevel(sharp, 0.035, segs=3) | mat("drevo_sedak", color=(0.94, 0.72, 0.44), roughness=0.7)
+nohy = union([koncetina([(0.34 * cos(pi * (0.25 + 0.5 * i)), 0.34 * sin(pi * (0.25 + 0.5 * i)), 0.6), (0.42 * cos(pi * (0.25 + 0.5 * i)), 0.42 * sin(pi * (0.25 + 0.5 * i)), 0.3), (0.5 * cos(pi * (0.25 + 0.5 * i)), 0.5 * sin(pi * (0.25 + 0.5 * i)), 0.04)], 0.07, 0.055) for i in range(4)]) | mat("lak_nohy", color=(0.99, 0.98, 0.94), roughness=0.4)
+pricky = torus(0.4, 0.03, segs=48, rings=10) | move(0, 0, 0.3) | mat("lak_nohy", color=(0.99, 0.98, 0.94), roughness=0.4)

@@ -1,0 +1,9 @@
+# Vana na lvích nohách, délka 4,2, šířka 1,9, okraj ve výšce 1,4. Uvnitř prázdná, dno 0,55
+def _obrys(a, b) = rect2d(a, b, r=b * 0.44, segs=14)
+_plast = loft([(0.34, _obrys(3.1, 1.15)), (0.5, _obrys(3.5, 1.45)), (0.85, _obrys(3.86, 1.7)), (1.36, _obrys(4.06, 1.84))])
+_duta = loft([(0.55, _obrys(3.2, 1.2)), (0.9, _obrys(3.66, 1.52)), (1.6, _obrys(3.92, 1.7))])
+plast = _plast | cut(_duta) | smooth(50) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.3)
+vnitrek = loft([(0.5, _obrys(3.24, 1.24)), (0.9, _obrys(3.7, 1.56)), (1.37, _obrys(3.9, 1.7))]) | cut(loft([(0.57, _obrys(3.12, 1.12)), (0.9, _obrys(3.58, 1.44)), (1.6, _obrys(3.78, 1.58))])) | smooth(50) | mat("lak_smalt", color=(0.97, 0.97, 0.94), roughness=0.15)
+okraj = extrude2d(_obrys(4.24, 2.02) | cut2d(_obrys(3.78, 1.58)), 1.3, 1.44) | bevel(sharp, 0.055, segs=4) | mat("lak_smalt", color=(0.97, 0.97, 0.94), roughness=0.15)
+nozky = union([koncetina([(kx * 1.2, ky * 0.5, 0.5), (kx * 1.5, ky * 0.68, 0.42), (kx * 1.52, ky * 0.7, 0.2), (kx * 1.6, ky * 0.76, 0.12)], 0.14, 0.1) for kx in [-1, 1] for ky in [-1, 1]]) | mat("kov_mosaz", color=(1.0, 0.72, 0.28), metallic=1, roughness=0.3)
+tlapy = union([oblo(kx * 1.6 + d, ky * 0.8, 0.1, 0.085, 0.13, 0.1, 20) for kx in [-1, 1] for ky in [-1, 1] for d in [-0.11, 0, 0.11]]) | mat("kov_mosaz", color=(1.0, 0.72, 0.28), metallic=1, roughness=0.3)
