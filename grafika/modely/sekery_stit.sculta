@@ -1,0 +1,9 @@
+# Terč na sekery: kulatý vikingský štít, poloměr 1,3, střed v počátku, čelem proti ose Y. Točí se kolem osy Y
+lub = cyl(1.3, 0.2, segs=72, axis=y, at=(0, 0.02, 0)) | bevel(sharp, 0.03, segs=2) | mat("drevo_stit", color=(0.42, 0.25, 0.14), roughness=0.85)
+def _klin(i) = extrude2d([(0.3 * cos(i * pi / 4), 0.3 * sin(i * pi / 4))] + [(1.17 * cos((i + j / 8) * pi / 4), 1.17 * sin((i + j / 8) * pi / 4)) for j in range(9)] + [(0.3 * cos((i + 1) * pi / 4), 0.3 * sin((i + 1) * pi / 4))], -0.13, 0, plane="xz")
+cervena = union([_klin(i) for i in [0, 2, 4, 6]]) | mat("drevo_cervena", color=(0.78, 0.14, 0.13), roughness=0.8)
+bila = union([_klin(i) for i in [1, 3, 5, 7]]) | mat("drevo_bila", color=(0.93, 0.86, 0.70), roughness=0.8)
+lem = torus(1.24, 0.095, segs=72, rings=14) | rot(90, 0, 0) | move(0, -0.09, 0) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
+nyty = union([oblo(1.24 * cos((i + 0.5) * pi / 8), -0.18, 1.24 * sin((i + 0.5) * pi / 8), 0.05, 0.04, 0.05, 16) for i in range(16)]) | mat("kov_ocel", color=(0.78, 0.84, 0.92), metallic=1, roughness=0.3)
+puklice = oblo(0, -0.12, 0, 0.36, 0.26, 0.36, 40) | mat("kov_ocel", color=(0.78, 0.84, 0.92), metallic=1, roughness=0.3)
+prstenec = torus(0.37, 0.06, segs=40, rings=12) | rot(90, 0, 0) | move(0, -0.14, 0) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
