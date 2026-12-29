@@ -1,0 +1,9 @@
+# Kabina výtahu, šířka 1,9 a výška 2,6, podlaha v z = 0, otevřená proti ose Y
+podlaha = box(1.9, 1.7, 0.14, at=(0, 0, -0.07)) | bevel(sharp, 0.02, segs=2) | mat("kov_podlaha", color=(0.72, 0.60, 0.30), metallic=0.8, roughness=0.5)
+strop = box(1.9, 1.7, 0.16, at=(0, 0, 2.6)) | bevel(sharp, 0.03, segs=2) | mat("lak_kabina", color=(0.96, 0.62, 0.12), roughness=0.4)
+zada = box(1.8, 0.08, 2.5, at=(0, 0.78, 1.27)) | mat("drevo_umakart", color=(0.76, 0.52, 0.32), roughness=0.4)
+sloupky = union([box(0.12, 0.12, 2.5, at=(k * 0.88, y, 1.27)) for k in [-1, 1] for y in [-0.76, 0.74]]) | bevel(sharp, 0.02, segs=2) | mat("lak_kabina", color=(0.96, 0.62, 0.12), roughness=0.4)
+zrcadlo = box(1.0, 0.05, 1.1, at=(0, 0.73, 1.55)) | bevel(all, 0.02, segs=2) | mat("lak_zrcadlo", color=(0.66, 0.84, 0.92), roughness=0.05)
+svetlo = box(1.1, 0.9, 0.05, at=(0, 0, 2.5)) | mat("lampion_kabina", color=(1, 0.96, 0.82), roughness=0.4, emissive=(1.0, 0.86, 0.55))
+panel = box(0.05, 0.3, 0.7, at=(0.84, 0.2, 1.2)) | bevel(all, 0.015, segs=2) | mat("kov_panel", color=(0.75, 0.76, 0.84), metallic=1, roughness=0.35)
+kladka = union([cyl(0.24, 0.12, segs=36, axis="y", at=(0, 0, 2.86)), box(0.5, 0.2, 0.14, at=(0, 0, 2.72))]) | mat("kov_kladka", color=(0.45, 0.46, 0.54), metallic=1, roughness=0.4)

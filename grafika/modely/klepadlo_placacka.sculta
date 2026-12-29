@@ -1,0 +1,5 @@
+# Proutěná plácačka na koberce. Počátek v rukojeti, hlava míří nahoru, délka 1,75
+def _ocko(x, z, a, b, u) = torus(1, 0.05 / min(a, b), segs=40, rings=8) | rot(90, 0, 0) | scale(a, 1 * min(a, b), b) | rot(0, u, 0) | move(x, 0, z)
+rukojet = tube([(0, 0, -0.18), (0, 0, 1.0)], r=0.055) | mat("drevo_rukojet", color=(0.72, 0.46, 0.22), roughness=0.7)
+omotavka = union([torus(0.062, 0.022, segs=20, rings=8, at=(0, 0, -0.12 + 0.045 * i)) for i in range(9)]) | mat("pole", color=(0.9, 0.5, 0.2), roughness=1)
+proutky = union([_ocko(0, 1.32, 0.36, 0.42, 0), _ocko(-0.16, 1.24, 0.2, 0.27, -24), _ocko(0.16, 1.24, 0.2, 0.27, 24), _ocko(0, 1.5, 0.18, 0.22, 0)]) | mat("drevo_prouti", color=(0.90, 0.64, 0.32), roughness=0.8)
