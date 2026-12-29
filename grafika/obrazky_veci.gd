@@ -37,6 +37,10 @@ const THINGS := {
 	"palka_0": ["pinec_palka", 0.35, 0.1, 0], "palka_1": ["pinec_palka", -0.35, 0.1, 1],
 	"kr_rizek": ["rizky_rizek", 0.1, 0.05], "kr_klobasa": ["rizky_klobasa", 0.15, 0.1], "kr_cibule": ["rizky_cibule", 0.2, 0.15],
 	"kr_buchta": ["rizky_buchta", 0.2, 0.3], "kr_budik": ["rizky_budik", 0.15, 0.05],
+	"pas_kufr_0": ["paserak_kufr", 0.2, 0.15, 0], "pas_kufr_1": ["paserak_kufr", 0.2, 0.15, 1],
+	"pas_batoh_0": ["paserak_batoh", 0.2, 0.15, 0], "pas_batoh_1": ["paserak_batoh", 0.2, 0.15, 1],
+	"pas_taska_0": ["paserak_taska", 0.2, 0.15, 0], "pas_taska_1": ["paserak_taska", 0.2, 0.15, 1],
+	"pas_ruka_0": ["paserak_ruka", 0.15, 0.05, 0], "pas_ruka_1": ["paserak_ruka", 0.15, 0.05, 1],
 }
 
 
