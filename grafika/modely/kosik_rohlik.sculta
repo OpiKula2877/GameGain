@@ -1,0 +1,4 @@
+# Rohlík se solí a mákem, šířka 1,15, leží na z = 0
+telo = union([oblo(0.52 * sin(pi * a / 180), 0, 0.52 * cos(pi * a / 180) - 0.08, 0.13 + 0.12 * cos(pi * a / 180 * 0.95), 0.2 + 0.05 * cos(pi * a / 180), 0.15 + 0.13 * cos(pi * a / 180 * 0.95), 30) | move(0, 0, 0.1) for a in [-84, -66, -46, -24, 0, 24, 46, 66, 84]]) | mat("lak_rohlik", color=(0.88, 0.50, 0.14), roughness=0.45)
+zebra = union([box(0.05, 0.36, 0.05) | bevel(all, 0.02, segs=2) | rot(0, a + 14, 24) | move(0.6 * sin(pi * a / 180), -0.1, 0.72 * cos(pi * a / 180) + 0.02) for a in [-50, -28, -8, 12, 32, 52]]) | mat("lak_kura", color=(0.98, 0.74, 0.34), roughness=0.5)
+sul = union([box(0.035, 0.035, 0.035) | rot(20 * i, 33 * i, 15 * i) | move(0.5 * sin(pi * (-60 + 11 * i) / 180) , -0.23 - 0.02 * (i % 3) * cos(pi * (-60 + 11 * i) / 180), 0.46 * cos(pi * (-60 + 11 * i) / 180) + 0.05 + 0.05 * (i % 4)) for i in range(12)]) | mat("lak_sul", color=(1.0, 0.99, 0.94), roughness=0.3)

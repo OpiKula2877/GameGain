@@ -1,0 +1,7 @@
+# Plechovka energeťáku, výška 1,1, stojí na z = 0
+telo = revolve([(0, 0.0), (0.2, 0.0), (0.27, 0.08), (0.27, 0.92), (0.21, 1.03), (0, 1.03)], segs=52) | mat("lak_telo", color=(0.06, 0.10, 0.10), roughness=0.25)
+pasy = union([cyl(0.274, 0.07, segs=52, at=(0, 0, z)) for z in [0.17, 0.85]]) | mat("lak_zelena", color=(0.42, 0.95, 0.16), roughness=0.3)
+lem = union([torus(0.205, 0.022, segs=48, rings=10, at=(0, 0, 1.035)), torus(0.2, 0.02, segs=48, rings=10, at=(0, 0, 0.02))]) | mat("kov_lem", color=(0.88, 0.90, 0.92), metallic=1, roughness=0.25)
+viko = cyl(0.195, 0.03, segs=44, at=(0, 0, 1.03)) | mat("kov_lem", color=(0.88, 0.90, 0.92), metallic=1, roughness=0.25)
+ousko = oblo(0, -0.05, 1.06, 0.06, 0.1, 0.014, 24) | mat("lak_zelena", color=(0.42, 0.95, 0.16), roughness=0.3)
+blesk = extrude2d([(0.05, 0.3), (-0.15, -0.03), (-0.02, -0.03), (-0.06, -0.3), (0.16, 0.06), (0.03, 0.06)], -0.05, 0.05, plane="xz") | move(0, -0.25, 0.51) | mat("neon_blesk", color=(0.55, 1.0, 0.20), roughness=0.35, emissive=(0.16, 0.5, 0.02))
