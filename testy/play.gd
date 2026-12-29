@@ -3,6 +3,7 @@ extends SceneTree
 ##   --bot            mačká náhodná povolená tlačítka
 ##   --snimky=slozka  každé 2 s uloží snímek okna
 ##   --rychlost=4     zrychlí animace
+##   --sam            na PC zvolí hru proti botovi, stačí tedy jeden telefon
 ##   --pokracovat     robot zvolí rozehranou hru
 ##   --konec=sekundy  ukončí program
 ##   --port=47900     vlastní port, ať se zkoušky neperou mezi sebou ani se skutečnou hrou
@@ -11,7 +12,8 @@ extends SceneTree
 ##   --mapa=valhala  robot vybere tuhle mapu, jinak náhodnou
 ##   --obsazeni=zdenda,kapr  figurky pro --jen
 
-const NOT_FOR_BOTS := ["II", "Konec", "Odveta", "Pokračovat v rozehrané", "Připojit na adresu"]
+const BOT_BUTTON := "Hrát proti botovi"
+const NOT_FOR_BOTS := [BOT_BUTTON, "II", "Konec", "Odveta", "Pokračovat v rozehrané", "Připojit na adresu"]
 ## Déle nesmí trvat žádná minihra.
 const LONGEST := 90.0
 
@@ -85,6 +87,11 @@ func _press_something() -> void:
 		for b: Button in root.find_children("*", "Button", true, false):
 			if b.text == "Pokračovat v rozehrané" and b.is_visible_in_tree():
 				print("pokračuji v rozehrané")
+				buttons = [b]
+	if _args.has("--sam"):
+		for b: Button in root.find_children("*", "Button", true, false):
+			if b.text == BOT_BUTTON and b.is_visible_in_tree():
+				print("hraje se proti botovi")
 				buttons = [b]
 	if not buttons.is_empty():
 		buttons[_rng.randi() % buttons.size()].pressed.emit()

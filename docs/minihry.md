@@ -16,6 +16,7 @@ Vzory, ze kterých se dá opisovat:
 | `minihry/<id>/phone.gd` | telefon, `extends PhoneGame` nebo `PadGame` |
 | `minihry/<id>/pc.gd` | scéna, `extends SceneScreen` |
 | `minihry/<id>/*.gd` | pomocné třídy, když soubor přeroste asi 300 řádků |
+| `minihry/<id>/bot.gd` | robot pro hru jednoho, `extends MinigameBot` |
 | `testy/hry/<id>.gd` | vzorek pro snímky, náhodné zkoušky a roboty |
 | `testy/test_<id>.gd` | testy |
 | `grafika/modely/<id>_neco.sculta`, `assets/modely/<id>_neco.glb` | modely hry |
@@ -40,11 +41,19 @@ func info() -> Dictionary:
 | `controls` | `joystick`, `tlacitko`, `podrzeni`, `svih`, `tah`, `naklon`, `vyber`, `kolecko`, `posuvnik`, `klepani` |
 | `rules` | nejvýš dvě tři krátké věty, čtou se jednou |
 | `landscape` | nepovinné, `true` otočí telefon na celou hru na šířku |
+| `talk` | nepovinné, `true` znamená, že si hráči musejí něco říct. Taková hra s botem není |
 | `maps` | nepovinné pole z `"sidliste"`, `"kopec"`, `"valhala"`. Hra se losuje jen tam, bez klíče všude |
 
 **Na šířku** je každá hra s joystickem, hlídá to test. Hry na jeden palec a mřížky obrázků zůstávají na výšku. Ostatní smí na šířku, když je to zjevně lepší.
 
 **Aktivity pro jednoho** (`kind = "solo"`) se spouštějí z políčka na mapě. Hraje `active_player`, který přijde v `ctx.player`, vstupy druhého se zahazují a jeho telefon ukazuje „Koukej na PC“. Výsledek je `{points = 0 až 3}`. Hra trvá 8 až 15 s, má strop 20 s a bez dotyku dá 0 bodů.
+
+**Robot** (`bot.gd`) hraje, když je člověk sám. Každá hra bez `talk` ho musí mít, hlídá to test.
+
+- `act(phone, pc)` dostane pohled svého telefonu a pohled PC a vrátí seznam vstupů. Do logiky nesahá, vidí jen to, co člověk.
+- Volá se jednou za `pace()` sekund (výchozí 0,1). Obtížnost je `_skill` 0 až 1, hodí se `_between(začátečník, mistr)`, `_chance(p)` a `_thought(kolo, od, do)` na rozmýšlení. Náhoda jen z `_rng`.
+- V kooperaci má být čitelný: `tip()` je věta pro telefon, podle čeho se s ním sehrát. Na tajný výběr obrázků je `BotTaste`.
+- Dva slušní boti musí kooperaci většinou zvládnout a těžký bot (0,9) porážet lehkého (0,3). Měří to `testy/test_boti.gd`, jeden zápas odehraje `BotMatch.play(id, [0.9, 0.3], seed)`.
 
 Pravidla, která platí vždycky:
 

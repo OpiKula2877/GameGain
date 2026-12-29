@@ -2,6 +2,8 @@
 
 Párty hra pro dva hráče na jednom PC a dvou telefonech s Androidem. Oba šplháte na kopec, kupujete Zlaté palice, perete se v minihrách a poražený hází čtyřstěnnou Hulivou, která určí počet potahů. Stopka na telefonu potahy kdykoli zruší a hra jede dál.
 
+Hrát se dá i v jednom: připoj jeden telefon a na PC klikni na **Hrát proti botovi**. Obtížnost bota se volí v nastavení partie.
+
 ## Jak si zahrát
 
 Potřebujete PC s Windows 10 nebo 11 (64 bitů) a dva telefony s Androidem 7 nebo novějším. Soubory jsou v [posledním vydání](https://github.com/OpiKula2877/GameGain/releases/latest) i v obchodě na [store.opikula.dev](https://store.opikula.dev/cs/app/huliva/).
@@ -36,7 +38,7 @@ Projekt je v Godotu 4.8 (GDScript). Jeden projekt má dvě role: na PC se spust�
 | `net/` | spojení a hledání PC v síti |
 | `herna/` | obrazovka PC a 3D kopec |
 | `ovladac/` | obrazovky telefonu |
-| `minihry/<id>/` | `logic.gd`, `phone.gd`, `pc.gd` |
+| `minihry/<id>/` | `logic.gd`, `phone.gd`, `pc.gd`, `bot.gd` |
 | `data/` | texty a figurky |
 | `assets/` | modely (GLB) a textury (WebP), jen pro PC |
 | `grafika/` | zdroje modelů pro Scultu a generátor textur |
@@ -56,7 +58,7 @@ bash testy/vse.sh                                          # všechny testy
 
 Jak se přidává minihra, popisuje `docs/minihry.md`.
 
-Skript `testy/vse.sh` hledá Godot v proměnné `GODOT`. S parametrem `--bot` hraje robot sám, `bash testy/partie.sh` odehraje celou partii robotů přes síť.
+Skript `testy/vse.sh` hledá Godot v proměnné `GODOT`. S parametrem `--bot` hraje robot sám, `bash testy/partie.sh` odehraje celou partii robotů přes síť a `bash testy/partie_sam.sh` partii jednoho telefonu proti botovi.
 
 ### Grafika
 

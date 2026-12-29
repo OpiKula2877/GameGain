@@ -19,7 +19,7 @@ var maps := {}
 var _values: Dictionary = {map = "sidliste"}.merged(GameState.DEFAULTS, true)
 
 
-func _init(can_resume: bool, choices: Array = MAPS) -> void:
+func _init(can_resume: bool, choices: Array = MAPS, with_bot := false) -> void:
 	# Pravý dolní roh patří tlačítku celé obrazovky.
 	super(1110.0, 1.0)
 	column.add_child(Ui.heading("Jak moc to dneska přeženeme?", 42))
@@ -32,7 +32,10 @@ func _init(can_resume: bool, choices: Array = MAPS) -> void:
 	_choice(options, "Délka cesty", "length", [30, 45, 60], ["Krátká", "Střední", "Dlouhá"])
 	_choice(options, "Rvačka po kolika kolech", "interval", [1, 2, 3], ["1", "2", "3"])
 	_choice(options, "Strop potahů na hráče", "cap", [5, 8, 10, 15], ["5", "8", "10", "15"])
-	_choice(options, "Pomoc pro prohrávajícího", "handicap", [true, false], ["Ano", "Ne"])
+	if with_bot:
+		_choice(options, "Jak dobrý je bot", "bot", ["lehky", "stredni", "tezky"], ["Lehký", "Střední", "Těžký"])
+	else:
+		_choice(options, "Pomoc pro prohrávajícího", "handicap", [true, false], ["Ano", "Ne"])
 	var row := Ui.row(20)
 	column.add_child(row)
 	if can_resume:

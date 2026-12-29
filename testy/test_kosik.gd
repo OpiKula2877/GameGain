@@ -1,7 +1,7 @@
 extends TestCase
 
 const Logic := preload("res://minihry/kosik/logic.gd")
-const Bot := preload("res://testy/kosik_bot.gd")
+const Bot := preload("res://minihry/kosik/bot.gd")
 
 var g: Minigame
 

@@ -154,7 +154,7 @@ func _phase_view(who: int) -> Dictionary:
 			var info := minigame.info()
 			return {screen = "pravidla", title = info.title, rules = info.rules, kind = info.kind,
 					stake = Stake.NAMES[stake], ready = _confirmed[maxi(who, 0)],
-					controls = info.get("controls", []), landscape = info.get("landscape", false)}
+					controls = info.get("controls", []), landscape = info.get("landscape", false), tip = _tip(who, info.id)}
 		"minihra":
 			return {screen = "minihra", id = minigame.info().id, game = minigame.view_for(who),
 					landscape = minigame.info().get("landscape", false)}
@@ -165,6 +165,13 @@ func _phase_view(who: int) -> Dictionary:
 			return {screen = "statistiky", won = finale.winner == who, puffs = me.puffs,
 					wins = me.wins, earned = me.earned, spent = me.spent}
 	return _wait("Koukej na PC", "")
+
+
+## Proti botovi: podle čeho se s ním sehrát.
+func _tip(who: int, id: String) -> String:
+	if state.tokens[1 - maxi(who, 0)] != Seats.BOT or _solo >= 0 or not MinigameBot.exists(id):
+		return ""
+	return MinigameBot.of(id, 0, 1.0, 0).tip()
 
 
 func _wait(title: String, text: String) -> Dictionary:
