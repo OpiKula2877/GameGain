@@ -1,7 +1,7 @@
 ﻿; Instalátor Hulivy pro PC (Inno Setup 6). Nejdřív se musí exportovat build/Huliva.exe.
-; ISCC.exe /DVerze=0.2.0 instalator\huliva.iss
+; ISCC.exe /DVerze=0.3.0 instalator\huliva.iss
 #ifndef Verze
-  #define Verze "0.2.0"
+  #define Verze "0.3.0"
 #endif
 
 [Setup]
