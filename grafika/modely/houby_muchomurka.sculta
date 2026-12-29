@@ -1,0 +1,8 @@
+# Muchomůrka, červená s puntíky. Výška asi 1
+_noha = [(0.11 + 0.11 * (1 - t / 12) ** 3, 0.66 * t / 12) for t in range(13)]
+noha = revolve([(0, 0)] + _noha + [(0, 0.66)], segs=40) | smooth(60) | mat("plet_noha", color=(0.97, 0.95, 0.90), roughness=0.7)
+prsten = revolve([(0.09, 0.5), (0.2, 0.4), (0.22, 0.42), (0.11, 0.54)], segs=40) | mat("plet_prsten", color=(1.0, 0.98, 0.92), roughness=0.7)
+klobouk = revolve([(0, 0.56)] + [(0.46 * cos(0.0174533 * a), 0.6 + (0.38 if a > 0 else 0.06) * sin(0.0174533 * a)) for a in range(-50, 90, 10)] + [(0, 0.98)], segs=48) | smooth(60) | mat("lak_klobouk", color=(0.90, 0.08, 0.07), roughness=0.25)
+lupeny = oblo(0, 0, 0.56, 0.38, 0.38, 0.04, 40) | mat("plet_noha", color=(0.97, 0.95, 0.90), roughness=0.7)
+_mista = [(80, 78, 0.085)] + [(20 + 72 * i, 48, 0.075) for i in range(5)] + [(56 + 60 * i, 20, 0.06) for i in range(6)]
+puntiky = union([oblo(0, 0, 0, r, r, r * 0.45, 20) | rot(0, 90 - e, 0) | move(0.455 * cos(0.0174533 * e), 0, 0.6 + 0.375 * sin(0.0174533 * e)) | rot(0, 0, a) for (a, e, r) in _mista]) | mat("plet_puntik", color=(1.0, 0.98, 0.92), roughness=0.8)

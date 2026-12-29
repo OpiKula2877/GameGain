@@ -1,0 +1,6 @@
+# Brána do ohrady: dva sloupy a cedule nahoře, průjezd 3,4 v ose X, líc proti ose Y
+sloupy = union([cyl(0.13, 2.5, segs=20, at=(k * 1.85, 0, 1.25)) for k in [-1, 1]]) | mat("kura", color=(0.62, 0.42, 0.26), roughness=1)
+tram = cyl(0.12, 4.3, segs=20, axis="x", at=(0, 0, 2.4)) | mat("kura", color=(0.62, 0.42, 0.26), roughness=1)
+cedule = box(1.7, 0.1, 0.6, at=(0, -0.08, 1.95)) | bevel(all, 0.03, segs=2) | mat("drevo_cedule", color=(0.90, 0.66, 0.36), roughness=0.8)
+rouno = union([sphere(r, segs=22, rings=12, at=(x, -0.14, 1.96 + z)) for (x, z, r) in [(-0.12, 0, 0.16), (0.08, 0.04, 0.17), (0.22, -0.02, 0.13), (0, -0.05, 0.16)]]) | mat("vlna_rouno", color=(1.0, 0.97, 0.90), roughness=1)
+hlava = oblo(-0.34, -0.2, 1.98, 0.12, 0.09, 0.1, 24) | mat("kuze_hlava", color=(0.24, 0.18, 0.19), roughness=0.6)

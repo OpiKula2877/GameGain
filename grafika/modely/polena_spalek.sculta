@@ -1,0 +1,6 @@
+# Špalek na štípání, průměr 1,7, horní plocha ve výšce 0,8
+kura = revolve([(0, 0), (0.94, 0), (0.86, 0.16), (0.82, 0.5), (0.85, 0.76), (0, 0.76)], segs=26) | mat("kura", color=(0.44, 0.29, 0.18), roughness=1)
+koreny = union([koncetina([(0.6 * cos(0.0174533 * a), 0.6 * sin(0.0174533 * a), 0.32), (0.85 * cos(0.0174533 * a), 0.85 * sin(0.0174533 * a), 0.2), (1.02 * cos(0.0174533 * a), 1.02 * sin(0.0174533 * a), 0.08), (1.2 * cos(0.0174533 * a), 1.2 * sin(0.0174533 * a), 0.0)], 0.17, 0.07) for a in [15, 85, 160, 215, 290]]) | mat("kura", color=(0.44, 0.29, 0.18), roughness=1)
+rez = cyl(0.79, 0.08, segs=48, at=(0, 0, 0.76)) | bevel(sharp, 0.02, segs=2) | mat("drevo_rez", color=(0.90, 0.66, 0.38), roughness=0.85)
+leta = union([torus(r, 0.012, segs=48, rings=6) | move(0.03, 0.02, 0.8) for r in [0.16, 0.32, 0.48, 0.64]]) | mat("drevo_leta", color=(0.55, 0.32, 0.15), roughness=0.9)
+zarezy = union([box(0.34, 0.03, 0.03) | rot(0, 0, a) | move(x, y, 0.8) for (x, y, a) in [(0.3, -0.45, 20), (-0.35, -0.38, -35), (0.42, 0.3, 70)]]) | mat("drevo_leta", color=(0.40, 0.22, 0.10), roughness=0.9)
