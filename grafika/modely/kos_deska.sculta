@@ -1,0 +1,9 @@
+# Basketbalový koš bez síťky, čelo proti ose Y. Střed obruče je v (0, -0.95, 3.05), poloměr 0,42
+sloup = sweep(circle2d(0.11, segs=20), bezier([(0, 1.15, 0), (0, 1.15, 1.6), (0, 1.1, 2.9), (0, 0.1, 3.4)], segs=20), cap="round") | mat("kov_sloup", color=(0.40, 0.44, 0.56), metallic=0.8, roughness=0.5)
+vzpera = tube([(0, 1.15, 2.2), (0, 0.1, 3.0)], r=0.06) | mat("kov_sloup", color=(0.40, 0.44, 0.56), metallic=0.8, roughness=0.5)
+patka = cyl(0.42, 0.16, segs=36, at=(0, 1.15, 0.06)) | bevel(sharp, 0.04, segs=2) | mat("beton_patka", color=(0.6, 0.58, 0.60), roughness=0.95)
+deska = box(2.3, 0.1, 1.5, at=(0, 0, 3.55)) | bevel(all, 0.04, segs=3) | cut(oblo(1.2, 0, 4.35, 0.26, 0.3, 0.2, 14)) | mat("drevo_deska", color=(0.96, 0.90, 0.78), roughness=0.7)
+lem = box(2.36, 0.12, 1.56, at=(0, 0, 3.55)) | cut(box(2.14, 1, 1.34, at=(0, 0, 3.55))) | cut(oblo(1.2, 0, 4.35, 0.28, 0.3, 0.22, 14)) | mat("lak_cerveny", color=(0.86, 0.14, 0.12), roughness=0.4)
+ctverec = box(0.86, 0.13, 0.62, at=(0, 0, 3.42)) | cut(box(0.7, 1, 0.46, at=(0, 0, 3.42))) | mat("lak_cerveny", color=(0.86, 0.14, 0.12), roughness=0.4)
+obruc = torus(0.42, 0.045, segs=48, rings=14, at=(0, -0.95, 3.05)) | add(box(0.3, 0.5, 0.07, at=(0, -0.28, 3.05))) | mat("lak_obruc", color=(1.0, 0.40, 0.06), roughness=0.35)
+tag = text3d("ZMAR", height=0.3, depth=0.02) | rot(90, 0, 0) | rot(0, 9, 0) | move(-0.62, -0.06, 4.0) | mat("lak_tag", color=(0.20, 0.30, 0.85), roughness=0.5)
