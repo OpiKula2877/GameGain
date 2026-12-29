@@ -1,0 +1,4 @@
+# Vyvažovací tyč, délka 3, střed v počátku. Koule a fábory nesou barvu hráče
+tyc = cyl(0.04, 2.8, segs=16, axis="x") | mat("drevo_tyc", color=(0.90, 0.66, 0.38), roughness=0.7)
+omotavka = union([cyl(0.05, 0.16, segs=16, axis="x", at=(x, 0, 0)) for x in [-0.34, 0.34]]) | mat("latka_omotavka", color=(0.98, 0.96, 0.92), roughness=1)
+koule = union([sphere(0.13, segs=28, rings=14, at=(k * 1.45, 0, 0)) for k in [-1, 1]] + [cyl(0.055, 0.1, segs=18, axis="x", at=(k * 1.0, 0, 0)) for k in [-1, 1]]) | mat("pole", color=(1.0, 0.54, 0.24), roughness=0.5)

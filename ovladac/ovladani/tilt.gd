@@ -31,6 +31,17 @@ func uses_slider() -> bool:
 	return slider != null
 
 
+## Znovu najde rovinu podle toho, jak hráč telefon drží právě teď. Trvá to WARM_UP a do té doby je náklon nula.
+func recalibrate() -> void:
+	if slider:
+		return
+	_warm = 0.0
+	_sum = Vector3.ZERO
+	value = 0.0
+	_send_now(0.0)
+	queue_redraw()
+
+
 func _rest() -> void:
 	_send_now(0.0)
 
