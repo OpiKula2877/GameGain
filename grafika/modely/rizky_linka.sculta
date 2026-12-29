@@ -1,0 +1,37 @@
+# Kuchyňská stěna ze sedmdesátých let, 13 široká a 6,4 vysoká, zeď v rovině y = 0, nábytek jde proti ose Y
+_dvx = [-5.85, -4.55, -3.25, -1.95, 1.95, 3.25, 4.55, 5.85]
+kachle = union([box(0.46, 0.05, 0.46, at=(-6.25 + 0.5 * i, -0.02, 1.36 + 0.5 * j)) for i in range(26) for j in range(5) if (i + j) % 2 == 0]) | mat("lak_kachle", color=(0.86, 0.80, 0.62), roughness=0.25)
+kachle_b = union([box(0.46, 0.05, 0.46, at=(-6.25 + 0.5 * i, -0.02, 1.36 + 0.5 * j)) for i in range(26) for j in range(5) if (i + j) % 2 == 1]) | mat("lak_kachle_b", color=(0.40, 0.52, 0.28), roughness=0.25)
+spara = box(13, 0.06, 2.6, at=(0, 0.02, 2.36)) | mat("omitka_spara", color=(0.86, 0.78, 0.66), roughness=0.9)
+# Tapeta s kolečky nad skříňkami
+tapeta = box(13, 0.06, 2.9, at=(0, 0.02, 5.1)) | mat("omitka_tapeta", color=(0.56, 0.37, 0.21), roughness=0.9)
+kola = union([cyl(0.34, 0.04, segs=36, axis=y, at=(-6.0 + 0.8 * i, -0.01, 5.5 + 0.8 * j)) for i in range(16) for j in range(2)]) | mat("omitka_kolo", color=(0.93, 0.62, 0.20), roughness=0.9)
+kola_b = union([cyl(0.2, 0.06, segs=30, axis=y, at=(-6.0 + 0.8 * i, -0.015, 5.5 + 0.8 * j)) for i in range(16) for j in range(2)]) | mat("omitka_kolo_b", color=(0.80, 0.30, 0.12), roughness=0.9)
+# Spodní skříňky a deska
+korpus = union([box(5.3, 0.9, 0.95, at=(k * 3.85, -0.45, 0.52)) for k in [-1, 1]]) | mat("drevo_korpus", color=(0.46, 0.26, 0.14), roughness=0.7)
+dvirka = union([box(1.18, 0.06, 0.8, at=(x, -0.92, 0.55)) for x in _dvx]) | bevel(sharp, 0.03, segs=3) | mat("lak_dvirka", color=(0.92, 0.42, 0.10), roughness=0.35)
+deska = union([box(5.4, 1.0, 0.1, at=(k * 3.85, -0.48, 1.05)) for k in [-1, 1]]) | bevel(sharp, 0.02, segs=2) | mat("drevo_deska", color=(0.86, 0.62, 0.36), roughness=0.6)
+# Horní skříňky
+horni = union([box(3.95, 0.55, 1.15, at=(k * 4.5, -0.28, 4.2)) for k in [-1, 1]]) | mat("drevo_korpus", color=(0.46, 0.26, 0.14), roughness=0.7)
+horni_dvirka = union([box(1.18, 0.06, 1.0, at=(x, -0.58, 4.2)) for x in [-5.85, -4.55, -3.25, 3.25, 4.55, 5.85]]) | bevel(sharp, 0.03, segs=3) | mat("lak_dvirka", color=(0.92, 0.42, 0.10), roughness=0.35)
+uchytky = union([cyl(0.03, 0.34, segs=14, axis="x", at=(x, -0.99, 0.82)) for x in _dvx] + [cyl(0.03, 0.34, segs=14, axis="x", at=(x, -0.65, 3.82)) for x in [-5.85, -4.55, -3.25, 3.25, 4.55, 5.85]]) | mat("kov_uchytka", color=(1.0, 0.84, 0.50), metallic=1, roughness=0.3)
+# Sporák s digestoří
+sporak = box(2.2, 0.96, 1.1, at=(0, -0.5, 0.55)) | bevel(sharp, 0.03, segs=3) | mat("lak_sporak", color=(0.98, 0.94, 0.84), roughness=0.3)
+trouba = box(1.6, 0.05, 0.55, at=(0, -0.99, 0.5)) | bevel(sharp, 0.02, segs=2) | mat("okno_trouba", color=(1.0, 0.55, 0.18), roughness=0.3, emissive=(0.85, 0.32, 0.06))
+knofliky = union([cyl(0.07, 0.06, segs=20, axis=y, at=(-0.72 + 0.36 * i, -1.0, 0.95)) for i in range(5)]) | mat("lak_knoflik", color=(0.24, 0.14, 0.10), roughness=0.4)
+horaky = union([torus(0.24, 0.03, segs=34, rings=8, at=(k * 0.5, -0.5, 1.12)) for k in [-1, 1]]) | mat("kov_horak", color=(0.34, 0.30, 0.30), metallic=1, roughness=0.5)
+digestor = extrude2d([(-1.15, 3.75), (1.15, 3.75), (0.5, 4.5), (0.5, 6.4), (-0.5, 6.4), (-0.5, 4.5)], -0.9, -0.02, plane="xz") | mat("kov_digestor", color=(0.94, 0.70, 0.42), metallic=1, roughness=0.35)
+lem = box(2.4, 1.0, 0.14, at=(0, -0.48, 3.72)) | bevel(sharp, 0.03, segs=2) | mat("lak_lem", color=(0.98, 0.94, 0.84), roughness=0.3)
+# Hrnec a pánev, ze kterých jídlo lítá
+hrnec = revolve([(0, 1.15), (0.34, 1.15), (0.37, 1.19), (0.37, 1.62), (0.4, 1.65), (0.33, 1.66), (0.33, 1.25), (0, 1.25)], segs=44) | move(0.5, -0.5, 0) | mat("lak_hrnec", color=(0.80, 0.14, 0.10), roughness=0.25)
+panev = revolve([(0, 1.15), (0.36, 1.15), (0.45, 1.3), (0.42, 1.31), (0.34, 1.19), (0, 1.19)], segs=44) | add(koncetina([(-0.3, -0.25, 1.26), (-0.55, -0.45, 1.34), (-0.8, -0.62, 1.36)], 0.045, 0.05)) | move(-0.5, -0.5, 0) | mat("kov_panev", color=(0.30, 0.28, 0.30), metallic=1, roughness=0.45)
+# Lišta s nádobím mezi skříňkami a kořenky na desce
+lista = cyl(0.025, 2.3, segs=12, axis=x, at=(0, -0.12, 3.35)) | mat("kov_uchytka", color=(1.0, 0.84, 0.50), metallic=1, roughness=0.3)
+naradi = union([box(0.05, 0.03, 0.62, at=(x, -0.14, 3.02)) for x in [-0.85, -0.3, 0.3, 0.85]] + [oblo(-0.85, -0.14, 2.68, 0.11, 0.05, 0.1, 20), oblo(0.3, -0.14, 2.68, 0.1, 0.04, 0.13, 20), box(0.18, 0.03, 0.24, at=(-0.3, -0.14, 2.62)), box(0.16, 0.03, 0.2, at=(0.85, -0.14, 2.64))]) | mat("kov_naradi", color=(0.86, 0.86, 0.88), metallic=1, roughness=0.3)
+korenky = union([revolve([(0, 0), (0.13, 0), (0.13, 0.34), (0.1, 0.4), (0, 0.4)], segs=22) | move(x, -0.25, 1.1) for x in [-2.0, -1.68, -1.36, 1.5, 1.82]]) | mat("lak_korenka", color=(0.98, 0.90, 0.70), roughness=0.2)
+vicka = union([cyl(0.12, 0.09, segs=22, at=(x, -0.25, 1.54)) for x in [-2.0, -1.68, -1.36, 1.5, 1.82]]) | mat("drevo_vicko", color=(0.60, 0.30, 0.14), roughness=0.7)
+hodiny = cyl(0.36, 0.08, segs=44, axis=y, at=(-2.05, -0.04, 4.2)) | mat("omitka_cifernik", color=(1.0, 0.96, 0.86), roughness=0.6)
+ram_hodin = torus(0.37, 0.05, segs=44, rings=10) | rot(90, 0, 0) | move(-2.05, -0.07, 4.2) | mat("lak_ram", color=(0.30, 0.46, 0.20), roughness=0.4)
+rucicky = union([box(0.04, 0.02, 0.24, at=(-2.05, -0.1, 4.3)), box(0.2, 0.02, 0.04, at=(-1.96, -0.1, 4.2))]) | mat("lak_knoflik", color=(0.24, 0.14, 0.10), roughness=0.4)
+kalendar = box(0.62, 0.03, 0.8, at=(2.05, -0.03, 4.2)) | mat("papir_kalendar", color=(1.0, 0.96, 0.88), roughness=0.9)
+kalendar_b = box(0.62, 0.04, 0.42, at=(2.05, -0.035, 4.4)) | mat("lak_kalendar", color=(0.36, 0.56, 0.26), roughness=0.6)

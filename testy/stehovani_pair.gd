@@ -3,22 +3,7 @@ extends RefCounted
 ## Dva lidé u jednoho gauče. Každý vidí svůj konec se zpožděním a míří s ním tam, kde má podle plánu být.
 ## skill 0 až 1 je postřeh, přesnost a rozvaha, záporný tahá naslepo.
 
-## Kudy přední a zadní konec: [přední, zadní]. Souřadnice nezrcadleného schodiště.
-const PLAN: Array[Array] = [
-	[Vector2(4.3, 2.25), Vector2(1.5, 2.25)],
-	[Vector2(5.75, 1.7), Vector2(3.1, 2.55)],
-	[Vector2(5.75, 0.3), Vector2(4.75, 2.9)],
-	[Vector2(4.7, -0.25), Vector2(5.6, 2.35)],
-	[Vector2(3.1, -0.15), Vector2(5.55, 1.15)],
-	[Vector2(1.6, 0.0), Vector2(4.4, 0.05)],
-	[Vector2(-4.3, 0.0), Vector2(-1.5, 0.0)],
-	[Vector2(-5.75, -0.55), Vector2(-3.1, 0.3)],
-	[Vector2(-5.75, -1.95), Vector2(-4.75, 0.65)],
-	[Vector2(-4.7, -2.5), Vector2(-5.6, 0.1)],
-	[Vector2(-3.1, -2.4), Vector2(-5.55, -1.1)],
-	[Vector2(-1.6, -2.25), Vector2(-4.4, -2.2)],
-	[Vector2(6.0, -2.25), Vector2(3.4, -2.25)],
-]
+const PLAN := StehovaniBot.PLAN
 const REACHED := 0.42
 
 var _skill: float

@@ -18,7 +18,10 @@ var _pause: PcScreen
 var _pause_text: Label
 var _events: EventPlayer
 var _bongo := Moderator.new()
+## Hráč, za kterého hraje počítač, jinak null.
+var _bot: BotPlayer
 var _next_views := 0.0
+var _settings_for_bot := false
 
 
 func _ready() -> void:
@@ -65,6 +68,9 @@ func _process(delta: float) -> void:
 		_next_views -= delta
 		if _next_views <= 0.0:
 			_send_views()
+	if _bot and not _events.busy:
+		for action in _bot.think(flow, delta):
+			_on_action(net.seats.bot_seat(), action)
 
 
 # --- Spojení ---
@@ -85,6 +91,9 @@ func _seats_changed(player: int, connected: bool) -> void:
 		_update_pause()
 	else:
 		net.seats.forget_disconnected()
+		# Místo bota si vzal druhý telefon, nastavení se nabídne znovu bez něj.
+		if _settings_for_bot and net.seats.bot_seat() < 0 and net.seats.all_connected():
+			_show_settings()
 		if _connect:
 			_connect.set_seats([net.seats.peer_of(0) != 0, net.seats.peer_of(1) != 0])
 			if net.seats.all_connected():
@@ -132,7 +141,7 @@ func _send_views() -> void:
 func _view_for(p: int) -> Dictionary:
 	if flow == null:
 		return {screen = "lobby", step = 0, player = p, can_pause = false,
-				text = "Nastavte hru myší na PC." if net.seats.all_connected() else "Čekáme na druhého."}
+				text = "Nastav hru myší na PC." if net.seats.bot_seat() >= 0 else "Nastavte hru myší na PC." if net.seats.all_connected() else "Čekáme na druhého. Hrát se dá i proti botovi, klikni na PC."}
 	if _events.busy and not flow.is_halted():
 		return {screen = "cekej", step = flow.step, player = p, can_pause = true,
 				title = "Koukej na PC", text = ""}
@@ -159,12 +168,19 @@ func _show_connect() -> void:
 	var s := ConnectScreen.new()
 	s.set_addresses(Addresses.usable(IP.get_local_addresses()))
 	s.set_seats([net.seats.peer_of(0) != 0, net.seats.peer_of(1) != 0])
+	s.bot_wanted.connect(_seat_bot)
 	_show(s)
+
+
+func _seat_bot() -> void:
+	net.seats.seat_bot()
+	_seats_changed(net.seats.bot_seat(), true)
 
 
 func _show_settings() -> void:
 	var saved := SaveFile.read()
-	var s := SettingsScreen.new(saved != null)
+	_settings_for_bot = net.seats.bot_seat() >= 0
+	var s := SettingsScreen.new(saved != null, SettingsScreen.MAPS, _settings_for_bot)
 	s.start.connect(func(settings): _new_game(settings, []))
 	s.resume.connect(func(): _begin(saved))
 	_show(s)
@@ -188,7 +204,10 @@ func _new_game(settings: Dictionary, pawns: Array) -> void:
 func _begin(state: GameState) -> void:
 	net.seats.arrange(state.tokens)
 	state.tokens = net.seats.tokens()
-	flow = GameFlow.new(state, MinigameRegistry.create, MinigameRegistry.pool(state.settings.get("map", "")),
+	var bot := net.seats.bot_seat()
+	net.seats.bot_yields = false
+	_bot = BotPlayer.new(bot, BotPlayer.skill_of(state.settings.get("bot", "")), randi()) if bot >= 0 else null
+	flow = GameFlow.new(state, MinigameRegistry.create, MinigameRegistry.pool(state.settings.get("map", ""), _bot != null),
 			MinigameRegistry.activities(state.settings.get("map", "")))
 	for p in 2:
 		flow.set_connected(p, net.seats.peer_of(p) != 0)
@@ -394,7 +413,7 @@ func _handlers() -> Dictionary:
 			_hill.follow(-1)
 			_hud.show_title("")
 			var titles: Array[String] = []
-			for id in MinigameRegistry.pool(flow.state.settings.get("map", "")):
+			for id in MinigameRegistry.pool(flow.state.settings.get("map", ""), _bot != null):
 				titles.append(MinigameRegistry.create(id).info().title)
 			var draw := DrawScreen.new(titles, e.info.title, e.stake)
 			_show(draw)

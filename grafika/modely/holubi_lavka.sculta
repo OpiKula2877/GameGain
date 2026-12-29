@@ -1,0 +1,5 @@
+# Kominická lávka před střechou, šířka 13, hloubka 1,9, horní plocha v z = 0, před ní nízké zábradlí z trubek
+prkna = union([box(13, 0.42, 0.1, at=(0.04 * (i % 2), -0.7 + 0.46 * i, -0.05)) | bevel(all, 0.025, segs=2) for i in range(4)]) | mat("drevo_prkna", color=(0.72, 0.46, 0.26), roughness=0.85)
+tramy = union([box(0.16, 1.9, 0.16, at=(-6 + 2.4 * i, 0, -0.18)) for i in range(6)]) | mat("drevo_tramy", color=(0.42, 0.24, 0.14), roughness=0.9)
+celo = box(13.1, 0.09, 0.34, at=(0, -0.96, -0.12)) | bevel(all, 0.02, segs=2) | mat("drevo_celo", color=(0.07, 0.40, 0.40), roughness=0.9)
+hrebiky = union([sphere(0.03, segs=10, rings=6, at=(-6 + 2.4 * i, -0.7 + 0.46 * j, 0.0)) for i in range(6) for j in range(4)]) | mat("kov_hrebik", color=(0.6, 0.6, 0.62), metallic=1, roughness=0.5)

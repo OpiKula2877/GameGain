@@ -78,7 +78,7 @@ func close() -> void:
 
 func send_view(player: int, view: Dictionary) -> void:
 	var peer := seats.peer_of(player)
-	if _hosting and peer != 0:
+	if _hosting and peer > 0:
 		s2c.rpc_id(peer, {t = "pohled", view = view})
 
 

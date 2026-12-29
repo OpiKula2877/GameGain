@@ -69,8 +69,15 @@ func _tags(size: int) -> Control:
 	return tags
 
 
-func _rules() -> Label:
-	return Ui.label(_view.rules, 21 if wide or _view.rules.length() >= 90 else 24)
+func _rules() -> Control:
+	var rules := Ui.label(_view.rules, 21 if wide or _view.rules.length() >= 90 else 24)
+	var tip: String = _view.get("tip", "")
+	if tip == "":
+		return rules
+	var both := Ui.column(8)
+	both.add_child(rules)
+	both.add_child(Ui.label(tip, 19, Ui.GOLD))
+	return both
 
 
 func _turn_hint() -> Control:

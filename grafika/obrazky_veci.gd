@@ -29,9 +29,21 @@ const THINGS := {
 	"kontejner": ["kontejner", 0.4, 0.3], "stanek": ["stanek", 0.35, 0.15], "vecerka": ["vecerka", 0.35, 0.25], "garaz": ["garaz", 0.45, 0.25],
 	"trafacka": ["trafacka", 0.4, 0.25], "zastavka": ["zastavka", 0.3, 0.2], "prolezacka": ["prolezacka", 0.35, 0.2], "budka": ["budka", 0.35, 0.2],
 	"automat": ["automat", 0.4, 0.15], "michacka": ["michacka", 0.45, 0.2], "chata": ["chata", 0.4, 0.25], "bar": ["bar", 0.35, 0.25],
+	"svetlice_0": ["ohnostroj_raketa", 0.3, 0.1, 0],
+	"svetlice_1": ["ohnostroj_raketa", 0.3, 0.1, 1],
 	"vchod": ["cesta_vchod", 0.35, 0.2], "vykop": ["cesta_vykop", 0.4, 0.45], "hromada": ["cesta_hromada", 0.3, 0.3],
 	"bagr": ["cesta_bagr", 0.55, 0.25], "kaluz": ["cesta_kaluz", 0.3, 0.8],
 	"hodiny": ["sraz_hodiny", 0.35, 0.1], "pomnik": ["sraz_pomnik", 0.3, 0.12],
+	"kelimek": ["kelimky_kelimek", 0.0, 0.15],
+	"palka_0": ["pinec_palka", 0.35, 0.1, 0], "palka_1": ["pinec_palka", -0.35, 0.1, 1],
+	"kr_rizek": ["rizky_rizek", 0.1, 0.05], "kr_klobasa": ["rizky_klobasa", 0.15, 0.1], "kr_cibule": ["rizky_cibule", 0.2, 0.15],
+	"kr_buchta": ["rizky_buchta", 0.2, 0.3], "kr_budik": ["rizky_budik", 0.15, 0.05],
+	"pas_kufr_0": ["paserak_kufr", 0.2, 0.15, 0], "pas_kufr_1": ["paserak_kufr", 0.2, 0.15, 1],
+	"pas_batoh_0": ["paserak_batoh", 0.2, 0.15, 0], "pas_batoh_1": ["paserak_batoh", 0.2, 0.15, 1],
+	"pas_taska_0": ["paserak_taska", 0.2, 0.15, 0], "pas_taska_1": ["paserak_taska", 0.2, 0.15, 1],
+	"pas_ruka_0": ["paserak_ruka", 0.15, 0.05, 0], "pas_ruka_1": ["paserak_ruka", 0.15, 0.05, 1],
+	"ko_rohlik": ["kosik_rohlik", 0.15, 0.1], "ko_mleko": ["kosik_mleko", 0.35, 0.15], "ko_salam": ["kosik_salam", 0.35, 0.3],
+	"ko_papir": ["kosik_papir", 0.2, 0.35], "ko_energak": ["kosik_energak", 0.15, 0.15], "ko_banan": ["kosik_banan", 0.2, 0.05],
 }
 
 

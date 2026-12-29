@@ -1,0 +1,4 @@
+# Mosazná etažérka na výhry, šířka 2,4, výška 2,6, dvě police (0,9 a 1,75) a horní oblouk
+tyce = union([cyl(0.045, 2.2, segs=18, at=(x, y, 1.1)) for x in [-1.12, 1.12] for y in [-0.28, 0.28]] + [tube([(-1.12, 0.28, 2.2), (-0.8, 0.28, 2.5), (0, 0.28, 2.62), (0.8, 0.28, 2.5), (1.12, 0.28, 2.2)], r=0.045)] + [sphere(0.09, segs=20, rings=12, at=(x, y, z)) for x in [-1.12, 1.12] for y in [-0.28, 0.28] for z in [0.06, 2.24]]) | mat("kov_mosaz", color=(1.0, 0.70, 0.24), metallic=1, roughness=0.3)
+police = union([box(2.3, 0.66, 0.07, at=(0, 0, z)) for z in [0.9, 1.75]]) | bevel(all, 0.02, segs=2) | mat("drevo_police", color=(0.40, 0.19, 0.10), roughness=0.6)
+lem = union([box(2.3, 0.03, 0.12, at=(0, -0.34, z)) for z in [0.88, 1.73]]) | mat("latka_trasne", color=(1.0, 0.74, 0.28), roughness=0.8)

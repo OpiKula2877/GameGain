@@ -1,0 +1,5 @@
+# Kuchyňský sekáček. Počátek je v dlani, čepel míří dopředu (proti ose Y) a ostří dolů
+cepel = extrude2d(fillet2d([(-0.95, -0.14), (-0.16, -0.14), (-0.16, 0.12), (-0.86, 0.14)], r=0.03, segs=3), -0.014, 0.014, plane="yz") | mat("kov_cepel", color=(0.88, 0.90, 0.95), metallic=1, roughness=0.25)
+ostri = extrude2d([(-0.94, -0.155), (-0.17, -0.155), (-0.17, -0.11), (-0.94, -0.11)], -0.006, 0.006, plane="yz") | mat("lak_ostri", color=(1.0, 1.0, 1.0), roughness=0.2)
+drzadlo = box(0.075, 0.36, 0.11, at=(0, 0.02, 0.02)) | bevel(all, 0.025, segs=3) | mat("drevo_drzadlo", color=(0.46, 0.20, 0.10), roughness=0.6)
+nyty = union([sphere(0.018, segs=12, rings=8, at=(k * 0.036, -0.08 + 0.1 * i, 0.02)) for i in range(3) for k in [-1, 1]]) | mat("kov_nyt", color=(1.0, 0.84, 0.46), metallic=1, roughness=0.3)

@@ -1,0 +1,10 @@
+# Krabice mléka, výška 1,1, stojí na z = 0
+telo = box(0.52, 0.52, 0.72) | bevel(vertical, 0.03, segs=2) | move(0, 0, 0.36) | mat("papir_mleko", color=(0.98, 0.98, 0.96), roughness=0.5)
+strecha = extrude2d([(-0.26, 0.72), (0.26, 0.72), (0.03, 0.96), (-0.03, 0.96)], -0.255, 0.255, plane="yz") | mat("papir_strecha", color=(0.16, 0.46, 0.90), roughness=0.5)
+hreben = box(0.52, 0.05, 0.16) | bevel(all, 0.015, segs=2) | move(0, 0, 1.01) | mat("papir_strecha", color=(0.16, 0.46, 0.90), roughness=0.5)
+pas = box(0.535, 0.535, 0.14) | bevel(vertical, 0.03, segs=2) | move(0, 0, 0.08) | mat("papir_strecha", color=(0.16, 0.46, 0.90), roughness=0.5)
+fleky = union([oblo(x, -0.262, z, a, 0.014, b, 26) for (x, z, a, b) in [(-0.13, 0.6, 0.11, 0.075), (0.16, 0.64, 0.075, 0.05), (0.19, 0.28, 0.06, 0.09), (-0.19, 0.27, 0.055, 0.06)]]) | mat("lak_flek", color=(0.10, 0.10, 0.14), roughness=0.5)
+cumak = oblo(0, -0.265, 0.36, 0.13, 0.03, 0.085, 30) | mat("lak_cumak", color=(1.0, 0.62, 0.68), roughness=0.5)
+nozdry = union([oblo(k * 0.05, -0.29, 0.37, 0.018, 0.012, 0.026, 14) for k in [-1, 1]]) | mat("lak_flek", color=(0.10, 0.10, 0.14), roughness=0.5)
+kravi_oci = union([oblo(k * 0.075, -0.265, 0.5, 0.03, 0.016, 0.04, 18) for k in [-1, 1]]) | mat("lak_flek", color=(0.10, 0.10, 0.14), roughness=0.4)
+vicko = cyl(0.075, 0.08, segs=24, axis=y) | rot(-44, 0, 0) | move(0.08, -0.16, 0.87) | mat("lak_vicko", color=(0.94, 0.20, 0.20), roughness=0.35)

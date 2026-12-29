@@ -1,0 +1,8 @@
+# Zadržovací klec bez dna, půdorys 1,9 x 1,5, výška 2,7. Padá na toho, komu to nevyšlo
+def _mriz(n, d, x, y, natoc) = union([cyl(0.035, 2.4, segs=12, at=(-d / 2 + d * i / (n - 1), 0, 1.3)) for i in range(n)]) | rot(0, 0, natoc) | move(x, y, 0)
+mrize = union([_mriz(7, 1.7, 0, -0.68, 0), _mriz(7, 1.7, 0, 0.68, 0), _mriz(5, 1.2, 0.87, 0, 90), _mriz(5, 1.2, -0.87, 0, 90)]) | mat("kov_mriz", color=(0.72, 0.78, 0.80), metallic=1, roughness=0.35)
+rohy = union([box(0.12, 0.12, 2.6, at=(x * 0.89, y * 0.69, 1.3)) | bevel(vertical, 0.03, segs=2) for x in [-1, 1] for y in [-1, 1]]) | mat("lak_ram", color=(0.08, 0.46, 0.46), roughness=0.4)
+lemy = union([box(1.9, 0.12, 0.13, at=(0, y * 0.69, z)) | bevel(sharp, 0.025, segs=2) for y in [-1, 1] for z in [0.07, 1.35, 2.56]] + [box(0.12, 1.44, 0.13, at=(x * 0.89, 0, z)) | bevel(sharp, 0.025, segs=2) for x in [-1, 1] for z in [0.07, 1.35, 2.56]]) | mat("lak_ram", color=(0.08, 0.46, 0.46), roughness=0.4)
+strop = box(1.96, 1.56, 0.1, at=(0, 0, 2.66)) | bevel(sharp, 0.03, segs=2) | mat("lak_strop", color=(0.06, 0.32, 0.34), roughness=0.4)
+zamek = union([box(0.26, 0.1, 0.24, at=(0.6, -0.78, 1.22)) | bevel(all, 0.04, segs=3), torus(0.085, 0.025, segs=28, rings=8) | rot(90, 0, 0) | move(0.6, -0.78, 1.38)]) | mat("kov_zlato", color=(1.0, 0.72, 0.22), metallic=1, roughness=0.3)
+oko = torus(0.12, 0.035, segs=28, rings=8) | rot(90, 0, 0) | move(0, 0, 2.8) | mat("kov_mriz", color=(0.72, 0.78, 0.80), metallic=1, roughness=0.35)

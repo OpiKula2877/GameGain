@@ -1,0 +1,5 @@
+# Levá půlka cibule, řez v rovině x = 0
+slupka = union([oblo(0, 0, -0.04, 0.4, 0.4, 0.31, 48), oblo(0, 0, 0.12, 0.24, 0.24, 0.2, 40), revolve([(0, 0.2), (0.17, 0.2), (0.115, 0.3), (0.075, 0.38), (0.06, 0.46), (0.085, 0.55), (0, 0.55)], segs=36)]) | remesh(0.028) | smooth(80) | cut(box(2, 2, 2, at=(1.003, 0, 0))) | mat("lak_slupka", color=(0.86, 0.46, 0.14), roughness=0.4)
+_r = [(0.33, 0.27), (0.25, 0.2), (0.17, 0.135), (0.09, 0.07)]
+bila = cyl(0.335, 0.03, segs=44, axis=x) | scale(1, 1, 0.8) | move(0, 0, -0.06) | mat("lak_duzina", color=(0.99, 0.96, 0.84), roughness=0.3)
+prstence = union([torus(a, 0.016, segs=40, rings=8) | rot(0, 90, 0) | scale(1, 1, 0.8) | move(0.016, 0, -0.06) for (a, b) in _r]) | mat("lak_prstenec", color=(0.80, 0.86, 0.42), roughness=0.3)

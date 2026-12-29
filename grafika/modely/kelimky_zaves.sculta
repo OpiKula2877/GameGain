@@ -1,0 +1,8 @@
+# Díl sametového závěsu, šířka 3, výška 6, nahoře volán a zlatá šňůra
+_p = [(-1.5 + 3 * i / 60, 0.16 * cos(i * pi / 6)) for i in range(61)]
+zaves = extrude2d([(x, y - 0.05) for (x, y) in _p] + [(p[0], p[1] + 0.05) for p in [_p[60 - i] for i in range(61)]], 0, 6) | mat("latka_samet", color=(0.58, 0.04, 0.10), roughness=0.95)
+def _volan(x) = cyl(0.76, 0.12, segs=40, axis=y, at=(x, -0.3, 5.75)) | cut(box(4, 2, 2, at=(x, 0, 6.75))) | scale(1, 1, 1)
+volan = union([_volan(-0.75), _volan(0.75), box(3, 0.12, 0.5, at=(0, -0.3, 5.9))]) | mat("latka_volan", color=(0.74, 0.08, 0.13), roughness=0.95)
+snura = union([tube([(x + 0.77 * cos(pi + pi * i / 14), -0.38, 5.75 + 0.77 * sin(pi + pi * i / 14)) for i in range(15)], r=0.045) for x in [-0.75, 0.75]]) | mat("latka_trasne", color=(1.0, 0.74, 0.28), roughness=0.8)
+strapce = union([union([sphere(0.09, segs=16, rings=10, at=(x, -0.38, 5.72)), cone(0.05, 0.11, 0.3, segs=16) | rot(180, 0, 0) | rot(180, 0, 0) | move(x, -0.38, 5.5)]) for x in [-1.5, 0, 1.5]]) | mat("latka_trasne", color=(1.0, 0.74, 0.28), roughness=0.8)
+lista = box(3, 0.1, 0.09, at=(0, -0.22, 0.05)) | mat("latka_trasne", color=(1.0, 0.74, 0.28), roughness=0.8)

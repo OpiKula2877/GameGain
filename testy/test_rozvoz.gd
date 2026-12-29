@@ -386,7 +386,7 @@ func test_phone_swaps_controls_and_drops_the_finger() -> void:
 
 func _drive(skill: float, seed: int) -> Dictionary:
 	_new(seed)
-	var pair := RozvozPair.new(skill, seed)
+	var pair := RozvozPair.new(0, skill, seed)
 	var time := 0.0
 	while g.result().is_empty():
 		var v := _pc()

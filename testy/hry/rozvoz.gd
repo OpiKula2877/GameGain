@@ -56,7 +56,7 @@ func _new(seed: int) -> void:
 	rng.seed = seed
 	_g = Logic.new()
 	_g.setup({rng = rng, data = {}})
-	_pair = RozvozPair.new(0.8, seed)
+	_pair = RozvozPair.new(0, 0.8, seed)
 
 
 func _now(wait: float) -> Dictionary:

@@ -7,7 +7,7 @@ G="${GODOT:-/c/Users/OpiKula/Godot/Godot_v4.8-stable_win64_console.exe}"
 "$G" --headless --path . --import > /dev/null 2>&1
 out=$(mktemp -d)
 PARTS=4
-SLOW="estate.gd rozvoz.gd voziky.gd cesta_domu.gd stehovani.gd"
+SLOW="estate.gd ohnostroj.gd kocour.gd rozvoz.gd voziky.gd cesta_domu.gd stehovani.gd"
 {
 for name in $SLOW; do
 	for i in $(seq 0 $((PARTS - 1))); do echo "$name --cast=$i/$PARTS"; done
@@ -17,7 +17,7 @@ for f in testy/test_*.gd; do
 	case " $SLOW " in *" $name "*) continue ;; esac
 	case "$name" in
 		case.gd) ;;
-		fuzz.gd|registry.gd|scena.gd) for i in $(seq 0 $((PARTS - 1))); do echo "$name --dil=$i/$PARTS"; done ;;
+		fuzz.gd|registry.gd|scena.gd|boti.gd) for i in $(seq 0 $((PARTS - 1))); do echo "$name --dil=$i/$PARTS"; done ;;
 		*) echo "$name" ;;
 	esac
 done

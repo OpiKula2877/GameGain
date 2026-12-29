@@ -1,0 +1,6 @@
+# Kelímek dnem vzhůru, výška 1, poloměr dole 0,43. Dutý, aby se pod něj vešel míček
+telo = revolve([(0.37, 0.03), (0.41, 0.03), (0.30, 0.90), (0.26, 0.955), (0, 0.955), (0, 0.90), (0.24, 0.90)], segs=48) | mat("omitka_kelimek", color=(0.97, 0.90, 0.74), roughness=0.4)
+okraj = torus(0.40, 0.035, segs=48, rings=12, at=(0, 0, 0.035)) | mat("kov_mosaz", color=(1.0, 0.70, 0.24), metallic=1, roughness=0.3)
+pasy = union([torus(0.40 - 0.1264 * (z - 0.03) , 0.022, segs=48, rings=10, at=(0, 0, z)) for z in [0.24, 0.66]]) | mat("kov_mosaz", color=(1.0, 0.70, 0.24), metallic=1, roughness=0.3)
+barva = revolve([(0.378, 0.25), (0.391, 0.25), (0.338, 0.65), (0.326, 0.65)], segs=48) | mat("omitka_pruh", color=(0.05, 0.42, 0.40), roughness=0.5)
+knoflik = union([sphere(0.085, segs=24, rings=14, at=(0, 0, 1.03)), cyl(0.05, 0.07, segs=20, at=(0, 0, 0.97))]) | mat("kov_mosaz", color=(1.0, 0.70, 0.24), metallic=1, roughness=0.3)

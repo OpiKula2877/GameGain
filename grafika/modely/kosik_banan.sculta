@@ -1,0 +1,7 @@
+# Trs banánů z boku, výška 1,1, stojí na z = 0. Stopka je vpravo nahoře
+def _banan(a, y) = koncetina([(0, 0, 0), (-0.2, 0, -0.1), (-0.46, 0, -0.42), (-0.4, 0, -0.86)], 0.125, 0.1) | rot(0, a, 0) | move(0.3, y, 0.98)
+banany = union([_banan(-4, 0.1), _banan(-27, 0.0), _banan(-50, -0.1)]) | mat("lak_banan", color=(1.0, 0.80, 0.06), roughness=0.5)
+def _hrana(a, y) = koncetina([(-0.03, 0, -0.03), (-0.24, 0, -0.16), (-0.42, 0, -0.44), (-0.38, 0, -0.8)], 0.02, 0.016) | rot(0, a, 0) | move(0.3, y - 0.115, 0.98)
+hrany = union([_hrana(-4, 0.1), _hrana(-27, 0.0), _hrana(-50, -0.1)]) | mat("lak_hrana", color=(0.80, 0.54, 0.04), roughness=0.5)
+spicky = union([sphere(0.075, segs=20, rings=12, at=(-0.405, 0, -0.9)) | rot(0, a, 0) | move(0.3, y, 0.98) for (a, y) in [(-4, 0.1), (-27, 0.0), (-50, -0.1)]]) | mat("lak_spicka", color=(0.26, 0.16, 0.06), roughness=0.7)
+stopka = koncetina([(0.2, 0, 0.94), (0.34, 0, 1.0), (0.42, 0, 1.12)], 0.16, 0.085) | mat("lak_stopka", color=(0.56, 0.60, 0.10), roughness=0.6)

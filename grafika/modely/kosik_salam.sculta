@@ -1,0 +1,13 @@
+# Nakrojený salám, šířka 1,1, leží na z = 0, řez míří doleva dopředu
+_osa = [(0.42, 0.12, 0.3), (0.0, 0.0, 0.3), (-0.36, -0.12, 0.3)]
+telo = sweep(circle2d(0.27, segs=36), bezier(_osa, segs=10)) | mat("kuze_salam", color=(0.62, 0.10, 0.10), roughness=0.5)
+konec = oblo(0.42, 0.12, 0.3, 0.2, 0.26, 0.265, 32) | mat("kuze_salam", color=(0.62, 0.10, 0.10), roughness=0.5)
+uzel = koncetina([(0.58, 0.17, 0.3), (0.68, 0.2, 0.34), (0.74, 0.2, 0.44)], 0.06, 0.035) | mat("latka_provaz", color=(0.96, 0.88, 0.66), roughness=0.8)
+provazy = union([torus(0.275, 0.018, segs=34, rings=8) | rot(0, 90, 18) | move(x, x * 0.3 - 0.005, 0.3) for x in [0.28, 0.06, -0.16]]) | mat("latka_provaz", color=(0.96, 0.88, 0.66), roughness=0.8)
+def _rez(r, d) = cyl(r, d, segs=40, axis="x") | rot(0, 0, 18)
+rez = _rez(0.255, 0.03) | move(-0.375, -0.125, 0.3) | mat("lak_rez", color=(0.93, 0.32, 0.28), roughness=0.35)
+_tuky = [(0.0, 0.03), (0.12, 0.1), (-0.12, 0.09), (0.06, -0.12), (-0.09, -0.1), (0.17, -0.03), (-0.18, -0.02), (0.02, 0.17), (-0.02, -0.2)]
+tuk = union([cyl(0.034, 0.02, segs=14, axis="x", at=(-0.018, y, z)) for (y, z) in _tuky]) | rot(0, 0, 18) | move(-0.375, -0.125, 0.3) | mat("lak_tuk", color=(1.0, 0.90, 0.82), roughness=0.4)
+kolecko = cyl(0.26, 0.05, segs=40) | rot(12, -8, 0) | move(-0.5, -0.42, 0.07) | mat("lak_rez", color=(0.93, 0.32, 0.28), roughness=0.35)
+kraj = torus(0.258, 0.026, segs=40, rings=8) | rot(12, -8, 0) | move(-0.5, -0.42, 0.07) | mat("kuze_salam", color=(0.62, 0.10, 0.10), roughness=0.5)
+tuk_b = union([cyl(0.034, 0.064, segs=14, at=(y, z, 0)) for (y, z) in _tuky]) | rot(12, -8, 0) | move(-0.5, -0.42, 0.07) | mat("lak_tuk", color=(1.0, 0.90, 0.82), roughness=0.4)

@@ -1,0 +1,9 @@
+# Kostkovaná igelitová taška na všechno, šířka 1,15, výška 1,1, stojí na z = 0
+def _pytel(g) = box(1.1 + g, 0.5 + g, 0.74 + g) | bevel(all, 0.07, segs=3) | move(0, 0, 0.38)
+telo = _pytel(0) | mat("latka_taska", color=(0.94, 0.92, 0.88), roughness=0.75)
+svisle = union([box(0.09, 0.8, 1) | move(-0.45 + 0.225 * i, 0, 0.4) for i in range(5)]) | intersect(_pytel(0.016)) | mat("latka_modra", color=(0.16, 0.34, 0.80), roughness=0.75)
+vodorovne = union([box(1.4, 0.8, 0.075) | move(0, 0, 0.12 + 0.18 * i) for i in range(4)]) | intersect(_pytel(0.024)) | mat("latka_cervena", color=(0.86, 0.16, 0.22), roughness=0.75)
+zip = box(1.0, 0.07, 0.04, at=(0, 0, 0.765)) | mat("lak_zip", color=(0.14, 0.12, 0.18), roughness=0.4)
+ucha = union([koncetina([(-0.26, y * 0.15, 0.7), (-0.24, y * 0.12, 1.02), (0.24, y * 0.12, 1.02), (0.26, y * 0.15, 0.7)], 0.035, 0.035) for y in [-1, 1]]) | mat("latka_ucho", color=(0.16, 0.34, 0.80), roughness=0.75)
+jezdec = koncetina([(0.42, -0.02, 0.79), (0.47, -0.08, 0.78), (0.5, -0.12, 0.72)], 0.025, 0.03) | mat("kov_jezdec", color=(1.0, 0.82, 0.46), metallic=1, roughness=0.35)
+cedulka = box(0.24, 0.05, 0.34) | bevel(all, 0.03, segs=2) | rot(0, 12, 0) | move(-0.3, -0.3, 0.66) | mat("pole", color=(0.9, 0.9, 0.9), roughness=0.6)
