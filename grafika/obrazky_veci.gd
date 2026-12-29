@@ -44,6 +44,7 @@ const THINGS := {
 	"pas_ruka_0": ["paserak_ruka", 0.15, 0.05, 0], "pas_ruka_1": ["paserak_ruka", 0.15, 0.05, 1],
 	"ko_rohlik": ["kosik_rohlik", 0.15, 0.1], "ko_mleko": ["kosik_mleko", 0.35, 0.15], "ko_salam": ["kosik_salam", 0.35, 0.3],
 	"ko_papir": ["kosik_papir", 0.2, 0.35], "ko_energak": ["kosik_energak", 0.15, 0.15], "ko_banan": ["kosik_banan", 0.2, 0.05],
+	"koruna": ["automat_koruna", 0.25, 0.2],
 	"kapr_lov": ["kapr_ryba", -1.3, 0.12, {"kapr_ocas": Vector3(0, 0, -0.82)}],
 }
 
