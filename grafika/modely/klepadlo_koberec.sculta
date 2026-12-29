@@ -1,0 +1,8 @@
+# Peršan přehozený přes trubku. Počátek je v ose trubky, čelo visí do z = -3,1, líc v rovině y = -0,13. „pole“ je barva hráče
+def _pas(a, b, c) = [[(-a, y, z), (-a / 3, y - 0.012, z), (a / 3, y, z), (a, y - 0.012, z)] for (y, z) in [(-0.1 - c, b), (-0.1 - c, b * 0.66), (-0.1 - c, b * 0.33), (-0.1 - c, -0.02), (-0.07 - c, 0.08 + c), (0, 0.12 + c), (0.07 + c, 0.08 + c), (0.1 + c, -0.2), (0.1 + c, -1.2)]]
+lem = sheet(_pas(1.3, -3.1, 0.0), t=0.05) | mat("pole", color=(0.9, 0.5, 0.2), roughness=1)
+stred = sheet(_pas(1.12, -2.94, 0.018), t=0.05) | mat("vlna_koberec", color=(0.50, 0.08, 0.16), roughness=1)
+_y = -0.152
+ramecek = union([box(2.0, 0.02, 0.05, at=(0, _y, z)) for z in [-0.22, -2.8]] + [box(0.05, 0.02, 2.6, at=(k * 0.98, _y, -1.5)) for k in [-1, 1]] + [box(0.24, 0.02, 0.24) | rot(0, 45, 0) | move(k * 0.74, _y, z) for k in [-1, 1] for z in [-0.5, -1.5, -2.5]]) | mat("vlna_zlata", color=(0.93, 0.70, 0.30), roughness=1)
+kvety = union([cyl(0.09, 0.02, segs=20, axis="y", at=(k * 0.74, _y - 0.012, z)) for k in [-1, 1] for z in [-0.5, -1.5, -2.5]] + [cyl(0.05, 0.02, segs=14, axis="y", at=(-0.8 + 0.2 * i, _y, z)) for i in range(9) for z in [-0.32, -2.7]]) | mat("vlna_modra", color=(0.20, 0.42, 0.56), roughness=1)
+trasne = union([box(0.045, 0.03, 0.2, at=(-1.24 + 0.0954 * i, -0.115, -3.18)) for i in range(27)]) | mat("vlna_trasne", color=(0.95, 0.88, 0.72), roughness=1)
