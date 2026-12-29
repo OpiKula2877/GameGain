@@ -1,0 +1,6 @@
+# Matrace 2,1 x 1,1 x 0,3, spodek v z = 0. Látku latka_potah přebarví scéna
+_t = box(2.1, 1.1, 0.3) | bevel(all, 0.12, segs=4) | move(0, 0, 0.15)
+potah = _t | mat("latka_potah", color=(0.98, 0.94, 0.86), roughness=1)
+pruhy = box(2.112, 1.112, 0.312) | bevel(all, 0.12, segs=4) | intersect(union([box(0.15, 2, 1, at=(-0.72 + 0.36 * i, 0, 0)) for i in range(5)])) | move(0, 0, 0.15) | mat("latka_pruh", color=(0.24, 0.50, 0.84), roughness=1)
+lem = tube([(-0.96, -0.55, 0.27), (0.96, -0.55, 0.27), (1.05, -0.46, 0.27), (1.05, 0.46, 0.27), (0.96, 0.55, 0.27), (-0.96, 0.55, 0.27), (-1.05, 0.46, 0.27), (-1.05, -0.46, 0.27), (-0.96, -0.55, 0.27)], r=0.022) | mat("latka_lem", color=(0.94, 0.36, 0.32), roughness=1)
+knofliky = union([oblo(-0.54 + 0.36 * i, -0.26 + 0.52 * j, 0.3, 0.04, 0.04, 0.02, 14) for i in range(4) for j in range(2)]) | mat("latka_lem", color=(0.94, 0.36, 0.32), roughness=1)

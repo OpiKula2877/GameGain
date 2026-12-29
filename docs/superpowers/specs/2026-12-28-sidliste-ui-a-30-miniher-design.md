@@ -160,7 +160,7 @@ Prahy, které se od odhadu změnily podle simulace. Slušná dvojice v ní volí
 | 21 | **Řízky ve vzduchu** (`rizky`) | Tahem krájej letící jídlo, budíku se vyhni | Kuchyň, dvě prkýnka a kusy jídla všude | Víc bodů za 30 s |
 | 22 | **Motání** (`motani`) | Tři kroky: nasypat náklonem, zavinout obkreslením křivky, zalepit rovným tahem | Dva stoly a dva obří výtvory, porota z diváků | Vyšší součet přesnosti a rychlosti |
 | 23 | **Vozíky** (`voziky`) | Joystick řídí nákupní vozík | Parkoviště hypermarketu s mincemi, po nárazu mince vypadnou | Víc mincí za 40 s |
-| 24 | **Zábradlí** (`zabradli`) | Náklonem telefonu drž rovnováhu, vítr sílí | Dvě figurky na zábradlí střechy, dole hromada matrací | Kdo spadne později |
+| 24 | **Zábradlí** (`zabradli`) | Náklonem telefonu drž rovnováhu, vítr sílí | Dvě figurky na zábradlí střechy, dole hromada matrací | Kdo spadne později. Vítr je pro oba stejný, na plno zesílí za 40 s a po 50 s je konec. Po návratu telefonu na 1,8 s ztichne, než si telefon znovu najde rovinu (nejvýš 5× za zápas) |
 | 25 | **Babka v okně** (`babka_okno`) | Drž a plížíš se. Když se babka otočí, pusť | Noční dvůr, okno ve druhém patře, dvě figurky v křoví | První u vchodu, nebo dál v čase |
 
 ### C) Spolu: 5 her
