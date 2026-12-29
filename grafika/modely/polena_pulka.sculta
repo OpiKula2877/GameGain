@@ -1,0 +1,5 @@
+# Pravá půlka polena (x > 0), stojí na výšku, výška 1,1. Druhá půlka je tatáž otočená o půl otáčky
+_leva = box(2, 2, 3, at=(-1.0, 0, 0.5))
+kura = cyl(0.36, 1.1, segs=22, at=(0, 0, 0.55)) | cut(_leva) | mat("kura", color=(0.62, 0.44, 0.30), roughness=1)
+dren = cyl(0.325, 1.12, segs=36, at=(0, 0, 0.555)) | cut(box(2, 2, 3, at=(-1.004, 0, 0.5))) | mat("drevo_dren", color=(0.97, 0.76, 0.46), roughness=0.85)
+leta = union([torus(r, 0.01, segs=40, rings=6) | cut(box(2, 2, 2, at=(-1.0, 0, 0))) | move(0, 0, 1.115) for r in [0.1, 0.2]]) | mat("drevo_leta", color=(0.62, 0.38, 0.18), roughness=0.9)

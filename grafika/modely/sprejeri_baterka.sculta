@@ -1,0 +1,4 @@
+# Velká baterka hlídky, míří proti ose Y, délka 0,9
+telo = union([cyl(0.09, 0.6, segs=28, axis="y", at=(0, 0.25, 0)), cyl(0.17, 0.2, segs=32, axis="y", at=(0, -0.16, 0))]) | bevel(sharp, 0.02, segs=2) | mat("lak_baterka", color=(0.95, 0.72, 0.10), roughness=0.35)
+pasky = union([torus(r, 0.02, segs=28, rings=8) | rot(90, 0, 0) | move(0, y, 0) for (r, y) in [(0.09, 0.1), (0.09, 0.2), (0.09, 0.3), (0.17, -0.25)]]) | mat("guma_pasky", color=(0.08, 0.08, 0.10), roughness=0.7)
+sklo = cyl(0.15, 0.03, segs=32, axis="y", at=(0, -0.265, 0)) | mat("lampion_sklo", color=(1, 0.97, 0.85), roughness=0.3, emissive=(1.0, 0.92, 0.68))

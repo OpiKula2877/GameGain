@@ -1,0 +1,3 @@
+# Basketbalový míč, poloměr 0,3, střed v počátku
+mic = sphere(0.3, segs=48, rings=24) | mat("kuze_mic", color=(0.95, 0.42, 0.10), roughness=0.7)
+svy = union([torus(0.298, 0.011, segs=48, rings=8), torus(0.298, 0.011, segs=48, rings=8) | rot(90, 0, 0), torus(0.23, 0.011, segs=40, rings=8, at=(0, 0, 0.19)), torus(0.23, 0.011, segs=40, rings=8, at=(0, 0, -0.19))]) | mat("guma_svy", color=(0.08, 0.05, 0.05), roughness=0.7)

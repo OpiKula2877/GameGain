@@ -1,0 +1,5 @@
+# Šestiúhelníková dlaždice arény v oblacích, opsaný poloměr 0,76, vršek ve výšce 0, hroty na ose Y. Vršek dostává barvu ve hře
+def _sest(r) = [(r * cos((i + 0.5) * pi / 3), r * sin((i + 0.5) * pi / 3)) for i in range(6)]
+vrsek = extrude2d(_sest(0.66), -0.1, 0.0) | bevel(sharp, 0.02, segs=2) | mat("pole", color=(1, 1, 1), roughness=0.7)
+lem = extrude2d(_sest(0.75), -0.24, -0.03) | bevel(sharp, 0.03, segs=2) | mat("kov_zlato", color=(1.0, 0.72, 0.24), metallic=1, roughness=0.35)
+spodek = cone(0.62, 0.16, 0.5, segs=6) | rot(180, 0, 30) | move(0, 0, -0.44) | mat("skala_spodek", color=(0.46, 0.53, 0.66), roughness=0.95)

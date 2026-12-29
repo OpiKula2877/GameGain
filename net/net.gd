@@ -11,7 +11,7 @@ signal connected
 signal disconnected
 
 const GAME_PORT := 47810
-const PROTO := 2
+const PROTO := 3
 const RETRY_SECONDS := 1.0
 
 ## Port, na kterém se hraje. Zkoušky přes testy/play.gd si ho mění, aby jich běželo víc naráz.

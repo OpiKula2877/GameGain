@@ -1,0 +1,8 @@
+# Zlatá koruna, výška 0,8
+_kruh = cyl(0.5, 0.3, segs=48, at=(0, 0, 0.17)) | cut(cyl(0.43, 1, segs=48, at=(0, 0, 0.3)))
+hroty = union([cone(0.19, 0.03, 0.52, segs=20, at=(0.42 * cos(1.0472 * i + 0.5236), 0.42 * sin(1.0472 * i + 0.5236), 0.5)) for i in range(6)]) | mat("lak_zlato", color=(1.0, 0.72, 0.12), roughness=0.25)
+kruh = _kruh | mat("lak_zlato", color=(1.0, 0.72, 0.12), roughness=0.25)
+lemy = union([torus(0.49, 0.05, segs=48, rings=12, at=(0, 0, z)) for z in [0.05, 0.31]]) | mat("lak_zlato_tmave", color=(0.92, 0.50, 0.06), roughness=0.3)
+kulicky = union([oblo(0.42 * cos(1.0472 * i + 0.5236), 0.42 * sin(1.0472 * i + 0.5236), 0.79, 0.075, 0.075, 0.075, 20) for i in range(6)]) | mat("lak_rubin", color=(0.90, 0.08, 0.20), roughness=0.15)
+kameny = union([oblo(0.5 * cos(1.0472 * i + 0.5236), 0.5 * sin(1.0472 * i + 0.5236), 0.18, 0.07, 0.07, 0.07, 18) for i in range(6)]) | mat("lak_safir", color=(0.10, 0.40, 0.95), roughness=0.15)
+cepice = oblo(0, 0, 0.3, 0.42, 0.42, 0.3, 36) | mat("latka_cepice", color=(0.70, 0.08, 0.24), roughness=0.95)

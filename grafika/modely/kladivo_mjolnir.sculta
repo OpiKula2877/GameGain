@@ -1,0 +1,7 @@
+# Vrhací kladivo, konec rukojeti v počátku, hlavice nahoře ve výšce 1. Pás na hlavici má barvu hráče
+hlavice = box(0.78, 0.4, 0.42, at=(0, 0, 1.0)) | bevel(all, 0.08, segs=3) | mat("kov_ocel", color=(0.70, 0.77, 0.88), metallic=1, roughness=0.3)
+cela = union([box(0.12, 0.46, 0.48, at=(k * 0.36, 0, 1.0)) | bevel(all, 0.04, segs=2) for k in [-1, 1]]) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)
+pas = box(0.26, 0.44, 0.46, at=(0, 0, 1.0)) | bevel(all, 0.03, segs=2) | mat("pole", color=(1, 1, 1), roughness=0.6)
+drik = cyl(0.065, 0.8, segs=18, at=(0, 0, 0.42)) | mat("kuze_drik", color=(0.50, 0.22, 0.12), roughness=0.7)
+omotky = union([torus(0.068, 0.02, segs=20, rings=8, at=(0, 0, 0.16 + 0.13 * i)) for i in range(5)]) | mat("latka_provaz", color=(0.90, 0.74, 0.44), roughness=0.9)
+poutko = torus(0.1, 0.03, segs=24, rings=10) | rot(90, 0, 0) | move(0, 0, -0.06) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.3)

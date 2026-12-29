@@ -1,0 +1,4 @@
+# Sekera ostřím dolů, ostří je v počátku, topůrko míří dozadu a nahoru (osa +Y)
+hlava = extrude2d([(-0.42, 0.0), (0.42, 0.0), (0.36, 0.14), (0.2, 0.36), (0.2, 0.62), (-0.2, 0.62), (-0.2, 0.36), (-0.36, 0.14)], -0.1, 0.1, plane="yz") | cut(box(1, 2, 1) | rot(0, 14, 0) | move(0.56, 0, 0.12)) | cut(box(1, 2, 1) | rot(0, -14, 0) | move(-0.56, 0, 0.12)) | bevel(sharp, 0.008, segs=1) | mat("kov_ostri", color=(0.80, 0.82, 0.90), metallic=1, roughness=0.3)
+natrh = box(0.215, 0.44, 0.26, at=(0, 0, 0.5)) | bevel(all, 0.025, segs=2) | mat("lak_cervena", color=(0.86, 0.13, 0.12), roughness=0.35)
+topurko = koncetina([(0, -0.24, 0.5), (0, 0.5, 0.56), (0, 1.2, 0.5), (0, 1.95, 0.68)], 0.075, 0.09) | mat("drevo_topurko", color=(0.90, 0.62, 0.32), roughness=0.7)

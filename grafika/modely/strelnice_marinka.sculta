@@ -1,0 +1,13 @@
+# Pouťová maringotka se střelnicí, líc proti ose Y. Otvor x −6 až 6, z 0,9 až 5,5, zadní stěna y = 1,6
+zadek = box(12.6, 0.2, 5.6, at=(0, 1.7, 2.8)) | mat("drevo_zadek", color=(0.16, 0.30, 0.42), roughness=0.9)
+boky = union([box(0.5, 2.6, 6.0, at=(k * 6.25, 0.5, 3.0)) | bevel(all, 0.05, segs=2) for k in [-1, 1]]) | mat("lak_cervena", color=(0.80, 0.11, 0.14), roughness=0.5)
+podlaha = box(12.4, 2.6, 0.9, at=(0, 0.5, 0.45)) | mat("drevo_podlaha", color=(0.46, 0.28, 0.16), roughness=0.9)
+pult = box(13.0, 0.5, 0.2, at=(0, -0.85, 1.0)) | bevel(all, 0.05, segs=3) | mat("lak_pult", color=(1.0, 0.80, 0.24), roughness=0.4)
+_pruh = 13.0 / 13
+plachta_a = union([extrude2d([(-1.55, 5.45), (-1.62, 5.52), (0.4, 6.5), (0.4, 6.4)], -6.5 + _pruh * i, -6.5 + _pruh * (i + 1), plane="yz") for i in range(0, 13, 2)] + [cyl(_pruh / 2, 0.07, segs=28, axis="y", at=(-6.5 + _pruh * (i + 0.5), -1.57, 5.45)) for i in range(0, 13, 2)]) | mat("latka_cervena", color=(0.90, 0.13, 0.15), roughness=0.8)
+plachta_b = union([extrude2d([(-1.55, 5.45), (-1.62, 5.52), (0.4, 6.5), (0.4, 6.4)], -6.5 + _pruh * i, -6.5 + _pruh * (i + 1), plane="yz") for i in range(1, 13, 2)] + [cyl(_pruh / 2, 0.07, segs=28, axis="y", at=(-6.5 + _pruh * (i + 0.5), -1.57, 5.45)) for i in range(1, 13, 2)]) | mat("latka_bila", color=(1.0, 0.95, 0.84), roughness=0.8)
+predek = box(12.6, 0.12, 0.8, at=(0, -0.72, 0.5)) | mat("lak_modra", color=(0.10, 0.44, 0.56), roughness=0.5)
+hvezdy = union([oblo(-5.6 + 1.4 * i, -0.8, 0.5, 0.2, 0.05, 0.2, 5) for i in range(9)]) | mat("lak_zluta", color=(1.0, 0.80, 0.20), roughness=0.4)
+police = box(11.8, 0.5, 0.12, at=(0, 1.2, 3.95)) | bevel(all, 0.02, segs=1) | mat("drevo_police", color=(0.86, 0.60, 0.32), roughness=0.8)
+vlny = union([extrude2d([(-5.98, z - 0.35)] + [(-5.98 + 0.26 * i, z + (0.16 if i % 2 == 0 else -0.02)) for i in range(47)] + [(5.98, z - 0.35)], -0.04, 0.04, plane="xz") | move(0, y, 0) for (z, y) in [(1.42, 0.0), (2.62, 0.6)]]) | mat("lak_vlna", color=(0.16, 0.62, 0.82), roughness=0.3)
+zarovky = union([sphere(0.1, segs=18, rings=10, at=(-6.24 * k, -0.84, 1.4 + 0.55 * i)) for k in [-1, 1] for i in range(8)]) | mat("lampion_zarovka", color=(1.0, 0.84, 0.44), roughness=0.3, emissive=(1.0, 0.72, 0.28))

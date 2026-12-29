@@ -1,0 +1,5 @@
+# Velké klepadlo na dvoře, trubka 3,2 široká ve výšce 3,9, čelo proti ose Y. Koberec se věší zvlášť
+trubky = union([tube([(k * 1.55, 0, -0.05), (k * 1.55, 0, 3.9)], r=0.085) for k in [-1, 1]] + [tube([(-1.75, 0, 3.9), (1.75, 0, 3.9)], r=0.085)] + [tube([(k * 1.55, 0.95, -0.03), (k * 1.55, 0, 1.5)], r=0.06) for k in [-1, 1]]) | mat("lak_klepadlo", color=(0.26, 0.56, 0.40), roughness=0.5)
+kulicky = union([oblo(k * 1.8, 0, 3.9, 0.13, 0.13, 0.13, 24) for k in [-1, 1]]) | mat("lak_kulicka", color=(0.98, 0.74, 0.16), roughness=0.35)
+patky = union([cyl(0.28, 0.14, segs=28, at=(k * 1.55, y, 0.05)) for k in [-1, 1] for y in [0, 0.95]]) | bevel(sharp, 0.03, segs=2) | mat("beton_patka", color=(0.62, 0.60, 0.62), roughness=0.95)
+rez = union([oblo(k * 1.55, -0.03, z, 0.088, 0.075, 0.14, 16) for (k, z) in [(-1, 0.5), (1, 1.9), (-1, 2.8), (1, 0.35)]]) | mat("omitka_rez", color=(0.52, 0.24, 0.12), roughness=0.95)

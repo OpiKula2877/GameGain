@@ -1,0 +1,7 @@
+# Zeď garáží na sprejování: 13 široká, 5,2 vysoká, líc v rovině y = 0. Omítnutá plocha pro obrázek je 8 x 5 (z od 0,1)
+zed = box(13, 0.5, 5.2, at=(0, 0.27, 2.6)) | mat("cihly_zed", color=(0.60, 0.34, 0.30), roughness=0.95)
+plocha = box(8.1, 0.06, 4.9, at=(0, 0.0, 2.55)) | bevel(sharp, 0.02, segs=1) | mat("omitka_plocha", color=(0.80, 0.78, 0.76), roughness=0.95)
+rimsa = box(13.3, 0.9, 0.2, at=(0, 0.2, 5.3)) | bevel(sharp, 0.04, segs=2) | mat("beton_rimsa", color=(0.44, 0.42, 0.50), roughness=0.95)
+sokl = box(13.1, 0.14, 0.12, at=(0, 0, 0.05)) | mat("beton_rimsa", color=(0.44, 0.42, 0.50), roughness=0.95)
+okap = union([cyl(0.09, 5.2, segs=18, at=(k * 5.0, -0.1, 2.6)) for k in [-1, 1]]) | mat("kov_okap", color=(0.55, 0.57, 0.66), metallic=1, roughness=0.5)
+mriz = union([box(1.1, 0.08, 0.7, at=(k * 5.9, -0.02, 3.9)) for k in [-1, 1]] + [box(1.0, 0.05, 0.05, at=(k * 5.9, -0.07, 3.66 + 0.12 * i)) for k in [-1, 1] for i in range(5)]) | mat("kov_mriz", color=(0.36, 0.38, 0.46), metallic=1, roughness=0.5)

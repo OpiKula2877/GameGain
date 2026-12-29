@@ -1,0 +1,6 @@
+# Plechovka od fazolí, výška 0,7, počátek uprostřed dna
+plech = cyl(0.24, 0.68, segs=36, at=(0, 0, 0.35)) | bevel(sharp, 0.02, segs=2) | mat("kov_plech", color=(0.82, 0.83, 0.90), metallic=1, roughness=0.3)
+okraje = union([torus(0.24, 0.022, segs=36, rings=8) | move(0, 0, z) for z in [0.03, 0.67]]) | mat("kov_plech", color=(0.82, 0.83, 0.90), metallic=1, roughness=0.3)
+etiketa = cyl(0.247, 0.44, segs=36, at=(0, 0, 0.35)) | mat("lak_etiketa", color=(0.92, 0.20, 0.14), roughness=0.5)
+fazole = oblo(0, -0.235, 0.35, 0.14, 0.03, 0.14, 28) | mat("lak_terc", color=(1.0, 0.95, 0.84), roughness=0.5)
+stred = oblo(0, -0.255, 0.35, 0.065, 0.025, 0.065, 24) | mat("lak_stred", color=(0.12, 0.10, 0.14), roughness=0.5)

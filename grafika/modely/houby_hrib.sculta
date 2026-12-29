@@ -1,0 +1,5 @@
+# Poctivý hřib do košíku, výška asi 0,9
+_noha = [(0.255 - 0.1 * (t / 12) ** 1.6 + 0.045 * sin(3.14159 * min(1, t / 6)), 0.62 * t / 12) for t in range(13)]
+noha = revolve([(0, 0)] + _noha + [(0, 0.62)], segs=40) | smooth(60) | mat("plet_noha", color=(0.96, 0.89, 0.72), roughness=0.7)
+klobouk = revolve([(0, 0.54)] + [(0.46 * cos(0.0174533 * a), 0.6 + (0.31 if a > 0 else 0.09) * sin(0.0174533 * a)) for a in range(-50, 90, 10)] + [(0, 0.91)], segs=48) | smooth(60) | mat("kuze_klobouk", color=(0.62, 0.30, 0.11), roughness=0.4)
+rourky = oblo(0, 0, 0.53, 0.37, 0.37, 0.05, 40) | mat("omitka_rourky", color=(0.93, 0.80, 0.42), roughness=0.8)

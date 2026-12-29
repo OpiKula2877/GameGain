@@ -1,0 +1,12 @@
+# Jedno patro paneláku v řezu: 11 široké, 3 vysoké, podlaha v z = 0, otevřené proti ose Y. Šachta uprostřed je 2,2 široká.
+# Tapetu pokojů, díl „pole“, přebarvuje hra
+deska = union([box(4.4, 2.6, 0.24, at=(k * 3.3, 0, -0.12)) for k in [-1, 1]]) | mat("beton_deska", color=(0.62, 0.60, 0.66), roughness=0.95)
+podlaha = union([box(4.1, 2.4, 0.03, at=(k * 3.3, 0, 0.015)) for k in [-1, 1]]) | mat("drevo_podlaha", color=(0.62, 0.38, 0.22), roughness=0.7)
+tapeta = union([box(4.2, 0.1, 2.76, at=(k * 3.3, 1.25, 1.38)) for k in [-1, 1]]) | mat("pole", color=(0.7, 0.6, 0.4), roughness=0.9)
+lista = union([box(4.2, 0.05, 0.16, at=(k * 3.3, 1.18, 0.1)) for k in [-1, 1]]) | mat("drevo_lista", color=(0.92, 0.86, 0.74), roughness=0.6)
+pricky = union([box(0.2, 2.6, 2.76, at=(k * 5.45, 0, 1.38)) for k in [-1, 1]] + [box(0.18, 1.5, 2.76, at=(k * 1.2, 0.5, 1.38)) for k in [-1, 1]]) | mat("beton_stena", color=(0.72, 0.70, 0.76), roughness=0.95)
+hrany = union([box(0.2, 0.12, 0.24, at=(k * 1.2, -1.26, -0.12)) for k in [-1, 1]]) | mat("lak_hrana", color=(1.0, 0.78, 0.10), roughness=0.5)
+sachta = box(2.24, 0.1, 3.0, at=(0, 1.25, 1.38)) | mat("cihly_sachta", color=(0.42, 0.34, 0.38), roughness=0.95)
+kolejnice = union([box(0.09, 0.1, 3.0, at=(k * 0.98, 1.0, 1.38)) for k in [-1, 1]]) | mat("kov_kolej", color=(0.55, 0.56, 0.64), metallic=1, roughness=0.4)
+zarovka = union([oblo(k * 3.3, 0, 2.42, 0.13, 0.13, 0.15, 20) for k in [-1, 1]]) | mat("lampion_zarovka", color=(1, 0.88, 0.6), roughness=0.4, emissive=(1.0, 0.72, 0.35))
+snura = union([cyl(0.02, 0.24, segs=8, at=(k * 3.3, 0, 2.66)) for k in [-1, 1]]) | mat("guma_snura", color=(0.08, 0.08, 0.1), roughness=0.8)

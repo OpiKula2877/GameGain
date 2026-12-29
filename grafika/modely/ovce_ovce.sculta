@@ -1,0 +1,10 @@
+# Ovce, hlavou proti ose Y, výška asi 1. Vlna se přebarvuje jako vlna_rouno
+_boule = [(0, 0.2, 0.55, 0.36), (0.2, 0.0, 0.58, 0.24), (-0.2, 0.0, 0.58, 0.24), (0.22, 0.34, 0.56, 0.24), (-0.22, 0.34, 0.56, 0.24), (0, 0.5, 0.58, 0.25), (0, 0.06, 0.78, 0.23), (0.1, 0.32, 0.8, 0.22), (-0.12, 0.3, 0.78, 0.22), (0.16, 0.18, 0.4, 0.22), (-0.16, 0.18, 0.4, 0.22), (0, -0.12, 0.6, 0.23)]
+rouno = union([sphere(b[3], segs=26, rings=14, at=(b[0], b[1], b[2])) for b in _boule]) | mat("vlna_rouno", color=(0.98, 0.95, 0.88), roughness=1)
+cepice = union([sphere(r, segs=22, rings=12, at=(x, y, z)) for (x, y, z, r) in [(0, -0.32, 0.98, 0.13), (0.1, -0.28, 0.95, 0.1), (-0.1, -0.28, 0.95, 0.1)]]) | mat("vlna_rouno", color=(0.98, 0.95, 0.88), roughness=1)
+hlava = oblo(0, -0.42, 0.78, 0.16, 0.22, 0.2, 36) | mat("kuze_hlava", color=(0.24, 0.18, 0.19), roughness=0.6)
+usi = union([oblo(0, 0, 0, 0.14, 0.045, 0.065, 24) | rot(0, k * 20, 0) | move(k * 0.25, -0.34, 0.84) for k in [-1, 1]]) | mat("kuze_hlava", color=(0.24, 0.18, 0.19), roughness=0.6)
+nohy = union([cyl(0.055, 0.34, segs=20, at=(kx * 0.17, y, 0.17)) for kx in [-1, 1] for y in [0.0, 0.4]]) | mat("kuze_hlava", color=(0.24, 0.18, 0.19), roughness=0.6)
+bile = oci(0.085, -0.57, 0.86, 0.062)
+zornice = zorna(0.085, -0.57, 0.86, 0.062)
+ocas = sphere(0.1, segs=20, rings=10, at=(0, 0.76, 0.62)) | mat("vlna_rouno", color=(0.98, 0.95, 0.88), roughness=1)
