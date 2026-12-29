@@ -1,7 +1,7 @@
 extends TestCase
 
 const Logic := preload("res://minihry/ufo/logic.gd")
-const Bot := preload("res://testy/bot_ufo.gd")
+const Bot := preload("res://minihry/ufo/bot.gd")
 const DT := 1.0 / 30.0
 
 var g: Logic
@@ -317,14 +317,16 @@ func _match(seed: int, skills: Array) -> Dictionary:
 	_new(seed)
 	var random := RandomNumberGenerator.new()
 	random.seed = seed + 500
-	var bots := [Bot.new(0, skills[0], random), Bot.new(1, skills[1], random)]
+	var bots := [Bot.new(0, skills[0]), Bot.new(1, skills[1])]
+	for b: MinigameBot in bots:
+		b._rng = random
 	var step := 0
 	while g.result().is_empty():
 		step += 1
 		if step % 2 == 0:
 			var v := _pc()
 			for p in 2:
-				g.handle_input(p, bots[p].act(v, DT * 2.0))
+				g.handle_input(p, bots[p].play(v, DT * 2.0))
 		g.tick(DT)
 	return {winner = g.result().winner, scores = g._rounds.scores, lost = g._lost, stabbed = g._stabbed}
 

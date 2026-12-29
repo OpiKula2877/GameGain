@@ -1,32 +1,23 @@
-extends RefCounted
+extends MinigameBot
 ## Simulovaný hráč Petard. Hraje z pohledu PC jako člověk před televizí. Dovednost 0 až 1 určuje,
 ## jak rychle reaguje a jak často si zkontroluje, že má kam utéct.
 
 const Cellar := preload("res://minihry/petardy/cellar.gd")
 
-var me := 0
-var skill := 0.6
-var rng: RandomNumberGenerator
 var _wait := 0.0
 var _path: Array[Vector2i] = []
 var _v := {}
 
 
-func _init(player: int, how_good: float, random: RandomNumberGenerator) -> void:
-	me = player
-	skill = how_good
-	rng = random
-
-
 ## Vrátí vstupy pro tenhle okamžik.
-func act(view: Dictionary, delta: float) -> Array[Dictionary]:
+func play(view: Dictionary, delta: float) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	_wait -= delta
 	if view.phase != "hra":
 		return out
 	_v = view
 	if _wait <= 0.0:
-		_wait = lerpf(0.42, 0.08, skill) * rng.randf_range(0.7, 1.3)
+		_wait = lerpf(0.42, 0.08, _skill) * _rng.randf_range(0.7, 1.3)
 		if _think():
 			out.append({put = true})
 	out.append(_steer())
@@ -93,7 +84,7 @@ func _think() -> bool:
 	var here := _cell()
 	if not _calm(here, danger):
 		# Slabší hráč si nebezpečí občas nevšimne.
-		if rng.randf() < 0.35 + 0.65 * skill:
+		if _rng.randf() < 0.35 + 0.65 * _skill:
 			var refuge: Variant = _nearest(from, func(c: Vector2i) -> bool: return _calm(c, danger))
 			if refuge != null:
 				_go(from, refuge)
@@ -109,7 +100,7 @@ func _think() -> bool:
 		return true
 	var calm := func(c: Vector2i) -> bool: return _calm(c, danger)
 	var goal: Variant = _nearest(from, func(c: Vector2i) -> bool: return calm.call(c) and _v.drops.has(c))
-	if goal == null or rng.randf() < 0.1:
+	if goal == null or _rng.randf() < 0.1:
 		goal = _nearest(from, func(c: Vector2i) -> bool: return calm.call(c) and _worth(c, rival))
 	if goal != null:
 		_go(from, goal)
@@ -140,7 +131,7 @@ func _worth(cell: Vector2i, rival: Vector2i) -> bool:
 func _can_flee(cell: Vector2i, danger: Dictionary) -> bool:
 	if _v.charge_of[me] < 1.0:
 		return false
-	if rng.randf() > 0.55 + 0.45 * skill:
+	if _rng.randf() > 0.55 + 0.45 * _skill:
 		return true
 	var mine := danger.duplicate()
 	for c: Vector2i in _flames(cell):
@@ -159,5 +150,17 @@ func _steer() -> Dictionary:
 		_wait = 0.0
 		return {x = 0.0, y = 0.0, live = true}
 	var way := (Vector2(_path[0]) - pos).normalized()
-	way = way.rotated(rng.randfn() * 0.35 * (1.0 - skill))
+	way = way.rotated(_rng.randfn() * 0.35 * (1.0 - _skill))
 	return {x = way.x, y = way.y, live = true}
+
+
+## Pro hru jednoho: kdy se petarda nabije, ví telefon, ostatní je na PC.
+func act(phone: Dictionary, pc: Dictionary) -> Array:
+	var v := pc.duplicate()
+	v.charge_of = [0.0, 0.0]
+	v.charge_of[me] = phone.get("charge", 0.0)
+	return play(v, pace())
+
+
+func pace() -> float:
+	return 0.05

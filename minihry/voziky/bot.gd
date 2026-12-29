@@ -1,22 +1,17 @@
 class_name VozikyBot
-extends RefCounted
+extends MinigameBot
 ## Robot na Vozíky pro měření vyváženosti a pro snímky. skill 0 až 1 je postřeh, přesnost a rozvaha.
 
 const Logic := preload("res://minihry/voziky/logic.gd")
 
-var me: int
 
-var _skill: float
-var _rng := RandomNumberGenerator.new()
 var _late: Array[Dictionary] = []
 var _wait := 0.0
 var _error := Vector2.ZERO
 
 
-func _init(player: int, skill: float, seed: int) -> void:
-	me = player
-	_skill = skill
-	_rng.seed = seed * 17 + 3
+func _init(player := 0, skill := 0.6, seed := 0) -> void:
+	super(player, skill, seed * 17 + 3)
 
 
 ## Vstup podle toho, co robot viděl před chvílí. Prázdný slovník = beze změny.
@@ -79,3 +74,18 @@ func _around(at: Vector2, way: Vector2, _v: Dictionary) -> Vector2:
 		if ahead > 0.0 and ahead < 2.4 and absf(aside) < 1.2:
 			return way.rotated((0.75 if aside > 0.0 else -0.75) * _skill)
 	return way
+
+
+## Pro hru jednoho: páka jde zvlášť od nárazu, jako z telefonu.
+func act(_phone: Dictionary, pc: Dictionary) -> Array:
+	var data := play(pc, pace())
+	if data.is_empty():
+		return []
+	var out := [{x = data.x, y = data.y, live = true}]
+	if data.has("push"):
+		out.append({push = true})
+	return out
+
+
+func pace() -> float:
+	return 0.05

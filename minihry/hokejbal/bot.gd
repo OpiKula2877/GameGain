@@ -1,25 +1,16 @@
 class_name HokejbalBot
-extends RefCounted
+extends MinigameBot
 ## Robot na hokejbal pro měření vyváženosti a pro snímky. skill 0 až 1 je přesnost, postřeh a rozvaha.
 
 const HALF := HokejbalRink.HALF
 
-var me: int
 
-var _skill: float
-var _rng := RandomNumberGenerator.new()
 var _hold := 0.0
 var _holding := false
 var _aim := 0.0
 ## Horší hráč reaguje na starší obraz.
 var _late: Array[Dictionary] = []
 var _wobble := Vector2.ZERO
-
-
-func _init(player: int, skill: float, seed: int) -> void:
-	me = player
-	_skill = skill
-	_rng.seed = seed
 
 
 ## Volá se 10× za sekundu, vrátí vstupy k odeslání.
@@ -83,3 +74,8 @@ func _chase(v: Dictionary) -> Array:
 func _go(way: Vector2) -> Dictionary:
 	var to := (way.normalized() + _wobble).limit_length(1.0)
 	return {x = to.x, y = to.y, live = true}
+
+
+## Pro hru jednoho: robot kouká na společnou obrazovku.
+func act(_phone: Dictionary, pc: Dictionary) -> Array:
+	return play(pc)

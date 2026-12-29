@@ -1,23 +1,22 @@
 class_name RozvozPair
-extends RefCounted
+extends MinigameBot
 ## Simulovaná dvojice na skútru, každý má vlastní postřeh. skill 0 až 1, záporný mačká naslepo.
 
-var _skill: float
-var _rng := RandomNumberGenerator.new()
 var _late: Array[Dictionary] = []
 var _wait := [0.0, 0.0]
 var _error := 0.0
 var _hurry := 1.0
+## Hraje jen za sebe, druhý na skútru je člověk.
+var _alone := false
 
 
-func _init(skill: float, seed: int) -> void:
-	_skill = skill
-	_rng.seed = seed * 31 + 7
+func _init(player := 0, skill := 0.6, seed := 0) -> void:
+	super(player, skill, seed * 31 + 7)
 
 
 ## Vstup hráče p podle toho, co dvojice viděla před chvílí. Prázdný slovník = beze změny.
 func play(p: int, now: Dictionary, route: RozvozRoute, delta: float) -> Dictionary:
-	if p == 0:
+	if p == 0 or _alone:
 		_late.append({phase = now.phase, driver = now.driver, along = now.along, side = now.side, angle = now.angle,
 				speed = now.speed, cars = now.cars, holes = now.holes, walkers = now.walkers})
 		if _late.size() > 1 + roundi((0.12 + 0.3 * (1.0 - maxf(0.0, _skill))) / delta):
@@ -76,3 +75,18 @@ func _speed(v: Dictionary, route: RozvozRoute) -> float:
 		if h.s > v.along and h.s < v.along + 5.0 and absf(h.side - v.side) < 1.3:
 			return 5.5
 	return 12.0
+
+
+## Pro hru jednoho: jen vlastní polovina skútru.
+func act(_phone: Dictionary, pc: Dictionary) -> Array:
+	_alone = true
+	var data := play(me, pc, pc.route, pace())
+	if data.is_empty():
+		return []
+	if data.has("x"):
+		return [{x = data.x, live = true}] + ([{horn = true}] if data.horn else [])
+	return [{gas = data.gas, brake = data.brake}]
+
+
+func pace() -> float:
+	return 0.05

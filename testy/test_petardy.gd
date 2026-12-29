@@ -3,7 +3,7 @@ extends TestCase
 const Logic := preload("res://minihry/petardy/logic.gd")
 const Cellar := preload("res://minihry/petardy/cellar.gd")
 const Walker := preload("res://minihry/petardy/walker.gd")
-const Bot := preload("res://testy/bot_petardy.gd")
+const Bot := preload("res://minihry/petardy/bot.gd")
 const DT := 1.0 / 30.0
 
 var g: Logic
@@ -339,7 +339,9 @@ func _match(seed: int, skills: Array) -> Dictionary:
 	_new(seed)
 	var random := RandomNumberGenerator.new()
 	random.seed = seed + 1000
-	var bots := [Bot.new(0, skills[0], random), Bot.new(1, skills[1], random)]
+	var bots := [Bot.new(0, skills[0]), Bot.new(1, skills[1])]
+	for b: MinigameBot in bots:
+		b._rng = random
 	var time := 0.0
 	var first := -1.0
 	var step := 0
@@ -349,7 +351,7 @@ func _match(seed: int, skills: Array) -> Dictionary:
 			var v := _pc()
 			v.charge_of = [g._charge(0), g._charge(1)]
 			for p in 2:
-				for data: Dictionary in bots[p].act(v, DT * 2.0):
+				for data: Dictionary in bots[p].play(v, DT * 2.0):
 					g.handle_input(p, data)
 		g.tick(DT)
 		if g._rounds.playing():

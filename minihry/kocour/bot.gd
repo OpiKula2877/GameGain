@@ -1,14 +1,11 @@
 class_name KocourBot
-extends RefCounted
+extends MinigameBot
 ## Robot pro měření vyváženosti a pro snímky. skill 0 až 1 je postřeh, přesnost a rozvaha.
 ## Jako kocour ví jen to, co je na obrazovce PC, jako myš se řídí plánkem na telefonu.
 
 static var _navs := {}
 
-var me: int
 
-var _skill: float
-var _rng := RandomNumberGenerator.new()
 var _late: Array = []
 var _goal := Vector2.INF
 var _goal_age := 0.0
@@ -18,10 +15,8 @@ var _last_seen := Vector2.ZERO
 var _wobble := 0.0
 
 
-func _init(player: int, skill: float, seed: int) -> void:
-	me = player
-	_skill = skill
-	_rng.seed = seed
+func _init(player := 0, skill := 0.6, seed := 0) -> void:
+	super(player, skill, seed)
 	for role in ["kocour", "mys"]:
 		if not _navs.has(role):
 			_navs[role] = KocourFlat.nav(role)
@@ -145,3 +140,8 @@ func _listen(v: Dictionary) -> void:
 			if _rng.randf() < _skill * 0.4:
 				_goal = c.pos
 				_goal_age = 0.0
+
+
+## Pro hru jednoho.
+func act(phone: Dictionary, pc: Dictionary) -> Array:
+	return play(pc, phone)

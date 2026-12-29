@@ -17,7 +17,7 @@ for f in testy/test_*.gd; do
 	case " $SLOW " in *" $name "*) continue ;; esac
 	case "$name" in
 		case.gd) ;;
-		fuzz.gd|registry.gd|scena.gd) for i in $(seq 0 $((PARTS - 1))); do echo "$name --dil=$i/$PARTS"; done ;;
+		fuzz.gd|registry.gd|scena.gd|boti.gd) for i in $(seq 0 $((PARTS - 1))); do echo "$name --dil=$i/$PARTS"; done ;;
 		*) echo "$name" ;;
 	esac
 done

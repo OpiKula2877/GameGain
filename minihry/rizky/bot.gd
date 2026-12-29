@@ -1,5 +1,5 @@
 class_name RizkyBot
-extends RefCounted
+extends MinigameBot
 ## Robot na řízky pro měření vyváženosti a pro snímky. skill 0 až 1 je rychlost a přesnost tahu.
 ## Vidí jen to, co telefon, a tah dorazí po síti s vlastním zpožděním.
 
@@ -9,19 +9,10 @@ const STEP := 1.0 / 30.0
 const NEAR := 0.1
 const NEAR_ALARM := 0.07
 
-var me: int
 var delay := 0.05
 
-var _skill: float
-var _rng := RandomNumberGenerator.new()
 var _rest := 0.0
 var _on_the_way: Array[Dictionary] = []
-
-
-func _init(player: int, skill: float, seed: int) -> void:
-	me = player
-	_skill = skill
-	_rng.seed = seed
 
 
 ## Volá se s každým krokem, vrátí tahy, které právě dorazily.
@@ -66,6 +57,15 @@ static func _on_line(flying: Array, a: Vector2, b: Vector2) -> Array:
 		var at := Logic.place(f)
 		return Geometry2D.get_closest_point_to_segment(at, a, b).distance_to(at) < (NEAR_ALARM if f.kind == "budik" else NEAR)
 	).map(func(f: Dictionary) -> int: return f.id)
+
+
+## Pro hru jednoho: krájí se na telefonu.
+func act(phone: Dictionary, _pc: Dictionary) -> Array:
+	return play(phone)
+
+
+func pace() -> float:
+	return STEP
 
 
 # --- Měření ---

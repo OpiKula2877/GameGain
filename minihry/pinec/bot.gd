@@ -1,17 +1,14 @@
 class_name PinecBot
-extends RefCounted
+extends MinigameBot
 ## Robot na betonový pinec pro měření vyváženosti a pro snímky. skill 0 až 1 je postřeh, odhad a klid ruky.
 ## Kouká na starší obraz a jeho prst dorazí po síti s vlastním zpožděním.
 
 const Logic := preload("res://minihry/pinec/logic.gd")
 const STEP := 1.0 / 30.0
 
-var me: int
 ## Zpoždění sítě v sekundách.
 var delay := 0.05
 
-var _skill: float
-var _rng := RandomNumberGenerator.new()
 var _seen: Array[Dictionary] = []
 var _on_the_way: Array[Dictionary] = []
 var _finger := 0.0
@@ -24,10 +21,8 @@ var _clock := 0.0
 var _serve_way := 0.0
 
 
-func _init(player: int, skill: float, seed: int) -> void:
-	me = player
-	_skill = skill
-	_rng.seed = seed
+func _init(player := 0, skill := 0.6, seed := 0) -> void:
+	super(player, skill, seed)
 	_serve_way = _rng.randf() * TAU
 
 
@@ -77,6 +72,15 @@ func _think(v: Dictionary, now: Dictionary) -> Dictionary:
 	_finger = clampf(_finger + clampf(target - _finger, -fastest, fastest), -Logic.HALF.y, Logic.HALF.y)
 	return {y = Logic.to_finger(_finger), v = (_finger - before) / 0.05 / (Logic.HALF.y * 2.0) + push,
 			at = roundi((_clock - delay) * 1000.0), live = true}
+
+
+## Pro hru jednoho: robot kouká na společnou obrazovku.
+func act(_phone: Dictionary, pc: Dictionary) -> Array:
+	return play(pc)
+
+
+func pace() -> float:
+	return STEP
 
 
 # --- Měření ---

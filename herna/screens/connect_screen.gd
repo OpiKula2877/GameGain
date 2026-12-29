@@ -1,6 +1,10 @@
 class_name ConnectScreen
 extends PcScreen
-## PC před hrou: vývěsní štít, dvě sedadla, adresy a rada k firewallu.
+## PC před hrou: vývěsní štít, dvě sedadla, adresy a rada k firewallu. Kdo je sám, může hrát proti botovi.
+
+signal bot_wanted
+
+var bot_button: Button
 
 var _seats: Array[Dictionary] = []
 var _address: Label
@@ -28,6 +32,9 @@ func _init() -> void:
 		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		seats.add_child(panel)
 		_seats.append({panel = panel, phone = phone, state = state})
+	bot_button = Ui.button("Hrát proti botovi", Ui.LEAF, 84)
+	bot_button.pressed.connect(func() -> void: bot_wanted.emit())
+	column.add_child(bot_button)
 	_address = Ui.label("", 26, Ui.GOLD)
 	column.add_child(_address)
 	column.add_child(Ui.label("Windows se ptá na firewall? Povol soukromé sítě. "
@@ -36,6 +43,7 @@ func _init() -> void:
 
 
 func set_seats(taken: Array) -> void:
+	bot_button.visible = taken.count(true) == 1
 	for i in 2:
 		var seat := _seats[i]
 		seat.state.text = "sedí a čeká" if taken[i] else "zatím nikde"

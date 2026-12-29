@@ -1,12 +1,9 @@
-extends RefCounted
+extends MinigameBot
 ## Simulovaný pilot UFO. Hraje z pohledu PC. Dovednost 0 až 1 určuje reakce, přesnost brzdění
 ## a to, jestli uhýbá sedlákovi a jde soupeři po krávě.
 
 const Logic := preload("res://minihry/ufo/logic.gd")
 
-var me := 0
-var skill := 0.6
-var rng: RandomNumberGenerator
 var _wait := 0.0
 var _way := Vector2.ZERO
 var _beam := false
@@ -15,16 +12,10 @@ var _target := -1
 var _off := Vector2.ZERO
 
 
-func _init(player: int, how_good: float, random: RandomNumberGenerator) -> void:
-	me = player
-	skill = how_good
-	rng = random
-
-
-func act(v: Dictionary, delta: float) -> Dictionary:
+func play(v: Dictionary, delta: float) -> Dictionary:
 	_wait -= delta
 	if v.phase == "hra" and _wait <= 0.0:
-		_wait = lerpf(0.4, 0.06, skill) * rng.randf_range(0.7, 1.3)
+		_wait = lerpf(0.4, 0.06, _skill) * _rng.randf_range(0.7, 1.3)
 		_think(v)
 	return {x = _way.x, y = _way.y, beam = _beam, live = true}
 
@@ -33,25 +24,25 @@ func _think(v: Dictionary) -> void:
 	var pos: Vector2 = v.pos[me]
 	var vel: Vector2 = v.vel[me]
 	_beam = false
-	if rng.randf() < 0.3:
-		_off = Vector2(rng.randfn(), rng.randfn()) * 0.75 * (1.0 - skill)
+	if _rng.randf() < 0.3:
+		_off = Vector2(_rng.randfn(), _rng.randfn()) * 0.75 * (1.0 - _skill)
 	var goal := Logic.pad(me)
 	if v.cargo[me].is_empty():
 		var cow := _choose(v)
-		if not v.cargo[1 - me].is_empty() and rng.randf() < 0.9 * skill \
+		if not v.cargo[1 - me].is_empty() and _rng.randf() < 0.9 * _skill \
 				and pos.distance_to(v.pos[1 - me]) < 5.0 and v.pos[1 - me].distance_to(Logic.pad(1 - me)) > 2.4:
-			goal = v.pos[1 - me] + v.vel[1 - me] * 0.3 * skill + _off
+			goal = v.pos[1 - me] + v.vel[1 - me] * 0.3 * _skill + _off
 		elif not cow.is_empty():
 			goal = cow.pos + _off
 			_beam = pos.distance_to(cow.pos) < Logic.BEAM * 0.95
 			# Dobrý pilot zabrzdí dřív, než krávu přeletí.
-			goal -= vel * 0.42 * skill
+			goal -= vel * 0.42 * _skill
 	var way := (goal - pos) * (2.2 if _beam else 1.4)
 	var from: Vector2 = pos - v.farmer.pos
-	if from.length() < 1.9 and (_beam or not v.cargo[me].is_empty()) and rng.randf() < skill:
+	if from.length() < 1.9 and (_beam or not v.cargo[me].is_empty()) and _rng.randf() < _skill:
 		way = way.normalized() * 0.5 + from.normalized() * 1.2
 		_beam = _beam and from.length() > 1.4
-	_way = (way + Vector2(rng.randfn(), rng.randfn()) * 0.7 * (1.0 - skill)).limit_length(1.0)
+	_way = (way + Vector2(_rng.randfn(), _rng.randfn()) * 0.7 * (1.0 - _skill)).limit_length(1.0)
 
 
 func _choose(v: Dictionary) -> Dictionary:
@@ -59,7 +50,7 @@ func _choose(v: Dictionary) -> Dictionary:
 	var least := INF
 	for id: int in v.cows:
 		var c: Dictionary = v.cows[id]
-		if c.holder == 1 - me or c.pos.distance_to(v.farmer.pos) < 1.4 * skill:
+		if c.holder == 1 - me or c.pos.distance_to(v.farmer.pos) < 1.4 * _skill:
 			continue
 		var cost: float = v.pos[me].distance_to(c.pos) + Logic.pad(me).distance_to(c.pos) * 1.3
 		if c.fat:
@@ -71,3 +62,12 @@ func _choose(v: Dictionary) -> Dictionary:
 			best = c
 			_target = id
 	return best
+
+
+## Pro hru jednoho.
+func act(_phone: Dictionary, pc: Dictionary) -> Array:
+	return [play(pc, pace())]
+
+
+func pace() -> float:
+	return 0.05

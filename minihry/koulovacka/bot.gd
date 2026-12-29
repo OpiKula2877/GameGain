@@ -1,13 +1,10 @@
 class_name KoulovackaBot
-extends RefCounted
+extends MinigameBot
 ## Robot na koulovanou pro měření vyváženosti a pro snímky. skill 0 až 1 je přesnost, postřeh a rozvaha.
 
 const Logic := preload("res://minihry/koulovacka/logic.gd")
 
-var me: int
 
-var _skill: float
-var _rng := RandomNumberGenerator.new()
 var _late: Array[Dictionary] = []
 var _holding := false
 var _error := 0.0
@@ -15,12 +12,6 @@ var _goal := Vector2.ZERO
 var _goal_age := 9.0
 var _dodge := 0.0
 var _dodge_way := 1.0
-
-
-func _init(player: int, skill: float, seed: int) -> void:
-	me = player
-	_skill = skill
-	_rng.seed = seed
 
 
 ## Volá se 10× za sekundu, vrátí vstupy k odeslání.
@@ -105,3 +96,8 @@ func _pile(v: Dictionary, at: Vector2) -> Vector2:
 			far = pile.distance_to(at)
 			best = pile
 	return best
+
+
+## Pro hru jednoho: robot kouká na společnou obrazovku.
+func act(_phone: Dictionary, pc: Dictionary) -> Array:
+	return play(pc)

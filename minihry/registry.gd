@@ -15,9 +15,10 @@ static func ids() -> Array[String]:
 	return _ids
 
 
-## Minihry pro oba hráče, které se losují na mapě.
-static func pool(map: String) -> Array[String]:
-	return pick(_infos(), map, false)
+## Minihry pro oba hráče, které se losují na mapě. S botem jen ty, které bot umí.
+static func pool(map: String, with_bot := false) -> Array[String]:
+	var out := pick(_infos(), map, false)
+	return out.filter(MinigameBot.exists) if with_bot else out
 
 
 ## Hry pro políčka Aktivita na mapě.
