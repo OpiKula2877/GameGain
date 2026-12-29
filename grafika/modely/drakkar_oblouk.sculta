@@ -1,0 +1,4 @@
+# Oblouk těla mořského hada, stojí v ose X, nohy oblouku ve vzdálenosti 1,9 od středu
+telo = torus(1.9, 0.44, segs=64, rings=28) | rot(90, 0, 0) | cut(box(8, 4, 4, at=(0, 0, -2.7))) | mat("supiny_had", color=(0.13, 0.62, 0.50), roughness=0.6)
+bricho = torus(1.62, 0.27, segs=64, rings=20) | rot(90, 0, 0) | cut(box(8, 4, 4, at=(0, 0, -2.7))) | mat("supiny_bricho", color=(0.92, 0.86, 0.52), roughness=0.7)
+hrebeny = union([cone(0.17, 0.02, 0.5, segs=12, at=(0, 0, 2.48)) | rot(0, 22 * i, 0) for i in range(-3, 4)]) | mat("lak_hreben", color=(1.0, 0.45, 0.20), roughness=0.4)

@@ -1,0 +1,7 @@
+# Dřevěný stojan na točící se štít, osa štítu ve výšce 3,9. Stojí za štítem
+def _noha(k) = koncetina([(k * 1.5, 0.45, 0), (k * 1.1, 0.42, 1.4), (k * 0.6, 0.38, 2.8), (k * 0.12, 0.36, 4.3)], 0.16, 0.12)
+nohy = union([_noha(1), _noha(-1)]) | mat("drevo_tmave", color=(0.44, 0.26, 0.14), roughness=0.85)
+pricky = union([cyl(0.1, 2.9, segs=16, axis=x, at=(0, 0.45, 1.0)), cyl(0.13, 0.7, segs=20, axis=y, at=(0, 0.25, 3.9))]) | mat("drevo_svetle", color=(0.62, 0.38, 0.20), roughness=0.85)
+provaz = union([torus(0.17, 0.035, segs=20, rings=8, at=(k * 1.22, 0.45, 1.0 + 0.06 * i)) for k in [-1, 1] for i in [-1, 0, 1]] + [torus(0.24, 0.045, segs=24, rings=8, at=(0, 0.38, 4.05 + 0.08 * i)) for i in [0, 1, 2]]) | mat("latka_provaz", color=(0.86, 0.70, 0.42), roughness=0.95)
+def _hlava(k) = union([oblo(k * 0.3, 0.32, 4.62, 0.26, 0.17, 0.18, 28), oblo(k * 0.55, 0.28, 4.56, 0.2, 0.11, 0.1, 24), koncetina([(k * 0.12, 0.34, 4.3), (k * 0.1, 0.34, 4.5), (k * 0.2, 0.34, 4.6), (k * 0.3, 0.34, 4.62)], 0.13, 0.12)])
+draci = union([_hlava(1), _hlava(-1)]) | mat("kov_zlato", color=(1.0, 0.70, 0.20), metallic=1, roughness=0.35)
